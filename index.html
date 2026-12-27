@@ -56,6 +56,11 @@ h2.agent{margin-top:30px;scroll-margin-top:20px}
 pre{background:var(--code);padding:14px 16px;border-radius:8px;overflow-x:auto;margin:0 0 20px;font:15px/1.5 ui-monospace,Menlo,Consolas,monospace}
 .go{display:inline-block;background:light-dark(#0768a5,#139be5);color:light-dark(#fff,#06131d);padding:12px 20px;border-radius:8px;font-weight:600;text-decoration:none;margin:0 18px 10px 0}
 a:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+table{border-collapse:collapse;width:100%;max-width:720px;margin:8px 0 12px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:11px 0 11px 18px;border-bottom:1px solid light-dark(#cfdfea,#2a4256);vertical-align:bottom}
+th:first-child{text-align:left;padding-left:0;font-weight:400}thead th{font-weight:600;font-size:15px}thead th:first-child{font-weight:600}td{font-weight:700;font-size:20px}
+.fine{color:var(--soft);font-size:15px}.in>ul{padding-left:20px;margin:0 0 34px;max-width:62ch}li b{font-weight:700}ul li{margin-bottom:8px}
+.soft{padding-top:0}
 footer{color:var(--soft);font-size:15px}
 @media(max-width:600px){.tool{grid-template-columns:1fr}.tool img{width:88px}}
 </style>
@@ -64,20 +69,20 @@ footer{color:var(--soft);font-size:15px}
 <header class="band top"><div class="in bar"><span>pyultrasync</span><a href="https://github.com/pyultrasync">GitHub</a></div></header>
 <main>
 <section class="band field"><div class="in">
-<h1>Stop paying an AI model for the same small job.</h1>
+<h1>Use the powerful models for hard work. Let plain code handle the small, repeated jobs.</h1>
 <p class="lead">ai-crystallization turns a repeated LLM call into plain code, but only once it earns it.</p>
 <p><a class="jump" href="#setup">Set it up with your AI coding agent</a></p>
 <p class="job">One job, say: turn <b>Monday, January 20, 2025</b> into <b>2025-01-20</b></p>
 <ol class="steps">
 <li><div class="pic"><svg class="" style="--w:288;--t:34;--b:0" viewBox="0 0 288 285" role="img" aria-label="An orange circle marked AI sends out three loose speech bubbles, each holding a date such as 2025-01-20."><g class="w"><use href="#streams"/><use href="#back"/></g><defs><linearGradient id="flow" gradientUnits="userSpaceOnUse" x1="0" x2="1080" y1="0" y2="0"><stop offset=".28" stop-color="#ffc9ae"/><stop offset=".55" stop-color="#fff"/></linearGradient><linearGradient id="fade" gradientUnits="userSpaceOnUse" x1="0" x2="288" y1="0" y2="0"><stop offset=".8" stop-color="#ffc9ae"/><stop offset=".97" stop-color="#ffc9ae" stop-opacity="0"/></linearGradient><g id="streams" fill="none" stroke="url(#flow)" stroke-width="2.25"><path d="M50 155C90 120 120 50 188 58S262 75 300 75H560M600 75L629.8 130H930"/><path d="M50 155C100 178 140 160 212 168S276 140 300 140H560M600 140L606.7 155H930"/><path d="M50 155C90 195 120 262 184 250S262 205 300 205H560M600 205L612.4 180H930"/></g><g id="back" fill="none" stroke="#ffc9ae" stroke-width="2"><path stroke-dasharray="7 6" d="M769 86V26a12 12 0 0 0-12-12H62a12 12 0 0 0-12 12V96"/><path d="M43 92l7 9 7-9"/></g></defs><g class="s" fill="none" stroke="url(#fade)" stroke-width="2.25"><path d="M50 155C90 120 120 50 188 58S262 75 300 75"/><path d="M50 155C100 178 140 160 212 168S276 140 300 140"/><path d="M50 155C90 195 120 262 184 250S262 205 300 205"/></g><circle class="ai" cx="50" cy="155" r="46"/><text class="big" x="50" y="165" text-anchor="middle">AI</text><g transform="translate(126 40) rotate(-8 62 18)"><g class="bob" style="--a:5px;animation-duration:7s;animation-delay:-1s"><path class="ai" d="M18 0h88a18 18 0 0 1 0 36H30l-22 11 6-13A18 18 0 0 1 18 0Z"/><text class="m" x="62" y="24" text-anchor="middle">2025-01-20</text></g></g><g transform="translate(150 150) rotate(5 62 18)"><g class="bob" style="--a:6px;animation-duration:9s;animation-delay:-4s"><path class="ai" d="M18 0h88a18 18 0 0 1 0 36H30l-22 11 6-13A18 18 0 0 1 18 0Z"/><text class="m" x="62" y="24" text-anchor="middle">2025-03-04</text></g></g><g transform="translate(122 232) rotate(-5 62 18)"><g class="bob" style="--a:4px;animation-duration:8s;animation-delay:-6s"><path class="ai" d="M18 0h88a18 18 0 0 1 0 36H30l-22 11 6-13A18 18 0 0 1 18 0Z"/><text class="m" x="62" y="24" text-anchor="middle">2025-07-04</text></g></g></svg></div>
-<h3>The model does the job</h3><p>Your app works as it does today. The library remembers each answer.</p><strong>About 3 seconds each</strong></li>
+<h3>The model does the job</h3><p>Your app works as it does today. The library remembers each answer.</p></li>
 <li><div class="pic"><svg class="" style="--w:336;--t:52;--b:22" viewBox="288 0 336 285" role="img" aria-label="Each orange model answer is lined up beside the same answer from plain code, with a tick. Twenty small squares are marked 20 matches."><g class="w"><use href="#streams"/><use href="#back"/></g><text class="lbl w" x="450" y="19" text-anchor="middle">about 1 in 10 is still checked</text><g transform="translate(292 57) rotate(0 62 18)"><path class="ai" d="M18 0h88a18 18 0 0 1 0 36H30l-22 11 6-13A18 18 0 0 1 18 0Z"/><text class="m" x="62" y="24" text-anchor="middle">2025-01-20</text></g><circle class="gap w" cx="431" cy="75" r="12"/><path class="eq" d="M424 71h14M424 79h14"/><path class="code" d="M453 57H563L570 64V86L563 93H453L446 86V64Z"/><text class="m" x="508" y="81" text-anchor="middle">2025-01-20</text><path class="eq" d="M578 75l6 7 11-14"/><g transform="translate(292 122) rotate(0 62 18)"><path class="ai" d="M18 0h88a18 18 0 0 1 0 36H30l-22 11 6-13A18 18 0 0 1 18 0Z"/><text class="m" x="62" y="24" text-anchor="middle">2025-03-04</text></g><circle class="gap w" cx="431" cy="140" r="12"/><path class="eq" d="M424 136h14M424 144h14"/><path class="code" d="M453 122H563L570 129V151L563 158H453L446 151V129Z"/><text class="m" x="508" y="146" text-anchor="middle">2025-03-04</text><path class="eq" d="M578 140l6 7 11-14"/><g transform="translate(292 187) rotate(0 62 18)"><path class="ai" d="M18 0h88a18 18 0 0 1 0 36H30l-22 11 6-13A18 18 0 0 1 18 0Z"/><text class="m" x="62" y="24" text-anchor="middle">2025-07-04</text></g><circle class="gap w" cx="431" cy="205" r="12"/><path class="eq" d="M424 201h14M424 209h14"/><path class="code" d="M453 187H563L570 194V216L563 223H453L446 216V194Z"/><text class="m" x="508" y="211" text-anchor="middle">2025-07-04</text><path class="eq" d="M578 205l6 7 11-14"/><g class="code"><rect x="292.0" y="245" width="7" height="7"/><rect x="302.5" y="245" width="7" height="7"/><rect x="313.0" y="245" width="7" height="7"/><rect x="323.5" y="245" width="7" height="7"/><rect x="334.0" y="245" width="7" height="7"/><rect x="344.5" y="245" width="7" height="7"/><rect x="355.0" y="245" width="7" height="7"/><rect x="365.5" y="245" width="7" height="7"/><rect x="376.0" y="245" width="7" height="7"/><rect x="386.5" y="245" width="7" height="7"/><rect x="397.0" y="245" width="7" height="7"/><rect x="407.5" y="245" width="7" height="7"/><rect x="418.0" y="245" width="7" height="7"/><rect x="428.5" y="245" width="7" height="7"/><rect x="439.0" y="245" width="7" height="7"/><rect x="449.5" y="245" width="7" height="7"/><rect x="460.0" y="245" width="7" height="7"/><rect x="470.5" y="245" width="7" height="7"/><rect x="481.0" y="245" width="7" height="7"/><rect x="491.5" y="245" width="7" height="7"/></g><text class="n" x="512" y="253">20 matches</text></svg></div>
-<h3>Code practises beside it</h3><p>Plain code tries the same inputs. Your app still gets the model's answer.</p><strong>20 matches, no misses, to pass</strong></li>
+<h3>Code practises beside it</h3><p>Plain code tries the same inputs. Your app still gets the model's answer.</p><strong>20 matches, no mismatch, to pass</strong></li>
 <li><div class="pic"><svg class="" style="--w:296;--t:84;--b:58" viewBox="624 0 296 285" role="img" aria-label="A white block of plain Python code: a four line function that turns the date text into 2025-01-20. A dashed line leads from it back to the AI circle: about 1 in 10 is still checked."><g class="w"><use href="#streams"/><use href="#back"/></g><path class="code" d="M637 90H901L914 103V207L901 220H637L624 207V103Z"/><text class="m" x="635.0" y="124"><tspan class="k">def</tspan> to_iso(s):</text><text class="m" x="676.0" y="150">d = datetime.strptime(</text><text class="m" x="705" y="176">s, <tspan class="s">"%A, %B %d, %Y"</tspan>)</text><text class="m" x="676.0" y="202"><tspan class="k">return</tspan> str(d.date())</text></svg><svg class="w" style="--w:160;--t:0;--b:0" viewBox="920 0 160 285" role="img" aria-label="The three lines end in the ai-crystallization logo."><g class="w"><use href="#streams"/><use href="#back"/></g><svg x="928" y="81" width="148" height="148" viewBox="0 0 64 64"><mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><rect width="64" height="64" fill="#fff"/><circle cx="12" cy="52" r="16" fill="#000"/><path d="M34.07 38.94 A14.5 14.5 0 0 1 32.25 12.94 L46.75 12.94 L54 25.5 L46.75 38.06" fill="none" stroke="#000" stroke-width="6.5"/><circle cx="34.07" cy="38.94" r="3.25" fill="#000"/></mask><rect x=".5" y=".5" width="63" height="63" rx="13.5" fill="#fff"/><rect width="64" height="64" rx="14" fill="#129BE4" mask="url(#cut)"/><circle cx="12" cy="52" r="11" fill="#F2591A"/></svg></svg></div>
-<h3>Code takes over</h3><p>It answers what it has learned. Anything else still goes to the model.</p><strong>Under 1 millisecond each</strong><p>Each answer from code uses no tokens, waits for no model, and takes far less electricity.</p></li>
+<h3>Code takes over</h3><p>It answers what it has learned. Anything else still goes to the model.</p></li>
 </ol>
 <p class="back">The model still checks about 1 answer in 10. One mismatch, and it gets the job back.</p>
-<p class="note">Times are from one test on dates, with the model reached through a command line tool. The other numbers are the default settings.</p>
+<p class="note">The check compares code with the model's own answer, not with the truth. The numbers are the default settings.</p>
 </div></section>
 <section class="band"><div class="in tool">
 <img src="ai-crystallization.png" width="128" height="128" alt="ai-crystallization logo">
@@ -105,6 +110,28 @@ hand. If nothing fits, say so and change nothing.</pre></div>
 <pre>pip install ai-crystallization</pre>
 <p><a class="go" href="https://github.com/pyultrasync/ai-crystallization">Read it on GitHub</a><a href="https://pypi.org/project/ai-crystallization/">See it on PyPI</a></p>
 </div></div></section>
+<section class="band soft"><div class="in">
+<h2 id="cache">Why not just a cache?</h2>
+<p>If all you want is fewer model calls, use a cache. In our trial on a steady job, a simple cache that waits for three identical answers did that slightly better, and it let out fewer outdated answers when the instructions changed.</p>
+<table>
+<thead><tr><th scope="col">On 600 calls</th><th scope="col">Simple cache</th><th scope="col">ai-crystallization</th></tr></thead>
+<tbody>
+<tr><th scope="row">Model calls on the steady job, checks included</th><td>347</td><td>359</td></tr>
+<tr><th scope="row">Outdated answers after the instructions changed</th><td>13</td><td>17</td></tr>
+<tr><th scope="row">Calls until the change was noticed</th><td>never</td><td>146</td></tr>
+</tbody></table>
+<p class="fine">One trial, 27 December 2026, version 0.1.0: sorting merchant names into three groups. Library figures are the middle of 20 runs; in one of them it never noticed the change. Every answer from code came from remembered answers, not from a written function. Data: District of Columbia open data, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+<p>What the library adds:</p>
+<ul>
+<li><b>Code you can read and test.</b> A rule that you or a model writes is plain Python. It answers only after it has matched your function.</li>
+<li><b>A check that steps back.</b> One mismatch hands the job back to the model. A cache never checks.</li>
+<li><b>A record.</b> See who answered, what was checked, and when code took over or stepped back.</li>
+<li><b>An undo.</b> One command hands the job back to your function for good.</li>
+</ul>
+<h2>Who it suits</h2>
+<p>Jobs where the model gives the same answer each time an input repeats. If the model contradicts itself early on, the library may never start, and your function keeps answering every call.</p>
+<p>A change in the prompt or the model can take many calls to notice. Until then, code can give outdated answers.</p>
+</div></section>
 </main>
 <script>
 (function(){var b=document.querySelector('.copy'),p=document.getElementById('prompt');b.hidden=false;
