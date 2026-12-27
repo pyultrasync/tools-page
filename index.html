@@ -19,10 +19,19 @@ a{color:var(--link)}
 h1{font-size:clamp(32px,6vw,52px);line-height:1.06;letter-spacing:-.02em;margin:0 0 16px;max-width:17em;text-wrap:balance}
 h2{font-size:clamp(24px,4vw,34px);line-height:1.15;margin:0 0 10px}
 p{margin:0 0 16px;max-width:62ch}
-.calls{display:grid;grid-template-columns:repeat(8,1fr);gap:clamp(5px,1vw,12px);margin:32px 0 10px}
-.calls i{aspect-ratio:1;border-radius:50%;background:var(--orange)}
-.calls i.c{border-radius:14%;background:#fff}
-.key{display:flex;flex-wrap:wrap;gap:4px 28px;font-size:16px}
+.lead{font-size:clamp(18px,2.4vw,22px);max-width:40em}
+.job{margin:34px 0 18px;font-size:18px;max-width:none}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3.5vw,44px)}
+.pic{display:flex;align-items:center;gap:12px;height:104px;margin-bottom:16px}
+.pic i{display:grid;place-items:center;width:96px;height:96px;font:700 22px/1 ui-monospace,Menlo,Consolas,monospace;color:#10202e}
+.pic .ai{border-radius:50%;background:var(--orange);font:700 30px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.pic .code{border-radius:14px;background:#fff}
+.pic em{font:700 34px/1 system-ui,sans-serif}
+.steps h3{font-size:22px;line-height:1.2;margin:0 0 6px}
+.steps p{margin:0 0 8px}
+.back{margin:34px 0 0;font-size:19px;font-weight:600}
+.note{margin:10px 0 0;font-size:15px}
+@media(max-width:760px){.steps{grid-template-columns:1fr;gap:28px}.pic{height:auto;margin-bottom:12px}.pic i{width:76px;height:76px;font-size:18px}.pic .ai{font-size:25px}}
 .tool{display:grid;grid-template-columns:128px 1fr;gap:clamp(18px,4vw,44px);align-items:start}
 .tool img{width:100%;height:auto}
 pre{background:var(--code);padding:14px 16px;border-radius:8px;overflow-x:auto;margin:0 0 20px;font:15px/1.5 ui-monospace,Menlo,Consolas,monospace}
@@ -36,14 +45,19 @@ footer{color:var(--soft);font-size:15px}
 <header class="band top"><div class="in bar"><span>pyultrasync</span><a href="https://github.com/pyultrasync">GitHub</a></div></header>
 <main>
 <section class="band field"><div class="in">
-<h1>Turn a repeated LLM call into plain code, but only once it earns it.</h1>
-<p>ai-crystallization watches a model call your app makes again and again. When the answers prove regular, ordinary code takes over for the inputs it covers. Everything else still goes to the model.</p>
-<div class="calls" role="img" aria-label="Sixteen calls from the quick start: your function answers the first eight, plain code answers the next eight">
-<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-<i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i>
-</div>
-<div class="key"><span>Circles: calls 1 to 8, answered by your function</span><span>Squares: calls 9 to 16, answered by plain code</span></div>
-<p style="margin:14px 0 0">This is the quick start, which uses a stand-in for the model. Five of the last eight answers were also checked against the function, and all five matched.</p>
+<h1>Stop paying an AI model for the same small job.</h1>
+<p class="lead">ai-crystallization turns a repeated LLM call into plain code, but only once it earns it.</p>
+<p class="job">One job, say: turn <b>Monday, January 20, 2025</b> into <b>2025-01-20</b></p>
+<ol class="steps">
+<li><div class="pic" aria-hidden="true"><i class="ai">AI</i></div>
+<h3>The model does the job</h3><p>Your app works as it does today. The library remembers each answer.</p><strong>About 3 seconds each</strong></li>
+<li><div class="pic" aria-hidden="true"><i class="ai">AI</i><em>=</em><i class="code">code</i></div>
+<h3>Code practises beside it</h3><p>Plain code tries the same inputs. Your app still gets the model's answer.</p><strong>20 matches, no misses, to pass</strong></li>
+<li><div class="pic" aria-hidden="true"><i class="code">code</i></div>
+<h3>Code takes over</h3><p>It answers what it has learned. Anything else still goes to the model.</p><strong>Under 1 millisecond each</strong></li>
+</ol>
+<p class="back">The model still checks about 1 answer in 10. One mismatch, and it gets the job back.</p>
+<p class="note">Times are from one test on dates, with the model reached through a command line tool. The other numbers are the default settings.</p>
 </div></section>
 <section class="band"><div class="in tool">
 <img src="ai-crystallization.png" width="128" height="128" alt="ai-crystallization logo">
