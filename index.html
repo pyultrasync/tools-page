@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>pyultrasync tools</title>
+<meta name="description" content="Open source tools for people who build with language models. First release: ai-crystallization.">
+<link rel="icon" href="ai-crystallization.png">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1a26);--ink:light-dark(#10202e,#eaf4fb);--soft:light-dark(#4b5c6a,#a9bdcc);--blue:#139be5;--field:light-dark(#0b7fc4,#0a639a);--orange:#f55c1b;--code:light-dark(#eef6fc,#14283a);--link:light-dark(#0768a5,#6cc4f7)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.band{padding:clamp(28px,5vw,64px) max(5vw,18px)}
+.in{max-width:1080px;margin:auto}
+.top{padding-block:18px;font-weight:600}
+.bar{display:flex;justify-content:space-between;gap:16px}
+a{color:var(--link)}
+.field{background:var(--field);color:#fff}
+h1{font-size:clamp(32px,6vw,52px);line-height:1.06;letter-spacing:-.02em;margin:0 0 16px;max-width:17em;text-wrap:balance}
+h2{font-size:clamp(24px,4vw,34px);line-height:1.15;margin:0 0 10px}
+p{margin:0 0 16px;max-width:62ch}
+.calls{display:grid;grid-template-columns:repeat(8,1fr);gap:clamp(5px,1vw,12px);margin:32px 0 10px}
+.calls i{aspect-ratio:1;border-radius:50%;background:var(--orange)}
+.calls i.c{border-radius:14%;background:#fff}
+.key{display:flex;flex-wrap:wrap;gap:4px 28px;font-size:16px}
+.tool{display:grid;grid-template-columns:128px 1fr;gap:clamp(18px,4vw,44px);align-items:start}
+.tool img{width:100%;height:auto}
+pre{background:var(--code);padding:14px 16px;border-radius:8px;overflow-x:auto;margin:0 0 20px;font:15px/1.5 ui-monospace,Menlo,Consolas,monospace}
+.go{display:inline-block;background:light-dark(#0768a5,#139be5);color:light-dark(#fff,#06131d);padding:12px 20px;border-radius:8px;font-weight:600;text-decoration:none;margin:0 18px 10px 0}
+a:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+footer{color:var(--soft);font-size:15px}
+@media(max-width:600px){.tool{grid-template-columns:1fr}.tool img{width:88px}}
+</style>
+</head>
+<body>
+<header class="band top"><div class="in bar"><span>pyultrasync</span><a href="https://github.com/pyultrasync">GitHub</a></div></header>
+<main>
+<section class="band field"><div class="in">
+<h1>Turn a repeated LLM call into plain code, but only once it earns it.</h1>
+<p>ai-crystallization watches a model call your app makes again and again. When the answers prove regular, ordinary code takes over for the inputs it covers. Everything else still goes to the model.</p>
+<div class="calls" role="img" aria-label="Sixteen calls from the quick start: your function answers the first eight, plain code answers the next eight">
+<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+<i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i>
+</div>
+<div class="key"><span>Circles: calls 1 to 8, answered by your function</span><span>Squares: calls 9 to 16, answered by plain code</span></div>
+<p style="margin:14px 0 0">This is the quick start, which uses a stand-in for the model. Five of the last eight answers were also checked against the function, and all five matched.</p>
+</div></section>
+<section class="band"><div class="in tool">
+<img src="ai-crystallization.png" width="128" height="128" alt="ai-crystallization logo">
+<div>
+<h2>ai-crystallization</h2>
+<p>A Python library for developers who already have a function that asks a model for a typed answer. You add one decorator, and the callers of your function do not change. Version 0.1.0, Python 3.12 or newer, Apache-2.0 licence.</p>
+<pre>pip install ai-crystallization</pre>
+<p><a class="go" href="https://github.com/pyultrasync/ai-crystallization">Read it on GitHub</a><a href="https://pypi.org/project/ai-crystallization/">See it on PyPI</a></p>
+<p>Using a coding agent? The GitHub page has a short setup prompt you can paste into it.</p>
+</div></div></section>
+</main>
+<footer class="band"><div class="in">The library is young, and its API will change before 1.0. Found a problem? <a href="https://github.com/pyultrasync/ai-crystallization/issues">Open an issue</a>.</div></footer>
+</body>
+</html>
