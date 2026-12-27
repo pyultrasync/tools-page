@@ -7,7 +7,7 @@
 <meta name="description" content="Open source tools for people who build with language models. First release: ai-crystallization.">
 <link rel="icon" href="ai-crystallization.png">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1a26);--ink:light-dark(#10202e,#eaf4fb);--soft:light-dark(#4b5c6a,#a9bdcc);--blue:#139be5;--field:light-dark(#0b7fc4,#0a639a);--orange:#f55c1b;--code:light-dark(#eef6fc,#14283a);--link:light-dark(#0768a5,#6cc4f7)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1a26);--ink:light-dark(#10202e,#eaf4fb);--soft:light-dark(#4b5c6a,#a9bdcc);--blue:#139be5;--field:light-dark(#0a74b4,#0a639a);--orange:#f55c1b;--code:light-dark(#eef6fc,#14283a);--link:light-dark(#0768a5,#6cc4f7)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 .band{padding:clamp(28px,5vw,64px) max(5vw,18px)}
@@ -21,17 +21,36 @@ h2{font-size:clamp(24px,4vw,34px);line-height:1.15;margin:0 0 10px}
 p{margin:0 0 16px;max-width:62ch}
 .lead{font-size:clamp(18px,2.4vw,22px);max-width:40em}
 .job{margin:34px 0 18px;font-size:18px;max-width:none}
-.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3.5vw,44px)}
-.pic{display:flex;align-items:center;gap:12px;height:104px;margin-bottom:16px}
-.pic i{display:grid;place-items:center;width:96px;height:96px;font:700 22px/1 ui-monospace,Menlo,Consolas,monospace;color:#10202e}
-.pic .ai{border-radius:50%;background:var(--orange);font:700 30px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-.pic .code{border-radius:14px;background:#fff}
-.pic em{font:700 34px/1 system-ui,sans-serif}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:288fr 336fr 456fr}
+.pic{display:flex;margin-bottom:14px}
+.pic svg{flex:var(--w) 1 0;width:0;height:auto;display:block}
+.steps li>:not(.pic){padding-right:28px;max-width:400px}
+.ai{fill:var(--orange)}.code{fill:#fff}.gap{fill:var(--field)}.pic .s{display:none}
+.eq{fill:none;stroke:#fff;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.pic text{fill:#10202e;font:700 17px ui-monospace,Menlo,Consolas,monospace}
+.pic .big{font:700 30px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.pic .lbl,.pic .n{fill:#fff;font:600 16px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}.pic .lbl{paint-order:stroke;stroke:var(--field);stroke-width:14px}
+.pic .k{fill:#0768a5}.pic tspan.s{display:inline;fill:#a8380a}
+.tool img{background:#fff;clip-path:inset(.5px round 22%)}
+@media screen and (prefers-reduced-motion:no-preference){.bob{animation:bob 8s ease-in-out infinite alternate}}
+@keyframes bob{from{transform:translateY(calc(var(--a)*-1))}to{transform:translateY(var(--a))}}
+@media(max-width:919px){.steps{grid-template-columns:1fr}.pic .w{display:none}.pic g.s{display:inline}
+.pic{margin-bottom:10px}.pic svg{flex:none;width:calc(var(--w)*1px);max-width:100%;margin:calc(var(--t)*-1px) 0 calc(var(--b)*-1px)}
+.steps li+li::before{content:"";display:block;width:13px;height:13px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg);margin:10px 0 20px 22px}}
+@media(min-width:620px) and (max-width:919px){.steps li{display:grid;grid-template-columns:336px 1fr;column-gap:30px;align-content:center}
+.steps li::before{grid-column:1/-1}.steps li>*{grid-column:2}.steps li>.pic{grid-column:1;grid-row:2/span 4;align-self:center;margin:0}}
 .steps h3{font-size:22px;line-height:1.2;margin:0 0 6px}
 .steps p{margin:0 0 8px}
 .back{margin:34px 0 0;font-size:19px;font-weight:600}
 .note{margin:10px 0 0;font-size:15px}
-@media(max-width:760px){.steps{grid-template-columns:1fr;gap:28px}.pic{height:auto;margin-bottom:12px}.pic i{width:76px;height:76px;font-size:18px}.pic .ai{font-size:25px}}
+.jump{display:inline-block;background:#fff;color:#10202e;padding:12px 20px;border-radius:8px;font-weight:700;text-decoration:none;margin-top:6px}
+h2.agent{margin-top:30px;scroll-margin-top:20px}
+.prompt{position:relative;margin:0 0 14px}
+.prompt pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;border-left:4px solid var(--orange)}
+.copy{border:0;font:inherit;font-weight:600;cursor:pointer;margin:0 0 12px}
+.hand{font-size:19px;margin:30px 0 8px}
+.steps strong{display:block;margin-bottom:8px}
+.tool{grid-template-columns:96px 1fr}.prompt pre{padding-inline:12px}
 .tool{display:grid;grid-template-columns:128px 1fr;gap:clamp(18px,4vw,44px);align-items:start}
 .tool img{width:100%;height:auto}
 pre{background:var(--code);padding:14px 16px;border-radius:8px;overflow-x:auto;margin:0 0 20px;font:15px/1.5 ui-monospace,Menlo,Consolas,monospace}
@@ -47,14 +66,15 @@ footer{color:var(--soft);font-size:15px}
 <section class="band field"><div class="in">
 <h1>Stop paying an AI model for the same small job.</h1>
 <p class="lead">ai-crystallization turns a repeated LLM call into plain code, but only once it earns it.</p>
+<p><a class="jump" href="#setup">Set it up with your AI coding agent</a></p>
 <p class="job">One job, say: turn <b>Monday, January 20, 2025</b> into <b>2025-01-20</b></p>
 <ol class="steps">
-<li><div class="pic" aria-hidden="true"><i class="ai">AI</i></div>
+<li><div class="pic"><svg class="" style="--w:288;--t:34;--b:0" viewBox="0 0 288 285" role="img" aria-label="An orange circle marked AI sends out three loose speech bubbles, each holding a date such as 2025-01-20."><g class="w"><use href="#streams"/><use href="#back"/></g><defs><linearGradient id="flow" gradientUnits="userSpaceOnUse" x1="0" x2="1080" y1="0" y2="0"><stop offset=".28" stop-color="#ffc9ae"/><stop offset=".55" stop-color="#fff"/></linearGradient><linearGradient id="fade" gradientUnits="userSpaceOnUse" x1="0" x2="288" y1="0" y2="0"><stop offset=".8" stop-color="#ffc9ae"/><stop offset=".97" stop-color="#ffc9ae" stop-opacity="0"/></linearGradient><g id="streams" fill="none" stroke="url(#flow)" stroke-width="2.25"><path d="M50 155C90 120 120 50 188 58S262 75 300 75H560M600 75L629.8 130H930"/><path d="M50 155C100 178 140 160 212 168S276 140 300 140H560M600 140L606.7 155H930"/><path d="M50 155C90 195 120 262 184 250S262 205 300 205H560M600 205L612.4 180H930"/></g><g id="back" fill="none" stroke="#ffc9ae" stroke-width="2"><path stroke-dasharray="7 6" d="M769 86V26a12 12 0 0 0-12-12H62a12 12 0 0 0-12 12V96"/><path d="M43 92l7 9 7-9"/></g></defs><g class="s" fill="none" stroke="url(#fade)" stroke-width="2.25"><path d="M50 155C90 120 120 50 188 58S262 75 300 75"/><path d="M50 155C100 178 140 160 212 168S276 140 300 140"/><path d="M50 155C90 195 120 262 184 250S262 205 300 205"/></g><circle class="ai" cx="50" cy="155" r="46"/><text class="big" x="50" y="165" text-anchor="middle">AI</text><g transform="translate(126 40) rotate(-8 62 18)"><g class="bob" style="--a:5px;animation-duration:7s;animation-delay:-1s"><path class="ai" d="M18 0h88a18 18 0 0 1 0 36H30l-22 11 6-13A18 18 0 0 1 18 0Z"/><text class="m" x="62" y="24" text-anchor="middle">2025-01-20</text></g></g><g transform="translate(150 150) rotate(5 62 18)"><g class="bob" style="--a:6px;animation-duration:9s;animation-delay:-4s"><path class="ai" d="M18 0h88a18 18 0 0 1 0 36H30l-22 11 6-13A18 18 0 0 1 18 0Z"/><text class="m" x="62" y="24" text-anchor="middle">2025-03-04</text></g></g><g transform="translate(122 232) rotate(-5 62 18)"><g class="bob" style="--a:4px;animation-duration:8s;animation-delay:-6s"><path class="ai" d="M18 0h88a18 18 0 0 1 0 36H30l-22 11 6-13A18 18 0 0 1 18 0Z"/><text class="m" x="62" y="24" text-anchor="middle">2025-07-04</text></g></g></svg></div>
 <h3>The model does the job</h3><p>Your app works as it does today. The library remembers each answer.</p><strong>About 3 seconds each</strong></li>
-<li><div class="pic" aria-hidden="true"><i class="ai">AI</i><em>=</em><i class="code">code</i></div>
+<li><div class="pic"><svg class="" style="--w:336;--t:52;--b:22" viewBox="288 0 336 285" role="img" aria-label="Each orange model answer is lined up beside the same answer from plain code, with a tick. Twenty small squares are marked 20 matches."><g class="w"><use href="#streams"/><use href="#back"/></g><text class="lbl w" x="450" y="19" text-anchor="middle">about 1 in 10 is still checked</text><g transform="translate(292 57) rotate(0 62 18)"><path class="ai" d="M18 0h88a18 18 0 0 1 0 36H30l-22 11 6-13A18 18 0 0 1 18 0Z"/><text class="m" x="62" y="24" text-anchor="middle">2025-01-20</text></g><circle class="gap w" cx="431" cy="75" r="12"/><path class="eq" d="M424 71h14M424 79h14"/><path class="code" d="M453 57H563L570 64V86L563 93H453L446 86V64Z"/><text class="m" x="508" y="81" text-anchor="middle">2025-01-20</text><path class="eq" d="M578 75l6 7 11-14"/><g transform="translate(292 122) rotate(0 62 18)"><path class="ai" d="M18 0h88a18 18 0 0 1 0 36H30l-22 11 6-13A18 18 0 0 1 18 0Z"/><text class="m" x="62" y="24" text-anchor="middle">2025-03-04</text></g><circle class="gap w" cx="431" cy="140" r="12"/><path class="eq" d="M424 136h14M424 144h14"/><path class="code" d="M453 122H563L570 129V151L563 158H453L446 151V129Z"/><text class="m" x="508" y="146" text-anchor="middle">2025-03-04</text><path class="eq" d="M578 140l6 7 11-14"/><g transform="translate(292 187) rotate(0 62 18)"><path class="ai" d="M18 0h88a18 18 0 0 1 0 36H30l-22 11 6-13A18 18 0 0 1 18 0Z"/><text class="m" x="62" y="24" text-anchor="middle">2025-07-04</text></g><circle class="gap w" cx="431" cy="205" r="12"/><path class="eq" d="M424 201h14M424 209h14"/><path class="code" d="M453 187H563L570 194V216L563 223H453L446 216V194Z"/><text class="m" x="508" y="211" text-anchor="middle">2025-07-04</text><path class="eq" d="M578 205l6 7 11-14"/><g class="code"><rect x="292.0" y="245" width="7" height="7"/><rect x="302.5" y="245" width="7" height="7"/><rect x="313.0" y="245" width="7" height="7"/><rect x="323.5" y="245" width="7" height="7"/><rect x="334.0" y="245" width="7" height="7"/><rect x="344.5" y="245" width="7" height="7"/><rect x="355.0" y="245" width="7" height="7"/><rect x="365.5" y="245" width="7" height="7"/><rect x="376.0" y="245" width="7" height="7"/><rect x="386.5" y="245" width="7" height="7"/><rect x="397.0" y="245" width="7" height="7"/><rect x="407.5" y="245" width="7" height="7"/><rect x="418.0" y="245" width="7" height="7"/><rect x="428.5" y="245" width="7" height="7"/><rect x="439.0" y="245" width="7" height="7"/><rect x="449.5" y="245" width="7" height="7"/><rect x="460.0" y="245" width="7" height="7"/><rect x="470.5" y="245" width="7" height="7"/><rect x="481.0" y="245" width="7" height="7"/><rect x="491.5" y="245" width="7" height="7"/></g><text class="n" x="512" y="253">20 matches</text></svg></div>
 <h3>Code practises beside it</h3><p>Plain code tries the same inputs. Your app still gets the model's answer.</p><strong>20 matches, no misses, to pass</strong></li>
-<li><div class="pic" aria-hidden="true"><i class="code">code</i></div>
-<h3>Code takes over</h3><p>It answers what it has learned. Anything else still goes to the model.</p><strong>Under 1 millisecond each</strong></li>
+<li><div class="pic"><svg class="" style="--w:296;--t:84;--b:58" viewBox="624 0 296 285" role="img" aria-label="A white block of plain Python code: a four line function that turns the date text into 2025-01-20. A dashed line leads from it back to the AI circle: about 1 in 10 is still checked."><g class="w"><use href="#streams"/><use href="#back"/></g><path class="code" d="M637 90H901L914 103V207L901 220H637L624 207V103Z"/><text class="m" x="635.0" y="124"><tspan class="k">def</tspan> to_iso(s):</text><text class="m" x="676.0" y="150">d = datetime.strptime(</text><text class="m" x="705" y="176">s, <tspan class="s">"%A, %B %d, %Y"</tspan>)</text><text class="m" x="676.0" y="202"><tspan class="k">return</tspan> str(d.date())</text></svg><svg class="w" style="--w:160;--t:0;--b:0" viewBox="920 0 160 285" role="img" aria-label="The three lines end in the ai-crystallization logo."><g class="w"><use href="#streams"/><use href="#back"/></g><svg x="928" y="81" width="148" height="148" viewBox="0 0 64 64"><mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><rect width="64" height="64" fill="#fff"/><circle cx="12" cy="52" r="16" fill="#000"/><path d="M34.07 38.94 A14.5 14.5 0 0 1 32.25 12.94 L46.75 12.94 L54 25.5 L46.75 38.06" fill="none" stroke="#000" stroke-width="6.5"/><circle cx="34.07" cy="38.94" r="3.25" fill="#000"/></mask><rect x=".5" y=".5" width="63" height="63" rx="13.5" fill="#fff"/><rect width="64" height="64" rx="14" fill="#129BE4" mask="url(#cut)"/><circle cx="12" cy="52" r="11" fill="#F2591A"/></svg></svg></div>
+<h3>Code takes over</h3><p>It answers what it has learned. Anything else still goes to the model.</p><strong>Under 1 millisecond each</strong><p>Each answer from code uses no tokens, waits for no model, and takes far less electricity.</p></li>
 </ol>
 <p class="back">The model still checks about 1 answer in 10. One mismatch, and it gets the job back.</p>
 <p class="note">Times are from one test on dates, with the model reached through a command line tool. The other numbers are the default settings.</p>
@@ -64,11 +84,34 @@ footer{color:var(--soft);font-size:15px}
 <div>
 <h2>ai-crystallization</h2>
 <p>A Python library for developers who already have a function that asks a model for a typed answer. You add one decorator, and the callers of your function do not change. Version 0.1.0, Python 3.12 or newer, Apache-2.0 licence.</p>
+<h2 class="agent" id="setup">Set it up with your AI coding agent</h2>
+<p>Copy this prompt and paste it into your agent. It finds one suitable call, shows what it would change, and waits for your yes.</p>
+<div class="prompt"><button type="button" class="go copy" aria-live="polite" hidden>Copy the prompt</button>
+<pre id="prompt">Set up ai-crystallization in this project. Read this skill file and follow it:
+https://raw.githubusercontent.com/pyultrasync/ai-crystallization/main/.claude/skills/ai-crystallization/SKILL.md
+If you cannot read it, stop.
+
+1. Check that Python is 3.12 or later.
+2. Find ONE function that makes a repeated model call for a typed answer.
+3. Show me the function, where its inputs and answers would be stored, and how the redact hook
+   leaves sensitive values out. Install and change nothing before my yes.
+4. Install the library, wrap that function and run the project's tests.
+5. Report what changed, how to see progress and how to undo it.
+
+Rules: one call, no more. No new model spend. Never enter a key. Never move a route to serving by
+hand. If nothing fits, say so and change nothing.</pre></div>
+<p>Works with Claude Code, GitHub Copilot, Cursor, or any agent that can run commands and edit files.</p>
+<h3 class="hand">Or install it by hand</h3>
 <pre>pip install ai-crystallization</pre>
 <p><a class="go" href="https://github.com/pyultrasync/ai-crystallization">Read it on GitHub</a><a href="https://pypi.org/project/ai-crystallization/">See it on PyPI</a></p>
-<p>Using a coding agent? The GitHub page has a short setup prompt you can paste into it.</p>
 </div></div></section>
 </main>
+<script>
+(function(){var b=document.querySelector('.copy'),p=document.getElementById('prompt');b.hidden=false;
+function done(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy the prompt'},2500)}
+function pick(){var r=document.createRange();r.selectNodeContents(p);var s=getSelection();s.removeAllRanges();s.addRange(r);try{if(document.execCommand('copy'))done()}catch(e){}}
+b.onclick=function(){if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(p.textContent).then(done,pick);else pick()}})();
+</script>
 <footer class="band"><div class="in">The library is young, and its API will change before 1.0. Found a problem? <a href="https://github.com/pyultrasync/ai-crystallization/issues">Open an issue</a>.</div></footer>
 </body>
 </html>
