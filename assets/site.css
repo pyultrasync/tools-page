@@ -9,12 +9,14 @@
 }
 .p-aic{--tile:#129be4;--field:#0a74b4;--link:#0768a5;--tint:#edf6fc;--btn:#0768a5;--btn-ink:#fff}
 .p-adm{--tile:#8633fe;--field:#6c2bdc;--link:#6a22dd;--tint:#f5f0ff;--btn:#6c2bdc;--btn-ink:#fff}
+.p-pd{--tile:#116e56;--field:#116e56;--link:#0e6650;--tint:#eaf5f1;--btn:#116e56;--btn-ink:#fff}
 .p-sema{--tile:#449d46;--field:#2a782e;--link:#22692a;--tint:#eef7ee;--btn:#2a782e;--btn-ink:#fff}
 @media (prefers-color-scheme:dark){
   :root{--bg:#0c1a26;--ink:#eaf4fb;--soft:#a9bdcc;--rule:#28404f;--code:#14283a;--panel:#11222f;
     --field:#14283a;--link:#6cc4f7;--tint:#11222f;--btn:#139be5;--btn-ink:#06131d}
   .p-aic{--field:#0a639a;--link:#6cc4f7;--tint:#0f2a3d;--btn:#139be5;--btn-ink:#06131d}
   .p-adm{--field:#5a24b6;--link:#c6a8ff;--tint:#1d1a3a;--btn:#ab7df8;--btn-ink:#140a28}
+  .p-pd{--field:#0f5f4a;--link:#74d3b6;--tint:#0f2b28;--btn:#3fb793;--btn-ink:#04140f}
   .p-sema{--field:#24682a;--link:#84d588;--tint:#122a22;--btn:#5fbe63;--btn-ink:#06170a}
 }
 
@@ -58,15 +60,16 @@ nav.tools{margin-left:auto}
 .tabs a[aria-current]{border-bottom-color:var(--tile);background:linear-gradient(to top,var(--tint),transparent)}
 .tabs a[aria-current]::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--dot);flex:none}
 .gh{padding:6px 0 14px;font-weight:600;font-size:16px}
-@media(max-width:719px){
+@media(max-width:879px){
   .brand{padding-bottom:6px;margin-right:auto}
   .gh{padding-bottom:6px}
   nav.tools{order:3;flex-basis:100%;margin-left:0}
   .tabs{margin-left:-10px;margin-right:-10px;justify-content:space-between}
   .tabs a{padding:8px 10px 10px;font-size:15px}
 }
-@media(max-width:429px){.tabs img{width:16px;height:16px}.tabs a{padding-inline:6px;gap:5px;font-size:14.5px}}
-@media(max-width:339px){.tabs img{display:none}}
+@media(max-width:539px){.tabs img{display:none}}
+@media(max-width:429px){.tabs a{padding-inline:6px;gap:5px;font-size:14.5px}}
+@media(max-width:345px){.tabs{margin-inline:-6px}.tabs a{padding-inline:4px;gap:4px;font-size:13px}}
 [hidden]{display:none!important}
 
 /* ---------- buttons ---------- */
@@ -161,7 +164,7 @@ table.plain tbody th{font-weight:600;white-space:nowrap}
 .kicker::before{content:"";width:11px;height:11px;border-radius:50%;background:var(--dot)}
 .doors{display:grid;gap:22px;padding-top:0}
 .doors .in{display:grid;gap:22px}
-@media(min-width:900px){.doors .in{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:700px){.doors .in{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .door{display:flex;flex-direction:column;background:var(--tint);border-radius:14px;border-top:6px solid var(--tile);padding:22px 22px 20px;scroll-margin-top:16px}
 .door-head{display:flex;align-items:center;gap:14px;margin:0 0 14px}
 .door-head img{display:block;flex:none}
@@ -190,7 +193,7 @@ table.plain tbody th{font-weight:600;white-space:nowrap}
 
 /* ---------- next tool + footer ---------- */
 .next{display:grid;gap:14px;max-width:none}
-@media(min-width:700px){.next{grid-template-columns:1fr 1fr}}
+@media(min-width:700px){.next{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}}
 .next a{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:12px;background:var(--tint);border-left:5px solid var(--tile);color:var(--ink);text-decoration:none;font-weight:700}
 .next a span{display:block;font-weight:400;font-size:15px;color:var(--soft)}
 .next a::after{margin-left:auto;font-size:20px}
@@ -228,3 +231,7 @@ footer li{margin:0 0 4px}
 .steps strong{display:block;margin-bottom:8px}
 .back{margin:34px 0 0;font-size:19px;font-weight:600}
 .note{margin:10px 0 0;font-size:15px}
+
+/* picture in a hero card, and a wide diagram that scrolls inside its own box on a phone */
+.shot img{display:block;width:100%;height:auto}
+.scroll.wide img{display:block;width:100%;min-width:640px;height:auto}
