@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>loom: hand a small change to coding agents, read the diff, approve once</title>
+<meta name="description" content="A server you run on your own machine. Agents build a small change on your own repository, and with the default settings nothing is pushed until you press Approve.">
+<link rel="canonical" href="https://pyultrasync.com/loom/">
+<link rel="icon" type="image/svg+xml" href="../assets/loom-16.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/loom-32.png">
+<link rel="apple-touch-icon" href="../assets/loom-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="pyultrasync">
+<meta property="og:title" content="loom: hand a small change to coding agents, read the diff, approve once">
+<meta property="og:description" content="A server you run on your own machine. Agents build a small change on your own repository, and with the default settings nothing is pushed until you press Approve.">
+<meta property="og:url" content="https://pyultrasync.com/loom/">
+<meta property="og:image" content="https://pyultrasync.com/assets/loom-512.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="loom: hand a small change to coding agents, read the diff, approve once">
+<meta name="twitter:description" content="A server you run on your own machine. Agents build a small change on your own repository, and with the default settings nothing is pushed until you press Approve.">
+<meta name="twitter:image" content="https://pyultrasync.com/assets/loom-512.png">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c1a26" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="p-loom">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top"><div class="in bar">
+<a class="brand" href="../"><img src="../assets/pyultrasync.svg" width="32" height="32" alt=""><span>pyultrasync</span></a>
+<nav class="tools" aria-label="Tools"><ul class="tabs">
+<li><a class="p-pd" href="../portdeck/"><img src="../assets/portdeck-16.svg" width="18" height="18" alt="">portdeck</a></li>
+<li><a class="p-loom" href="../loom/" aria-current="page"><img src="../assets/loom-16.svg" width="18" height="18" alt="">loom</a></li>
+<li><a class="p-aic" href="../ai-crystallization/"><img src="../assets/ai-crystallization-16.svg" width="18" height="18" alt="">ai-crystallization</a></li>
+<li><a class="p-adm" href="../ad-mcp/"><img src="../assets/ad-mcp-16.svg" width="18" height="18" alt="">ad-mcp</a></li>
+<li><a class="p-sema" href="../sema/"><img src="../assets/sema-16.svg" width="18" height="18" alt="">Sema</a></li>
+</ul></nav>
+<a class="gh" href="https://github.com/pyultrasync">GitHub</a>
+</div></header>
+<main id="main">
+<section class="band field"><div class="in hero2">
+<div>
+<p class="ident"><img src="../assets/loom.svg" width="44" height="44" alt="loom logo">loom <span>Local server for coding agents</span></p>
+<h1>Hand a small change on your own repository to coding agents, read the diff once, approve once.</h1>
+<p class="lead">loom is a server you run on your own machine. You give it a brief: a goal, a few constraints and the repository. Agents build the work in a separate git worktree, loom checks it and waits for you on a page with the files, the diff and the commit.</p>
+<p class="warn"><b>It runs agents on your machine with your own permissions.</b> With the default settings nothing is pushed until you press Approve.</p>
+<p><a class="jump" href="#setup">Set it up with your AI coding agent</a><a class="jump" href="https://github.com/pyultrasync/loom">Read it on GitHub</a></p>
+<p class="facts">Version 0.1.0. Python 3.13. Apache-2.0 licence. Not on PyPI.</p>
+</div>
+<figure class="shot">
+<figcaption class="cap">The run command stops and waits for you.</figcaption>
+<pre class="wrap">program: PROGRAM_ID
+final state: held for approval
+reason: run RUN_ID is awaiting_approval (gate: ship_gate)
+pull request: none recorded
+run page: http://127.0.0.1:5757/runs/RUN_ID</pre>
+<p class="foot">Five of the six lines printed in the one live run of the approval path so far, from the README. Identifiers are replaced by words in capitals.</p>
+</figure>
+</div></section>
+<nav class="onpage" aria-label="On this page"><ul class="in"><li><a href="#what">What it is</a></li><li><a href="#how">How it works</a></li><li><a href="#see">See it work</a></li><li><a href="#setup">Set it up</a></li><li><a href="#start">Start by hand</a></li><li><a href="#not">When you do not need it</a></li><li><a href="#security">Security</a></li><li><a href="#limits">Known limits</a></li><li><a href="#source">Licence and source</a></li></ul></nav>
+
+<section class="band"><div class="in sec">
+<h2 id="what">What it is</h2>
+<div>
+<p>loom plans and builds a change on your own repository and shows you the diff on its own page before any pull request exists. One Approve of that exact commit delivers a merged pull request. When the brief declares use cases, a proof naming what merged and which commands ran follows on a later server pass. loom asks again if the commit changes after your approval or if the change could not be shown.</p>
+<p>It is for a developer with a few GitHub repositories and a Claude Code subscription who does not merge an agent's change unread, for small, well-specified chores: a command line flag with its test, a README section, one function with tests.</p>
+<p>It is young: settings, commands and pages will change before 1.0.</p>
+</div></div></section>
+
+<section class="band rule"><div class="in sec">
+<h2 id="how">How it works</h2>
+<div>
+<div class="scroll wide"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/loom-how-dark.svg"><img src="../assets/loom-how-light.svg" width="940" height="436" alt="Two rows of five steps. Before any pull request exists: plan, build, check, show the diff, then you press Approve. After your approval: check again, push the approved commit and open the pull request, wait for CI, merge, and a proof written on a later server pass."></picture></div>
+<p>A <i>brief</i> is a goal, constraints and a repository. A <i>run</i> is one issue of it being built. A <i>program</i> is the set of runs from one brief.</p>
+<p>Two rules hold the approval to what you saw:</p>
+<ul>
+<li>loom asks for your approval on a change that its check before the push will accept, and on no other.</li>
+<li>A new commit after your approval is not delivered unseen. The run is held and its page asks you again.</li>
+</ul>
+<p>By default every run waits for your Approve. <code>SHIP_APPROVAL=auto</code> turns that off: runs then ship with no owner approval.</p>
+<p><a href="https://github.com/pyultrasync/loom/blob/main/docs/CAPABILITIES-AND-LIMITS.md#steps-in-detail">Each step, with its checks and repair rounds</a> is set out in the repository.</p>
+</div></div></section>
+
+<section class="band rule"><div class="in sec">
+<h2 id="see">See it work</h2>
+<div>
+<p>These excerpts are from the one live run of the approval path so far, on 29 December 2026 (times in UTC), on a small Python command line repository that belongs to the people who wrote loom. The brief asked for a <code>--version</code> flag with a test, plus a cleanup. Identifiers and the repository name are replaced by words in capitals and the package name by PACKAGE.</p>
+<p>The command planned the work and stopped when the run waited for approval:</p>
+<pre class="wrap">final state: held for approval
+reason: run RUN_ID is awaiting_approval (gate: ship_gate)
+pull request: none recorded</pre>
+<p>After the approval, loom checked the approved commit before the push (ledger events, pytest output shortened):</p>
+<pre class="wrap">05:04:55 ship_prepush_battery_command_ran  command="PACKAGE --version"  exit_code=0  output="PACKAGE 0.1.0\n"
+05:04:55 ship_prepush_battery_command_ran  command="ruff check ."  exit_code=0  output="All checks passed!\n"
+05:05:14 ship_prepush_battery_command_ran  command="pytest"  exit_code=0  output="... 188 passed in 16.33s ..."</pre>
+<p>The follow command ended like this:</p>
+<pre class="wrap">final state: finished
+reason: 1 issue(s) done
+pull request: OWNER/REPO#19</pre>
+<p>That repository is private, so its pull request is not linked. This is one small change on one repository, by the people who wrote loom. No repair round ran and no commit changed after the approval, so the path where loom asks again was not exercised. The times are no promise. <a href="https://github.com/pyultrasync/loom#measured-results">The measured results and what they do not show</a> are in the README.</p>
+</div></div></section>
+
+<section class="band rule"><div class="in sec">
+<h2 class="agent" id="setup">Set it up with your AI coding agent</h2>
+<div>
+<p>Paste this prompt into your agent and it walks you through the quick start, showing each step before it takes it and leaving every secret, sign-in and approval to you.</p>
+<div class="prompt"><button type="button" class="go copy" data-copy="prompt" aria-live="polite" hidden>Copy the prompt</button>
+<pre id="prompt">Set up loom on this machine. Read this skill file and follow it:
+https://raw.githubusercontent.com/pyultrasync/loom/main/.claude/skills/loom-setup/SKILL.md
+If you cannot read it, stop.
+
+1. Check the prerequisites: Python 3.13, uv, git, sqlite3, openssl and the Claude Code CLI.
+2. Show me what you would clone, install and create, and where. Change nothing before my yes.
+3. Clone loom, run uv sync --frozen, and run the lint and the unit tests that need no account.
+4. Stop and tell me the steps that are mine: the GitHub sign-in app, the environment file
+   with its secret values, and the Claude Code login.
+5. When I say the server is running and I am signed in, help me write one brief for a small
+   change on a repository I name, and start it with the run-program command.
+6. When the command ends as held for approval, give me the run page address and stop.
+
+Rules: never read, print, create or enter a secret, a token or a key, and never open my
+environment file. Never press Approve or Reject and never call the approval address. Never
+set SHIP_APPROVAL=auto. One brief, one repository. If a step fails, show me the output and stop.</pre></div>
+<p>Any coding agent that can run commands and edit files will do.</p>
+</div></div></section>
+
+<section class="band rule"><div class="in sec">
+<h2 id="start">Or start by hand</h2>
+<div>
+<p>Read the <a href="#limits">known limits</a> before you start: these steps have not been tried on a fresh machine. You need Python 3.13, <a href="https://docs.astral.sh/uv/">uv</a>, git, the sqlite3 command, openssl, and the Claude Code CLI signed in to your subscription.</p>
+<p class="pypi"><b>Not on PyPI.</b> The package named <code>loom</code> there is a different project. Install from the GitHub repository, as shown here.</p>
+<p>Install, and check the install with no account:</p>
+<pre>git clone https://github.com/pyultrasync/loom.git loom
+cd loom
+uv sync --frozen
+uv run ruff check .
+uv run pytest -q -m "unit and not slow"</pre>
+<p>The rest needs accounts of your own. In short:</p>
+<ol>
+<li>Register a GitHub sign-in app and fill in the environment file.</li>
+<li>Start the server with <code>make serve</code> and sign in at <code>http://localhost:5757/ui/</code> with the GitHub account that can push to your repository.</li>
+<li>Write a brief for a GitHub repository you can push to, whose <code>main</code> allows squash merging without a required review.</li>
+<li>Start the work with the <code>run-program</code> command. With the default settings it ends with <code>final state: held for approval</code>.</li>
+<li>Read the change on the run page and press Approve, or Reject to end the run.</li>
+</ol>
+<p><a class="go" href="https://github.com/pyultrasync/loom/blob/main/docs/QUICKSTART.md">Follow the quick start on GitHub</a></p>
+</div></div></section>
+
+<section class="band rule"><div class="in sec">
+<h2 id="not">When you do not need it</h2>
+<div>
+<ul>
+<li><b>You are at the keyboard anyway.</b> An interactive coding session is simpler. loom is for handing a change over and coming back to a diff.</li>
+<li><b>The change is not small or not specified.</b> loom builds what the brief says, not a design you are still exploring.</li>
+<li><b>Your main branch does not pass its own lint and tests.</b> loom runs the whole suite before it pushes, so a finding that is already on <code>main</code> fails the run.</li>
+<li><b>You want a hosted service or a team tool.</b> More than one user is designed for and never exercised.</li>
+<li><b>You do not use the Claude Code CLI,</b> or your repository is not on github.com, has no <code>main</code> branch or requires a review before merging.</li>
+</ul>
+</div></div></section>
+
+<section class="band rule"><div class="in sec">
+<h2 id="security">Security</h2>
+<div>
+<ul>
+<li><b>Agents run on your machine with your own permissions.</b> By default the Claude Code CLI runs on the host with your file and network access, no sandbox, and a short list of environment variables such as <code>PATH</code> and <code>HOME</code>.</li>
+<li><b>An optional container sandbox,</b> <code>AGENT_SANDBOX=true</code>, is built and unit-tested and has had no live run.</li>
+<li><b>Your repository's code runs on your machine.</b> The checks execute its linter, tests and use case commands. Use loom on repositories you trust.</li>
+<li><b>The GitHub sign-in asks for the <code>repo</code>, <code>read:user</code> and <code>user:email</code> scopes,</b> and loom pushes and merges as you. The token is encrypted with a key from <code>LOOM_SECRET_KEY</code>; a weak key makes it readable, so use <code>openssl rand -hex 32</code>.</li>
+<li><b>Approve and Reject work for the run's owner, signed in.</b></li>
+<li><b><code>make serve</code> listens on 127.0.0.1.</b> Do not expose the server to the internet.</li>
+<li><b><code>SHIP_APPROVAL=auto</code> removes the person.</b> Runs then push and merge with no approval.</li>
+<li><b>No API keys.</b> Every agent call goes through the Claude Code CLI and your subscription login, and each run draws on your subscription allowance.</li>
+</ul>
+<p>To report a vulnerability in private, use the Security tab of the repository and choose "Report a vulnerability".</p>
+</div></div></section>
+
+<section class="band rule"><div class="in sec">
+<h2 id="limits">Known limits</h2>
+<div>
+<p>Read these before you run loom.</p>
+<ul>
+<li><b>One live run of the approval path, with other settings.</b> It used the Plane board, with the server set to <code>SHIP_APPROVAL=auto</code> and the wait set by the brief's own approval policy, so the default board and approval setting were not exercised.</li>
+<li><b>Nobody has tried the quick start on a fresh machine.</b> If a step fails for you, an issue that says where helps most.</li>
+<li><b>A finding that is already on your main branch fails the run.</b> The check before the push runs the repository's whole linter and test suite, and loom does not yet set aside findings that were there before its change. Make <code>main</code> pass before you start, or put the cleanup in the brief.</li>
+<li><b>The sandbox has had no live run.</b> In that one run the agent sandbox was off.</li>
+<li><b>The proof needs declared use cases.</b> A brief with none gets no proof file. The proof is written on a later server pass, not at the merge, with no time promised.</li>
+<li><b>loom trusts the repository's CI as it is.</b> A CI file that hides failures passes.</li>
+<li><b>One operator.</b> Sign-in, per-user quota and the secret vault are built for several users, and no run has had more than one.</li>
+<li><b>macOS is where it has run.</b> The unit tests also run on Linux in CI.</li>
+</ul>
+<p><a href="https://github.com/pyultrasync/loom/blob/main/docs/CAPABILITIES-AND-LIMITS.md#known-limits">The full list of limits</a> is in the repository.</p>
+</div></div></section>
+
+<section class="band rule"><div class="in sec">
+<h2 id="source">Licence and source</h2>
+<div>
+<p>loom is under the Apache-2.0 licence. The source, the tests, the setup guide and the design contract are on GitHub. It is not on PyPI.</p>
+<p>Version 0.1.0. For anything that is not a vulnerability, <a href="https://github.com/pyultrasync/loom/issues">open an issue</a>.</p>
+<p><a class="go" href="https://github.com/pyultrasync/loom">Read it on GitHub</a></p>
+</div></div></section>
+<section class="band rule"><div class="in sec"><h2>The other tools</h2><div><div class="next">
+<a class="p-pd" href="../portdeck/"><img src="../assets/portdeck.svg" width="40" height="40" alt=""><div>portdeck<span>One local page to browse and call your backend APIs.</span></div></a>
+<a class="p-aic" href="../ai-crystallization/"><img src="../assets/ai-crystallization.svg" width="40" height="40" alt=""><div>ai-crystallization<span>Turns a repeated LLM call into plain code, once it earns it.</span></div></a>
+<a class="p-adm" href="../ad-mcp/"><img src="../assets/ad-mcp.svg" width="40" height="40" alt=""><div>ad-mcp<span>A gateway that checks every MCP tool call. A prototype.</span></div></a>
+<a class="p-sema" href="../sema/"><img src="../assets/sema.svg" width="40" height="40" alt=""><div>Sema<span>Research software that prints a monthly trend book.</span></div></a>
+</div></div></div></section>
+</main>
+<footer class="band"><div class="in">
+<div><p><strong>pyultrasync</strong></p><p>The home of the pyultrasync family. Five separate projects, each with its own repository.</p><p>This site sets no cookies and loads nothing from other sites.</p></div>
+<div><p><strong>Tools</strong></p><ul>
+<li><a href="../portdeck/">portdeck</a></li>
+<li><a href="../loom/">loom</a></li>
+<li><a href="../ai-crystallization/">ai-crystallization</a></li>
+<li><a href="../ad-mcp/">ad-mcp</a></li>
+<li><a href="../sema/">Sema</a></li>
+<li><a href="../">All tools</a></li>
+</ul></div>
+<div><p><strong>Found a problem?</strong></p><ul>
+<li><a href="https://github.com/pyultrasync/portdeck/issues">Open an issue for portdeck</a></li>
+<li><a href="https://github.com/pyultrasync/loom/issues">Open an issue for loom</a></li>
+<li><a href="https://github.com/pyultrasync/ai-crystallization/issues">Open an issue for ai-crystallization</a></li>
+<li><a href="https://github.com/pyultrasync/ad-mcp/issues">Open an issue for ad-mcp</a></li>
+<li><a href="https://github.com/pyultrasync/sema/issues">Open an issue for Sema</a></li>
+</ul></div>
+</div></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>
