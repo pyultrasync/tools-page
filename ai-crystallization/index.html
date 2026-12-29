@@ -50,7 +50,7 @@
 <li><div class="pic"><svg class="" style="--w:296;--t:84;--b:58" viewBox="624 0 296 285" role="img" aria-label="A white block of plain Python code: a four line function that turns the date text into 2025-01-20. A dashed line leads from it back to the AI circle: about 1 in 10 is still checked."><g class="w"><use href="#streams"/><use href="#back"/></g><path class="code" d="M637 90H901L914 103V207L901 220H637L624 207V103Z"/><text class="m" x="635.0" y="124"><tspan class="k">def</tspan> to_iso(s):</text><text class="m" x="676.0" y="150">d = datetime.strptime(</text><text class="m" x="705" y="176">s, <tspan class="s">"%A, %B %d, %Y"</tspan>)</text><text class="m" x="676.0" y="202"><tspan class="k">return</tspan> str(d.date())</text></svg><svg class="w" style="--w:160;--t:0;--b:0" viewBox="920 0 160 285" role="img" aria-label="The three lines end in the ai-crystallization logo."><g class="w"><use href="#streams"/><use href="#back"/></g><svg x="928" y="81" width="148" height="148" viewBox="0 0 64 64"><mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><rect width="64" height="64" fill="#fff"/><circle cx="12" cy="52" r="16" fill="#000"/><path d="M34.07 38.94 A14.5 14.5 0 0 1 32.25 12.94 L46.75 12.94 L54 25.5 L46.75 38.06" fill="none" stroke="#000" stroke-width="6.5"/><circle cx="34.07" cy="38.94" r="3.25" fill="#000"/></mask><rect x=".5" y=".5" width="63" height="63" rx="13.5" fill="#fff"/><rect width="64" height="64" rx="14" fill="#129BE4" mask="url(#cut)"/><circle cx="12" cy="52" r="11" fill="#F2591A"/></svg></svg></div>
 <h3>Code takes over</h3><p>It answers what it has learned. Anything else still goes to the model.</p></li>
 </ol>
-<p class="back">The model still checks about 1 answer in 10. One mismatch, and it gets the job back.</p>
+<p class="back">The model still checks about 1 answer in 10. One mismatch hands the job back to the model. A table of remembered answers comes back without that one once it has matched again.</p>
 <p class="note">The check compares code with the model's own answer, not with the truth. The numbers are the default settings.</p>
 </div></section>
 <nav class="onpage" aria-label="On this page"><ul class="in"><li><a href="#what">What it is</a></li><li><a href="#setup">Set it up</a></li><li><a href="#see">See it work</a></li><li><a href="#cache">Why not just a cache?</a></li><li><a href="#suits">Who it suits</a></li><li><a href="#source">Licence and source</a></li></ul></nav>
@@ -58,7 +58,7 @@
 <section class="band"><div class="in sec">
 <h2 id="what">What it is</h2>
 <div>
-<p>A Python library for developers who already have a function that asks a model for a typed answer. You add one decorator, and the callers of your function do not change. Version 0.1.0, Python 3.12 or newer, Apache-2.0 licence.</p>
+<p>A Python library for developers who already have a function that asks a model for a typed answer. You add one decorator, and the callers of your function do not change. Version 0.2.0, Python 3.12 or newer, Apache-2.0 licence.</p>
 <p><a class="go" href="https://github.com/pyultrasync/ai-crystallization">Read it on GitHub</a><a href="https://pypi.org/project/ai-crystallization/">See it on PyPI</a></p>
 </div></div></section>
 
@@ -94,9 +94,9 @@ scouted -> built
 built -> shadowing
 shadowing -> serving
 stage: serving
-answered by the function: 8, by the crystal: 8
-compared by the canary: 5, outcomes: ['canary_match']</pre>
-<p>The function answered the first 8 calls while a candidate was built and compared with it. The candidate, now called the <i>crystal</i>, answered the next 8, and the <i>canary</i> checked 5 of those against the function.</p>
+answered by the function: 10, by the crystal: 6
+compared by the canary: 4, outcomes: ['canary_match']</pre>
+<p>The function answered the first 10 calls while a candidate was built and compared with it. The candidate, now called the <i>crystal</i>, answered the next 6, and the <i>canary</i> checked 4 of those against the function.</p>
 <div class="scroll"><table class="plain">
 <thead><tr><th scope="col">Stage</th><th scope="col">Who answers</th><th scope="col">What happens</th></tr></thead>
 <tbody>
@@ -121,10 +121,11 @@ compared by the canary: 5, outcomes: ['canary_match']</pre>
 <tr><th scope="row">Calls until the change was noticed</th><td>never</td><td>146</td></tr>
 </tbody></table></div>
 <p class="fine">One trial, 27 December 2026, version 0.1.0: sorting merchant names into three groups. Library figures are the middle of 20 runs; in one of them it never noticed the change. Every answer from code came from remembered answers, not from a written function. Data: District of Columbia open data, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+<p class="fine">The saved answers behind these figures were recorded with the maintainer's own Claude Code instructions loaded. Those have nothing to do with the job, and answers recorded without them may differ. Replayed offline on the same recorded answers, version 0.2.0 comes close to a cautious cache and does not beat it: on the steady job code answered 242 of 600 calls against the cache's 253, and after the instructions changed it let out 11 outdated answers against 13.</p>
 <p>What the library adds:</p>
 <ul>
 <li><b>Code you can read and test.</b> A rule that you or a model writes is plain Python. It answers only after it has matched your function.</li>
-<li><b>A check that steps back.</b> One mismatch hands the job back to the model. A cache never checks.</li>
+<li><b>A check that steps back.</b> One mismatch hands the job back to the model until code has earned it again. A cache never checks.</li>
 <li><b>A record.</b> See who answered, what was checked, and when code took over or stepped back.</li>
 <li><b>An undo.</b> One command hands the job back to your function for good.</li>
 </ul>
@@ -133,7 +134,7 @@ compared by the canary: 5, outcomes: ['canary_match']</pre>
 <section class="band rule"><div class="in sec">
 <h2 id="suits">Who it suits</h2>
 <div>
-<p>Jobs where the model gives the same answer each time an input repeats. If the model contradicts itself early on, the library may never start, and your function keeps answering every call.</p>
+<p>Jobs where each input has one right answer that code can work out from the input itself, such as putting a date, an amount or a reference number into a fixed format. So far we have shown this only on a small set of dates. Labelling and routing jobs are a poor fit: in our tests the model often did not give the same answer twice, and where it did, the rules it wrote still differed from it too often to take over, so most calls stayed with your function or with the table of answers it had already given.</p>
 <p>A change in the prompt or the model can take many calls to notice. Until then, code can give outdated answers.</p>
 </div></div></section>
 
