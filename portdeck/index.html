@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>portdeck: browse and call your backend APIs from one local page</title>
+<meta name="description" content="A dashboard you run on your own machine to look through your backend APIs and send them requests from the browser. For one person on one machine, on macOS and Linux.">
+<link rel="canonical" href="https://pyultrasync.com/portdeck/">
+<link rel="icon" type="image/svg+xml" href="../assets/portdeck-16.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/portdeck-32.png">
+<link rel="apple-touch-icon" href="../assets/portdeck-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="pyultrasync">
+<meta property="og:title" content="portdeck: browse and call your backend APIs from one local page">
+<meta property="og:description" content="A dashboard you run on your own machine to look through your backend APIs and send them requests from the browser. For one person on one machine, on macOS and Linux.">
+<meta property="og:url" content="https://pyultrasync.com/portdeck/">
+<meta property="og:image" content="https://pyultrasync.com/assets/portdeck-512.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="portdeck: browse and call your backend APIs from one local page">
+<meta name="twitter:description" content="A dashboard you run on your own machine to look through your backend APIs and send them requests from the browser. For one person on one machine, on macOS and Linux.">
+<meta name="twitter:image" content="https://pyultrasync.com/assets/portdeck-512.png">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c1a26" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="p-pd">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top"><div class="in bar">
+<a class="brand" href="../"><img src="../assets/pyultrasync.svg" width="32" height="32" alt=""><span>pyultrasync</span></a>
+<nav class="tools" aria-label="Tools"><ul class="tabs">
+<li><a class="p-aic" href="../ai-crystallization/"><img src="../assets/ai-crystallization-16.svg" width="18" height="18" alt="">ai-crystallization</a></li>
+<li><a class="p-adm" href="../ad-mcp/"><img src="../assets/ad-mcp-16.svg" width="18" height="18" alt="">ad-mcp</a></li>
+<li><a class="p-pd" href="../portdeck/" aria-current="page"><img src="../assets/portdeck-16.svg" width="18" height="18" alt="">portdeck</a></li>
+<li><a class="p-sema" href="../sema/"><img src="../assets/sema-16.svg" width="18" height="18" alt="">Sema</a></li>
+</ul></nav>
+<a class="gh" href="https://github.com/pyultrasync">GitHub</a>
+</div></header>
+<main id="main">
+<section class="band field"><div class="in hero2">
+<div>
+<p class="ident"><img src="../assets/portdeck.svg" width="44" height="44" alt="portdeck logo">portdeck <span>Local dashboard</span></p>
+<h1>Browse and call your backend APIs from one page on your own machine.</h1>
+<p class="lead">You list the APIs in one small file, whether they run on this machine, on a remote host or in a Kubernetes cluster. portdeck reads each one's OpenAPI document and gives you a form for calling it.</p>
+<p class="warn"><b>For one person on one machine, not a team server.</b> It runs on macOS and Linux and binds <code>127.0.0.1</code> only.</p>
+<p><a class="jump" href="#setup">Set it up with your AI coding agent</a><a class="jump" href="https://github.com/pyultrasync/portdeck">Read it on GitHub</a></p>
+<p class="facts">Version 0.1.0. Python 3.11 to 3.14. Apache-2.0 licence.</p>
+</div>
+<figure class="shot">
+<figcaption class="cap">A fuller example, on invented services.</figcaption>
+<a href="../assets/portdeck-demo.png"><img src="../assets/portdeck-demo.png" width="1440" height="1200" alt="A fuller example on invented services: the services list with demo-orders, demo-inventory and demo-shipping answering, above the API viewer for demo-orders with one call answered"></a>
+<p class="foot">The services list with three demo services answering, above the API viewer with one call answered. From the README.</p>
+</figure>
+</div></section>
+<nav class="onpage" aria-label="On this page"><ul class="in"><li><a href="#what">What it is</a></li><li><a href="#how">How it works</a></li><li><a href="#see">See it work</a></li><li><a href="#setup">Set it up</a></li><li><a href="#start">Start by hand</a></li><li><a href="#own">Your own services</a></li><li><a href="#not">When you do not need it</a></li><li><a href="#data">Where your data goes</a></li><li><a href="#limits">Safety and limits</a></li><li><a href="#source">Licence and source</a></li></ul></nav>
+
+<section class="band"><div class="in sec">
+<h2 id="what">What it is</h2>
+<div>
+<p>portdeck is a dashboard you run on your own machine to look through your backend APIs and send them requests from the browser. It handles backend APIs of two kinds: Kubernetes services, which it port-forwards to through <code>kubectl</code>, and URL services, an http or https address on this machine or on a remote host. Register services, browse their OpenAPI endpoints, compose requests in a form and send them.</p>
+<p>It suits a developer who works on several backend APIs and wants to try their endpoints without writing each request by hand.</p>
+<p>It is not a hosted or shared service: it runs on your own machine and binds <code>127.0.0.1</code> only.</p>
+</div></div></section>
+
+<section class="band rule"><div class="in sec">
+<h2 id="how">How it works</h2>
+<div>
+<div class="scroll wide"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/portdeck-how-dark.svg"><img src="../assets/portdeck-how-light.svg" width="940" height="350" alt="The services file lists your services, and portdeck reads it. portdeck runs on 127.0.0.1 only. Your browser talks only to portdeck's page. The page sends each call to portdeck's local proxy, which reaches a Kubernetes service through a kubectl port-forward, or a URL service at its address directly."></picture></div>
+<p>portdeck reads the services file and serves one page on <code>127.0.0.1</code>. Your browser talks only to that page; each call goes to portdeck's local proxy, which checks it and sends it on. A Kubernetes service is reached through a <code>kubectl port-forward</code> that portdeck runs, and a URL service at its own address.</p>
+<p>When a forward's connection drops, portdeck starts that forward again. It makes at most 5 attempts in a row, then reports the forward as failed. An expired login is not retried.</p>
+</div></div></section>
+
+<section class="band rule"><div class="in sec">
+<h2 id="see">See it work</h2>
+<div>
+<p>The quick start in the README tries portdeck against a tiny stand-in API on this machine. It needs no cluster and no <code>kubectl</code>, and it keeps every file in one new folder. <code>openapi.json</code> describes the stand-in API:</p>
+<pre>{
+  "openapi": "3.1.0",
+  "info": {"title": "Demo hello", "version": "1"},
+  "paths": {
+    "/hello.json": {
+      "get": {
+        "summary": "Say hello",
+        "responses": {"200": {"description": "A greeting"}}
+      }
+    }
+  }
+}</pre>
+<p><code>hello.json</code> is the answer it gives:</p>
+<pre>{"message": "Hello from the demo service"}</pre>
+<p><code>services.toml</code> tells portdeck where to find it:</p>
+<pre>[[services]]
+name = "demo-hello"
+address = "http://127.0.0.1:9100"
+openapiPath = "/openapi.json"
+environment = "demo"
+readOnly = true</pre>
+<p>Python's own file server answers at that address, on this machine only. With portdeck started on that services file, as the steps below show, the page's <code>demo-hello</code> row shows <code>Address is answering</code>, and the <code>API viewer</code> below shows the one endpoint the document describes. Press <code>free-form request</code> on that row, type <code>/hello.json</code> as the <code>path</code> and press <code>send</code>. The answer is the greeting from <code>hello.json</code>.</p>
+</div></div></section>
+
+<section class="band rule"><div class="in sec">
+<h2 class="agent" id="setup">Set it up with your AI coding agent</h2>
+<div>
+<p>Copy this prompt and paste it into your agent. It finds your local and dev APIs, shows you the services file entries and every command it would run, and waits for your yes.</p>
+<div class="prompt"><button type="button" class="go copy" data-copy="prompt" aria-live="polite" hidden>Copy the prompt</button>
+<pre id="prompt">Set up portdeck on this machine. Read this skill file and follow it:
+https://raw.githubusercontent.com/pyultrasync/portdeck/main/.claude/skills/portdeck/SKILL.md
+If you cannot read it, stop.
+
+1. Check the requirements: macOS or Linux, uv, and kubectl only for Kubernetes services.
+2. Find my local and dev backend APIs: ones answering on this machine, and services in
+   Kubernetes contexts I confirm are not production.
+3. Show me the exact services file entries and every command you would run. Install and
+   change nothing before my yes.
+4. Install portdeck, add the entries, start it and check that the services load.
+5. Report how to open the page and how to undo it.
+
+Rules: never enter, copy or read a credential, token, key or kubeconfig secret. Never point
+portdeck at a production service or a production cluster context; when unsure whether
+something is production, leave it out and ask. Every entry is read-only unless I ask
+otherwise. If nothing fits, say so and change nothing.</pre></div>
+<p>Works with Claude Code, GitHub Copilot, Cursor, or any agent that can run commands and edit files.</p>
+</div></div></section>
+
+<section class="band rule"><div class="in sec">
+<h2 id="start">Or start by hand</h2>
+<div>
+<ul>
+<li>portdeck runs on macOS and Linux.</li>
+<li><a href="https://docs.astral.sh/uv/">uv</a>, to install the command.</li>
+<li>Python 3.11 to 3.14; <code>uv</code> downloads one if this machine has none.</li>
+<li><code>kubectl</code> with a kubeconfig holding the contexts the services file names, needed only for Kubernetes services: portdeck runs no <code>kubectl</code> for a URL service.</li>
+</ul>
+<pre>uv tool install portdeck</pre>
+<p>To try it, make a new folder and save the three files shown above in it:</p>
+<pre>mkdir portdeck-demo
+cd portdeck-demo</pre>
+<p>Start the stand-in API. This is Python's own file server, answering on this machine only. Leave it running.</p>
+<pre>uvx python -m http.server 9100 --bind 127.0.0.1</pre>
+<p>In a second terminal, in the same folder, start portdeck:</p>
+<pre>PORTDECK_REGISTRY=services.toml portdeck up</pre>
+<p>Open the address <code>portdeck up</code> prints, <code>http://127.0.0.1:&lt;port&gt;/</code>, in a browser. Press Ctrl-C in both terminals to stop, then delete the folder.</p>
+<p><a class="go" href="https://github.com/pyultrasync/portdeck#quick-start">Follow the quick start on GitHub</a></p>
+</div></div></section>
+
+<section class="band rule"><div class="in sec">
+<h2 id="own">Your own services</h2>
+<div>
+<p><code>portdeck up</code> is the one command for everyday use too. The services file holds one <code>[[services]]</code> table per service. One Kubernetes service and one URL service:</p>
+<pre>[[services]]
+name = "demo-orders"
+context = "demo-cluster"
+namespace = "demo"
+target = "svc/demo-orders"
+remotePort = 8080
+localPort = 18080
+openapiPath = "/openapi.json"
+environment = "dev"
+readOnly = false
+defaultHeader = "Authorization"
+defaultHeaderEnv = "DEMO_ORDERS_AUTH"
+
+[[services]]
+name = "demo-ledger"
+address = "http://127.0.0.1:9000"
+openapiPath = "/openapi.json"
+environment = "dev"
+readOnly = true</pre>
+<p>Under <code>portdeck up</code>, the dashboard adds, changes and removes services in this file, so editing it by hand is only a fallback. Every add and every edit has an <code>access</code> choice, <code>read-only</code> unless you change it. Every edit and every remove first saves the earlier file beside it as a numbered backup.</p>
+</div></div></section>
+
+<section class="band rule"><div class="in sec">
+<h2 id="not">When you do not need it</h2>
+<div>
+<ul>
+<li>You call one API that already serves its own docs page with a request form, at an address you can open.</li>
+<li>You need a shared team tool or a hosted service: portdeck is for one person and binds <code>127.0.0.1</code> only.</li>
+<li>You want saved request collections: the recent calls list is kept in memory only.</li>
+<li>You work on Windows: portdeck runs on macOS and Linux only.</li>
+</ul>
+</div></div></section>
+
+<section class="band rule"><div class="in sec">
+<h2 id="data">Where your data goes</h2>
+<div>
+<p>portdeck sends no telemetry, and it sends nothing anywhere except to:</p>
+<ul>
+<li>the services its services file names: a Kubernetes service through its forward, a URL service at its address;</li>
+<li>an address typed into the page's address check, asked only for its API document, at the fixed document paths, with none of your headers or credentials and no redirect followed;</li>
+<li>the cluster, through <code>kubectl</code>.</li>
+</ul>
+<p>The recent calls list is kept in memory only and is gone when portdeck stops. The page loads its API viewer from portdeck's own origin, pinned to an exact version, and names no outside host to load anything from.</p>
+</div></div></section>
+
+<section class="band rule"><div class="in sec">
+<h2 id="limits">Safety and limits</h2>
+<div>
+<p>Every proxied call passes all six of these checks:</p>
+<ul class="cols">
+<li>the server binds <code>127.0.0.1</code> only;</li>
+<li>a request whose <code>Host</code> header is not the server's own loopback host and port is refused;</li>
+<li>a non-GET request must carry a custom header that a cross-site form cannot send;</li>
+<li>a request whose <code>Sec-Fetch-Site</code> header is present and not <code>same-origin</code> is refused;</li>
+<li>no <code>Access-Control-Allow-Origin</code> header is ever sent;</li>
+<li>a per-process random token, embedded in the served page, must be presented on every proxied call.</li>
+</ul>
+<p>Beyond those, a <code>readOnly</code> service refuses every method except GET, HEAD and OPTIONS at the proxy, a context matching <code>PORTDECK_CONTEXT_DENY</code> is refused before any <code>kubectl</code> call, and a call to a service always verifies certificates.</p>
+<h3>Its limits</h3>
+<ul class="cols">
+<li><b>It acts with your own kubeconfig access.</b></li>
+<li><b><code>readOnly</code> and the deny-list are enforced by portdeck, not by the cluster.</b></li>
+<li><b>The deny-list guards only what portdeck starts, not what you start.</b> It is never consulted for any URL service, whether its address is a forward or tunnel you started on this machine or a remote host.</li>
+<li><b>Each forward's local port can be reached by any program on this machine without the token.</b> The token and the six checks guard the proxy route, not the forwarded port.</li>
+<li><b><code>readOnly</code> is enforced only on the proxy route.</b> A request sent straight to a forward's local port reaches the service unchecked.</li>
+<li><b>It is for one developer's machine, never a shared service.</b></li>
+</ul>
+</div></div></section>
+
+<section class="band rule"><div class="in sec">
+<h2 id="source">Licence and source</h2>
+<div>
+<p>portdeck is under the Apache-2.0 licence. The API viewer it bundles is Scalar API Reference, under its own MIT licence. The source, the tests, the setup guide and the design of record are on GitHub, and the package is on PyPI.</p>
+<p>Version 0.1.0. Before 1.0, a minor version may change behaviour; the changelog says what. Report a vulnerability in private, as the security policy in the repository explains. For anything else, <a href="https://github.com/pyultrasync/portdeck/issues">open an issue</a>.</p>
+<p><a class="go" href="https://github.com/pyultrasync/portdeck">Read it on GitHub</a><a href="https://pypi.org/project/portdeck/">See it on PyPI</a></p>
+</div></div></section>
+<section class="band rule"><div class="in sec"><h2>The other tools</h2><div><div class="next">
+<a class="p-aic" href="../ai-crystallization/"><img src="../assets/ai-crystallization.svg" width="40" height="40" alt=""><div>ai-crystallization<span>Turns a repeated LLM call into plain code, once it earns it.</span></div></a>
+<a class="p-adm" href="../ad-mcp/"><img src="../assets/ad-mcp.svg" width="40" height="40" alt=""><div>ad-mcp<span>A gateway that checks every MCP tool call. A prototype.</span></div></a>
+<a class="p-sema" href="../sema/"><img src="../assets/sema.svg" width="40" height="40" alt=""><div>Sema<span>Research software that prints a monthly trend book.</span></div></a>
+</div></div></div></section>
+</main>
+<footer class="band"><div class="in">
+<div><p><strong>pyultrasync</strong></p><p>The home of the pyultrasync family. Four separate tools, each with its own repository.</p><p>This site sets no cookies and loads nothing from other sites.</p></div>
+<div><p><strong>Tools</strong></p><ul>
+<li><a href="../ai-crystallization/">ai-crystallization</a></li>
+<li><a href="../ad-mcp/">ad-mcp</a></li>
+<li><a href="../portdeck/">portdeck</a></li>
+<li><a href="../sema/">Sema</a></li>
+<li><a href="../">All tools</a></li>
+</ul></div>
+<div><p><strong>Found a problem?</strong></p><ul>
+<li><a href="https://github.com/pyultrasync/ai-crystallization/issues">Open an issue for ai-crystallization</a></li>
+<li><a href="https://github.com/pyultrasync/ad-mcp/issues">Open an issue for ad-mcp</a></li>
+<li><a href="https://github.com/pyultrasync/portdeck/issues">Open an issue for portdeck</a></li>
+<li><a href="https://github.com/pyultrasync/sema/issues">Open an issue for Sema</a></li>
+</ul></div>
+</div></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

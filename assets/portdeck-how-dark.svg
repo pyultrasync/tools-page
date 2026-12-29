@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 350" width="940" height="350" role="img" aria-labelledby="t d" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif">
+<title id="t">How portdeck reaches your services</title>
+<desc id="d">The services file lists your services, and portdeck reads it. portdeck runs on 127.0.0.1 only. Your browser talks only to portdeck&#39;s page. The page sends each call to portdeck&#39;s local proxy, which reaches a Kubernetes service through a kubectl port-forward, or a URL service at its address directly.</desc>
+<style>
+  /* Every colour of this picture is in this block. */
+  .fg { fill: #f0f6fc; }
+  .muted { fill: #9198a1; }
+  .line { stroke: #6e7681; }
+  .head { fill: #6e7681; }
+  .box { fill: #151b23; stroke: #3d444d; }
+  .accent { fill: #4493f8; }
+  .accent-box { fill: #121d2f; stroke: #4493f8; }
+</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="head"/></marker></defs>
+<rect x="250" y="14" width="200" height="56" rx="8" class="box" stroke-width="1"/>
+<text x="350.0" y="40" font-size="15" font-weight="600" text-anchor="middle" class="fg">your browser</text>
+<text x="350.0" y="61" font-size="13" text-anchor="middle" class="muted">talks only to portdeck</text>
+<rect x="230" y="96" width="440" height="240" rx="10" class="accent-box" stroke-width="1.5"/>
+<text x="650" y="124" font-size="15" font-weight="600" text-anchor="end" class="accent">portdeck, on 127.0.0.1 only</text>
+<path d="M350 74V146" class="line" fill="none" stroke-width="1.5" marker-start="url(#a)" marker-end="url(#a)"/>
+<rect x="250" y="150" width="200" height="60" rx="8" class="box" stroke-width="1"/>
+<text x="350.0" y="176" font-size="15" font-weight="600" text-anchor="middle" class="fg">page</text>
+<text x="350.0" y="197" font-size="13" text-anchor="middle" class="muted">services list, API viewer</text>
+<path d="M350 214V236" class="line" fill="none" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="250" y="240" width="200" height="80" rx="8" class="box" stroke-width="1"/>
+<text x="350.0" y="266" font-size="15" font-weight="600" text-anchor="middle" class="fg">local proxy</text>
+<text x="350.0" y="287" font-size="13" text-anchor="middle" class="muted">checks each call,</text>
+<text x="350.0" y="304" font-size="13" text-anchor="middle" class="muted">then sends it on</text>
+<rect x="486" y="150" width="166" height="72" rx="8" class="box" stroke-width="1"/>
+<text x="569.0" y="176" font-size="15" font-weight="600" text-anchor="middle" class="fg">port-forward</text>
+<text x="569.0" y="197" font-size="13" text-anchor="middle" class="muted">through kubectl</text>
+<rect x="486" y="248" width="166" height="72" rx="8" class="box" stroke-width="1"/>
+<text x="569.0" y="274" font-size="15" font-weight="600" text-anchor="middle" class="fg">direct address</text>
+<text x="569.0" y="295" font-size="13" text-anchor="middle" class="muted">no kubectl</text>
+<path d="M454 266H468V186H482" class="line" fill="none" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M454 284H482" class="line" fill="none" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="20" y="150" width="180" height="100" rx="8" class="box" stroke-width="1"/>
+<text x="110.0" y="176" font-size="15" font-weight="600" text-anchor="middle" class="fg">services file</text>
+<text x="110.0" y="197" font-size="13" text-anchor="middle" class="muted">one [[services]] table</text>
+<text x="110.0" y="214" font-size="13" text-anchor="middle" class="muted">per service</text>
+<path d="M204 200H226" class="line" fill="none" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="712" y="150" width="208" height="72" rx="8" class="box" stroke-width="1"/>
+<text x="816.0" y="176" font-size="15" font-weight="600" text-anchor="middle" class="fg">Kubernetes service</text>
+<text x="816.0" y="197" font-size="13" text-anchor="middle" class="muted">in a cluster context</text>
+<rect x="712" y="248" width="208" height="72" rx="8" class="box" stroke-width="1"/>
+<text x="816.0" y="274" font-size="15" font-weight="600" text-anchor="middle" class="fg">URL service</text>
+<text x="816.0" y="295" font-size="13" text-anchor="middle" class="muted">this machine or a remote host</text>
+<path d="M656 186H708" class="line" fill="none" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M656 284H708" class="line" fill="none" stroke-width="1.5" marker-end="url(#a)"/>
+</svg>
