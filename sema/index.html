@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sema: research software that prints a monthly trend book</title>
+<meta name="description" content="Research software that builds a monthly trend-following book over 17 US ETFs and prints it. Not investment advice. It makes no performance claim, and nothing is traded for you.">
+<link rel="canonical" href="https://pyultrasync.com/sema/">
+<link rel="icon" type="image/svg+xml" href="../assets/sema-16.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/sema-32.png">
+<link rel="apple-touch-icon" href="../assets/sema-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="pyultrasync">
+<meta property="og:title" content="Sema: research software that prints a monthly trend book">
+<meta property="og:description" content="Research software that builds a monthly trend-following book over 17 US ETFs and prints it. Not investment advice. It makes no performance claim, and nothing is traded for you.">
+<meta property="og:url" content="https://pyultrasync.com/sema/">
+<meta property="og:image" content="https://pyultrasync.com/assets/sema-512.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Sema: research software that prints a monthly trend book">
+<meta name="twitter:description" content="Research software that builds a monthly trend-following book over 17 US ETFs and prints it. Not investment advice. It makes no performance claim, and nothing is traded for you.">
+<meta name="twitter:image" content="https://pyultrasync.com/assets/sema-512.png">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c1a26" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="p-sema">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top"><div class="in bar">
+<a class="brand" href="../"><img src="../assets/pyultrasync.svg" width="32" height="32" alt=""><span>pyultrasync</span></a>
+<nav class="tools" aria-label="Tools"><ul class="tabs">
+<li><a class="p-aic" href="../ai-crystallization/"><img src="../assets/ai-crystallization-16.svg" width="18" height="18" alt="">ai-crystallization</a></li>
+<li><a class="p-adm" href="../ad-mcp/"><img src="../assets/ad-mcp-16.svg" width="18" height="18" alt="">ad-mcp</a></li>
+<li><a class="p-sema" href="../sema/" aria-current="page"><img src="../assets/sema-16.svg" width="18" height="18" alt="">Sema</a></li>
+</ul></nav>
+<a class="gh" href="https://github.com/pyultrasync">GitHub</a>
+</div></header>
+<main id="main">
+<section class="band field"><div class="in hero2">
+<div>
+<p class="ident"><img src="../assets/sema.svg" width="44" height="44" alt="Sema logo">Sema <span>Research software</span></p>
+<h1>Research software that builds a monthly trend-following book over 17 US ETFs and prints it.</h1>
+<p class="warn"><b>Research software, not investment advice.</b> It makes no performance claim. Nothing is traded for you.</p>
+<p class="lead">One command prints a book with no account and no key, and every step from prices to weights is plain Python with tests.</p>
+<p><a class="jump" href="#start">Print a book</a><a class="jump" href="https://github.com/pyultrasync/sema">Read it on GitHub</a></p>
+<p class="facts">Python 3.11 or newer. Apache-2.0 licence.</p>
+</div>
+<figure class="shot">
+<figcaption class="cap">A sample on made-up prices. Not a real book.</figcaption>
+<pre class="wrap">Trend book of 2026-12-01 (prices: made-up prices, fixed seed)
+Figures: no performance figure is published in this repository.
+Exposure by class: bond +41%, cmdty +14%, eq +49%, reit +11%
+
+LONG SPY [eq]  +20.62%
+LONG QQQ [eq]  +18.42%
+LONG EFA [eq]  +14.46%
+SHORT IWM [eq]  -12.83%
+...
+This is research output, not investment advice, and nothing is traded for you.</pre>
+<p class="foot">The README's sample, built from a seeded random walk. Most lines are cut here; the longer cut is under See it work.</p>
+</figure>
+</div></section>
+<nav class="onpage" aria-label="On this page"><ul class="in"><li><a href="#what">What it is</a></li><li><a href="#how">How it works</a></li><li><a href="#see">See it work</a></li><li><a href="#start">Start</a></li><li><a href="#inside">What is in it</a></li><li><a href="#limits">Limits</a></li><li><a href="#advice">Not advice</a></li><li><a href="#source">Licence and source</a></li></ul></nav>
+
+<section class="band"><div class="in sec">
+<h2 id="what">What it is</h2>
+<div>
+<p>Sema takes daily prices for 17 exchange-traded funds that cover stocks, bonds, commodities and real estate. Each month it looks at every fund's trend over the past year, decides LONG or SHORT, sizes the position by how much the fund moves, and prints the result as a <i>trend book</i>. It keeps a forward record of that book, month by month, that is only ever appended to. It can also run as a private Telegram bot that answers the same commands.</p>
+<p>It is for people who study trend following and want readable code they can run and change.</p>
+</div></div></section>
+
+<section class="band rule"><div class="in sec">
+<h2 id="how">How it works</h2>
+<div>
+<ol class="flow" aria-label="Three steps: prices, then the trend book, then the printed result">
+<li><strong>1. Prices</strong><span>Daily closes for 17 ETFs</span><span>Yahoo Finance via yfinance,</span><span>or your own data key</span></li>
+<li class="main"><strong>2. Trend book</strong><span>Month-end closes</span><span>12-month trend: LONG or SHORT</span><span>sized by risk, capped per fund</span></li>
+<li><strong>3. Printed result</strong><span>Date and price source</span><span>One line per fund, with weight</span><span>Exposure by asset class</span></li>
+</ol>
+<ul class="points">
+<li><b>Prices.</b> With no data key, Sema fetches daily closes for the 17 funds from Yahoo Finance through <code>yfinance</code>. With your own data key it reads the same funds from that source instead, and the printed book names the source it used.</li>
+<li><b>Trend book.</b> The daily closes become month-end closes. A fund whose price is above where it was 12 months ago goes LONG, one below goes SHORT. Each position is sized by the inverse of the fund's volatility over the past 12 months and capped at 20% of the book, and the whole book is scaled toward a 10% yearly volatility, with leverage capped at 2. The 20% cap applies before that scaling, so a printed weight can be above 20%. The code is in <code>ai_sema/tsmom.py</code>.</li>
+<li><b>Printed result.</b> The book is printed as text, and stored with its date so the bot, the <code>basket</code> command and the forward record all read the same book.</li>
+</ul>
+</div></div></section>
+
+<section class="band rule"><div class="in sec">
+<h2 id="see">See it work</h2>
+<div>
+<p><b>This is the program's real output on made-up prices; your book will differ.</b> The prices are a seeded random walk for the 17 funds, the same synthetic panel the backtest tests use. A script in the repository builds the book from them with the same steps as <code>trend-book</code> and prints it with the same printer, fetching nothing.</p>
+<pre class="wrap">Trend book of 2026-12-01 (prices: made-up prices, fixed seed)
+Figures: no performance figure is published in this repository.
+Exposure by class: bond +41%, cmdty +14%, eq +49%, reit +11%
+
+LONG SPY [eq]  +20.62%
+LONG QQQ [eq]  +18.42%
+LONG EFA [eq]  +14.46%
+SHORT IWM [eq]  -12.83%
+LONG IEF [bond]  +10.04%
+LONG TLT [bond]  +9.85%
+LONG EEM [eq]  +8.78%
+LONG SHY [bond]  +8.60%
+...
+LONG GLD [cmdty]  +4.63%
+LONG DBC [cmdty]  +4.28%
+
+This is research output, not investment advice, and nothing is traded for you.</pre>
+<p class="fine">Seven of the 17 fund lines are cut, as in the README, and three more lines of the printout are left out here.</p>
+<p>A weight is the share of the book in that fund: positive for LONG, negative for SHORT. When you run <code>trend-book</code>, the top line names the price source it used.</p>
+</div></div></section>
+
+<section class="band rule"><div class="in sec">
+<h2 id="start">Start</h2>
+<div>
+<p>You need git, <a href="https://docs.astral.sh/uv/">uv</a> and Python 3.11 or newer. In a clone of the repository:</p>
+<pre>git clone https://github.com/pyultrasync/sema.git
+cd sema
+uv sync --locked
+uv run python -m ai_sema trend-book
+uv run python -m ai_sema trend-record</pre>
+<p><code>trend-book</code> prints today's book in the format shown above. It stores the book under <code>state/</code> and builds it at most once a day, so a second run that day prints the stored book. <code>trend-record</code> prints the forward record of the stored books, month by month. A month is counted once it has closed, so on the day you start it shows the start date and zero months priced.</p>
+<p>When no book can be built and none is stored, <code>trend-book</code> prints the reason and exits non-zero.</p>
+<h3 class="agent" id="setup">Or set it up with your AI coding agent</h3>
+<p>Copy this prompt into your coding agent, inside a clone of the repository. It installs from the lock file, prints one book and stops.</p>
+<div class="prompt"><button type="button" class="go copy" data-copy="prompt" aria-live="polite" hidden>Copy the prompt</button>
+<pre id="prompt">Set up Sema in this folder and print one trend book.
+
+1. Check that git, uv and Python 3.11 or later are available. If one is missing, say so and stop.
+2. Read README.md and show me the commands you will run. Run nothing before my yes.
+3. Install exactly as the README says: uv sync --locked
+4. Run: uv run python -m ai_sema trend-book
+5. Show me the output as printed, and tell me which price source it names.
+
+Rules: never create, read or edit a .env file, and never enter a key or token. Do not run the
+Telegram bot, trend-send, or any command that needs a key. Make no network call other than the
+package install in step 3 and the price fetch that trend-book makes. Do not trade, and do not give investment advice from the output.
+If a step fails, show the error and stop.</pre></div>
+<p>Works with Claude Code, GitHub Copilot, Cursor, or any agent that can run commands.</p>
+<h3>Where the prices come from</h3>
+<p>Prices come from Yahoo Finance through the <code>yfinance</code> library. They are fetched by you, for your own use, under Yahoo's terms. The repository contains no price data. <code>yfinance</code> is an unofficial client, and Yahoo's terms restrict automated collection and reuse of its data: check those terms before you use it, or bring your own data key.</p>
+</div></div></section>
+
+<section class="band rule"><div class="in sec">
+<h2 id="inside">What is in it</h2>
+<div>
+<ul>
+<li>A cross-asset <b>trend book</b> over 17 ETFs, rebuilt at most once a day.</li>
+<li>A <b>forward record</b> of that book, month by month, that is only ever appended to.</li>
+<li>A private <b>Telegram bot</b> that answers the same commands in one chat and ignores all others.</li>
+<li><b>Extras that are experimental and unvalidated:</b> a faster 40-day tilt, Canada baskets, a stock momentum basket and a per-stock probability. None has a published result.</li>
+</ul>
+<p>The status labels in the README are the author's research status. With no figure published, treat every output as unverified.</p>
+</div></div></section>
+
+<section class="band rule"><div class="in sec">
+<h2 id="limits">Limits</h2>
+<div>
+<ul class="cols">
+<li><b>No result is published.</b> No backtest figure, no forward-record figure and no figure for any experiment.</li>
+<li><b>There is no free backtest yet.</b> The backtest command needs your own paid data key, so you cannot check the book's history without one.</li>
+<li><b>The forward record is young.</b> It starts on the day you run <code>trend-book</code> and counts closed months, so a new clone shows zero months priced.</li>
+<li><b>The free price source can fail.</b> <code>yfinance</code> is an unofficial client. A fetch can fail, be slow or return gaps.</li>
+<li><b>It does not follow moves within a month.</b> The book is rebuilt at most once a day and changes side at month ends.</li>
+<li><b>The universe is fixed:</b> 17 US-listed ETFs, named in <code>ai_sema/tsmom.py</code>.</li>
+<li><b>The tests check arithmetic, not outcomes.</b> The backtest's test pins its calculation on seeded synthetic prices, not on real ones.</li>
+<li><b>The bot answers a single chat.</b> It is a private tool, not a service for many users. Its scheduling helper is for macOS.</li>
+</ul>
+</div></div></section>
+
+<section class="band rule"><div class="in sec">
+<h2 id="advice">Research, not investment advice</h2>
+<div>
+<p>Sema is research software. Its output is not investment advice, not a recommendation to buy or sell any security, and not a statement about how any strategy will perform. No performance figure is published, and the labels in the README are research status, not evidence. Nothing is traded for you, and any decision you make with the output, and any loss, is your own.</p>
+</div></div></section>
+
+<section class="band rule"><div class="in sec">
+<h2 id="source">Licence and source</h2>
+<div>
+<p>Apache-2.0. The source, the tests and the full README are on GitHub. To report a vulnerability, use GitHub's private vulnerability reporting on the repository. For anything else, <a href="https://github.com/pyultrasync/sema/issues">open an issue</a>.</p>
+<p><a class="go" href="https://github.com/pyultrasync/sema">Read it on GitHub</a></p>
+</div></div></section>
+<section class="band rule"><div class="in sec"><h2>The other tools</h2><div><div class="next">
+<a class="p-aic" href="../ai-crystallization/"><img src="../assets/ai-crystallization.svg" width="40" height="40" alt=""><div>ai-crystallization<span>Turns a repeated LLM call into plain code, once it earns it.</span></div></a>
+<a class="p-adm" href="../ad-mcp/"><img src="../assets/ad-mcp.svg" width="40" height="40" alt=""><div>ad-mcp<span>A gateway that checks every MCP tool call. A prototype.</span></div></a>
+</div></div></div></section>
+</main>
+<footer class="band"><div class="in">
+<div><p><strong>pyultrasync</strong></p><p>The home of the pyultrasync family. Three separate tools, each with its own repository.</p><p>This site sets no cookies and loads nothing from other sites.</p></div>
+<div><p><strong>Tools</strong></p><ul>
+<li><a href="../ai-crystallization/">ai-crystallization</a></li>
+<li><a href="../ad-mcp/">ad-mcp</a></li>
+<li><a href="../sema/">Sema</a></li>
+<li><a href="../">All tools</a></li>
+</ul></div>
+<div><p><strong>Found a problem?</strong></p><ul>
+<li><a href="https://github.com/pyultrasync/ai-crystallization/issues">Open an issue for ai-crystallization</a></li>
+<li><a href="https://github.com/pyultrasync/ad-mcp/issues">Open an issue for ad-mcp</a></li>
+<li><a href="https://github.com/pyultrasync/sema/issues">Open an issue for Sema</a></li>
+</ul></div>
+</div></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

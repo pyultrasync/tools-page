@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 760" width="560" height="760" role="img" aria-labelledby="t d" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif">
+<title id="t">How ad-mcp sits between an MCP client and your MCP server</title>
+<desc id="d">An MCP client and a Code Mode program both send their tool calls to the ad-mcp gateway. The gateway refuses a changed tool until you accept it, refuses a tool that is not read-only while writes are off, and writes each refusal to the record as a typed event. Calls that pass go to your MCP server. The Code Mode program runs in the sandbox and returns one value. A program that ends without error is kept, can be run again by name with new inputs and no model call, and an MCP client runs it once you approve it.</desc>
+<style>
+  /* Every colour of this picture is in this block. */
+  .fg { fill: #1f2328; }
+  .muted { fill: #59636e; }
+  .line { stroke: #8c959f; }
+  .head { fill: #6e7781; }
+  .box { fill: #f6f8fa; stroke: #d1d9e0; }
+  .accent { fill: #8250df; }
+  .accent-box { fill: #fbefff; stroke: #8250df; }
+  .tick { stroke: #8250df; }
+  .num { fill: #ffffff; }
+</style>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="head"/></marker>
+</defs>
+<rect x="20" y="16" width="240" height="118" rx="10" class="box" stroke-width="1"/>
+<text x="140" y="52" font-size="21" font-weight="600" text-anchor="middle" class="fg">MCP client</text>
+<text x="140" y="80" font-size="16" text-anchor="middle" class="muted">your assistant</text>
+<text x="140" y="104" font-size="16" text-anchor="middle" class="muted">calls tools directly</text>
+<rect x="300" y="16" width="240" height="118" rx="10" class="box" stroke-width="1"/>
+<text x="420" y="52" font-size="21" font-weight="600" text-anchor="middle" class="fg">Code Mode program</text>
+<text x="420" y="80" font-size="16" text-anchor="middle" class="muted">runs in the sandbox,</text>
+<text x="420" y="104" font-size="16" text-anchor="middle" class="muted">returns one value</text>
+<path d="M140 138V176" class="line" stroke-width="2" marker-end="url(#a)"/>
+<text x="154" y="163" font-size="16" class="muted">tool calls</text>
+<path d="M420 138V176" class="line" stroke-width="2" marker-end="url(#a)"/>
+<text x="434" y="163" font-size="16" class="muted">tool calls</text>
+<rect x="20" y="180" width="520" height="182" rx="10" class="accent-box" stroke-width="2"/>
+<text x="280" y="216" font-size="22" font-weight="600" text-anchor="middle" class="accent">ad-mcp gateway</text>
+<text x="280" y="242" font-size="16" text-anchor="middle" class="muted">checks every tool call</text>
+<g font-size="17" class="fg">
+<text x="74" y="280">a changed tool: refused until you accept it</text>
+<text x="74" y="310">not read-only: refused while writes are off</text>
+<text x="74" y="340">each refusal: a typed event in the record</text>
+</g>
+<g fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M46 274l5 5 9-11" class="tick"/>
+<path d="M46 304l5 5 9-11" class="tick"/>
+<path d="M46 334l5 5 9-11" class="tick"/>
+</g>
+<g transform="translate(0 -30)">
+<path d="M280 396V434" class="line" stroke-width="2" marker-end="url(#a)"/>
+<text x="294" y="421" font-size="16" class="muted">calls that pass</text>
+<rect x="20" y="438" width="520" height="76" rx="10" class="box" stroke-width="1"/>
+<text x="280" y="470" font-size="21" font-weight="600" text-anchor="middle" class="fg">Your MCP server</text>
+<text x="280" y="496" font-size="16" text-anchor="middle" class="muted">read-only tools, as your config declares them</text>
+<text x="20" y="550" font-size="16" class="muted" letter-spacing=".8">REUSE</text>
+<rect x="20" y="562" width="520" height="56" rx="10" class="box" stroke-width="1"/>
+<circle cx="52" cy="590" r="14" class="head"/>
+<text x="52" y="596" font-size="16" font-weight="600" text-anchor="middle" class="num">1</text>
+<text x="80" y="596" font-size="17" class="fg">A program that ends without error is kept.</text>
+<path d="M280 620V636" class="line" stroke-width="2" marker-end="url(#a)"/>
+<rect x="20" y="640" width="520" height="56" rx="10" class="box" stroke-width="1"/>
+<circle cx="52" cy="668" r="14" class="head"/>
+<text x="52" y="674" font-size="16" font-weight="600" text-anchor="middle" class="num">2</text>
+<text x="80" y="674" font-size="17" class="fg">Run it again by name: new inputs, no model call.</text>
+<path d="M280 698V714" class="line" stroke-width="2" marker-end="url(#a)"/>
+<rect x="20" y="718" width="520" height="56" rx="10" class="accent-box" stroke-width="2"/>
+<circle cx="52" cy="746" r="14" class="accent"/>
+<text x="52" y="752" font-size="16" font-weight="600" text-anchor="middle" class="num">3</text>
+<text x="80" y="752" font-size="17" class="fg">An MCP client runs it once you approve it.</text>
+</g>
+</svg>
