@@ -28,9 +28,9 @@
 <header class="top"><div class="in bar">
 <a class="brand" href="../"><img src="../assets/pyultrasync.svg" width="32" height="32" alt=""><span>pyultrasync</span></a>
 <nav class="tools" aria-label="Tools"><ul class="tabs">
+<li><a class="p-pd" href="../portdeck/"><img src="../assets/portdeck-16.svg" width="18" height="18" alt="">portdeck</a></li>
 <li><a class="p-aic" href="../ai-crystallization/"><img src="../assets/ai-crystallization-16.svg" width="18" height="18" alt="">ai-crystallization</a></li>
 <li><a class="p-adm" href="../ad-mcp/" aria-current="page"><img src="../assets/ad-mcp-16.svg" width="18" height="18" alt="">ad-mcp</a></li>
-<li><a class="p-pd" href="../portdeck/"><img src="../assets/portdeck-16.svg" width="18" height="18" alt="">portdeck</a></li>
 <li><a class="p-sema" href="../sema/"><img src="../assets/sema-16.svg" width="18" height="18" alt="">Sema</a></li>
 </ul></nav>
 <a class="gh" href="https://github.com/pyultrasync">GitHub</a>
@@ -125,6 +125,7 @@ Never set AD_MCP_MONTY_RUNS_GENERATED_UNREVIEWED. If a step fails, say so and st
 <p>Works with Claude Code, GitHub Copilot, Cursor, or any agent that can run commands and edit files.</p>
 <h3 class="hand" id="install">Or start by hand</h3>
 <p>You need <a href="https://docs.astral.sh/uv/">uv</a> and Python 3.11 or 3.12, but no server of your own and no credential. Clone the repository, install the dependencies and write a trial folder, which holds the invented database and a config that starts its server:</p>
+<p class="pypi"><b>Not on PyPI.</b> The package named <code>ad-mcp</code> there is a different project. Install from the GitHub repository, as shown here.</p>
 <pre>git clone https://github.com/pyultrasync/ad-mcp.git
 cd ad-mcp
 uv sync --frozen
@@ -179,24 +180,24 @@ uv run ad-mcp write-trial-folder "$HOME/ad-mcp-trial"</pre>
 <p><a class="go" href="https://github.com/pyultrasync/ad-mcp">Read it on GitHub</a></p>
 </div></div></section>
 <section class="band rule"><div class="in sec"><h2>The other tools</h2><div><div class="next">
-<a class="p-aic" href="../ai-crystallization/"><img src="../assets/ai-crystallization.svg" width="40" height="40" alt=""><div>ai-crystallization<span>Turns a repeated LLM call into plain code, once it earns it.</span></div></a>
 <a class="p-pd" href="../portdeck/"><img src="../assets/portdeck.svg" width="40" height="40" alt=""><div>portdeck<span>One local page to browse and call your backend APIs.</span></div></a>
+<a class="p-aic" href="../ai-crystallization/"><img src="../assets/ai-crystallization.svg" width="40" height="40" alt=""><div>ai-crystallization<span>Turns a repeated LLM call into plain code, once it earns it.</span></div></a>
 <a class="p-sema" href="../sema/"><img src="../assets/sema.svg" width="40" height="40" alt=""><div>Sema<span>Research software that prints a monthly trend book.</span></div></a>
 </div></div></div></section>
 </main>
 <footer class="band"><div class="in">
 <div><p><strong>pyultrasync</strong></p><p>The home of the pyultrasync family. Four separate tools, each with its own repository.</p><p>This site sets no cookies and loads nothing from other sites.</p></div>
 <div><p><strong>Tools</strong></p><ul>
+<li><a href="../portdeck/">portdeck</a></li>
 <li><a href="../ai-crystallization/">ai-crystallization</a></li>
 <li><a href="../ad-mcp/">ad-mcp</a></li>
-<li><a href="../portdeck/">portdeck</a></li>
 <li><a href="../sema/">Sema</a></li>
 <li><a href="../">All tools</a></li>
 </ul></div>
 <div><p><strong>Found a problem?</strong></p><ul>
+<li><a href="https://github.com/pyultrasync/portdeck/issues">Open an issue for portdeck</a></li>
 <li><a href="https://github.com/pyultrasync/ai-crystallization/issues">Open an issue for ai-crystallization</a></li>
 <li><a href="https://github.com/pyultrasync/ad-mcp/issues">Open an issue for ad-mcp</a></li>
-<li><a href="https://github.com/pyultrasync/portdeck/issues">Open an issue for portdeck</a></li>
 <li><a href="https://github.com/pyultrasync/sema/issues">Open an issue for Sema</a></li>
 </ul></div>
 </div></footer>
