@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>pyultrasync: four open source tools</title>
-<meta name="description" content="The home of the pyultrasync family. Four open source Python tools: ai-crystallization, ad-mcp, portdeck and Sema. What each one does, how to start, and where it stops.">
+<title>pyultrasync: three developer tools and one research project</title>
+<meta name="description" content="The home of the pyultrasync family. Three open source developer tools, portdeck, ai-crystallization and ad-mcp, and one research project, Sema. What each one does, how to start, and where it stops.">
 <link rel="canonical" href="https://pyultrasync.com/">
 <link rel="icon" type="image/svg+xml" href="assets/pyultrasync-16.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/pyultrasync-32.png">
 <link rel="apple-touch-icon" href="assets/pyultrasync-180.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="pyultrasync">
-<meta property="og:title" content="pyultrasync: four open source tools">
-<meta property="og:description" content="The home of the pyultrasync family. Four open source Python tools: ai-crystallization, ad-mcp, portdeck and Sema. What each one does, how to start, and where it stops.">
+<meta property="og:title" content="pyultrasync: three developer tools and one research project">
+<meta property="og:description" content="The home of the pyultrasync family. Three open source developer tools, portdeck, ai-crystallization and ad-mcp, and one research project, Sema. What each one does, how to start, and where it stops.">
 <meta property="og:url" content="https://pyultrasync.com/">
 <meta property="og:image" content="https://pyultrasync.com/assets/pyultrasync-512.png">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="pyultrasync: four open source tools">
-<meta name="twitter:description" content="The home of the pyultrasync family. Four open source Python tools: ai-crystallization, ad-mcp, portdeck and Sema. What each one does, how to start, and where it stops.">
+<meta name="twitter:title" content="pyultrasync: three developer tools and one research project">
+<meta name="twitter:description" content="The home of the pyultrasync family. Three open source developer tools, portdeck, ai-crystallization and ad-mcp, and one research project, Sema. What each one does, how to start, and where it stops.">
 <meta name="twitter:image" content="https://pyultrasync.com/assets/pyultrasync-512.png">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0c1a26" media="(prefers-color-scheme: dark)">
@@ -32,9 +32,9 @@
 <header class="top"><div class="in bar">
 <a class="brand" href="./" aria-current="page"><img src="assets/pyultrasync.svg" width="32" height="32" alt=""><span>pyultrasync</span></a>
 <nav class="tools" aria-label="Tools"><ul class="tabs">
+<li><a class="p-pd" href="portdeck/"><img src="assets/portdeck-16.svg" width="18" height="18" alt="">portdeck</a></li>
 <li><a class="p-aic" href="ai-crystallization/"><img src="assets/ai-crystallization-16.svg" width="18" height="18" alt="">ai-crystallization</a></li>
 <li><a class="p-adm" href="ad-mcp/"><img src="assets/ad-mcp-16.svg" width="18" height="18" alt="">ad-mcp</a></li>
-<li><a class="p-pd" href="portdeck/"><img src="assets/portdeck-16.svg" width="18" height="18" alt="">portdeck</a></li>
 <li><a class="p-sema" href="sema/"><img src="assets/sema-16.svg" width="18" height="18" alt="">Sema</a></li>
 </ul></nav>
 <a class="gh" href="https://github.com/pyultrasync">GitHub</a>
@@ -42,11 +42,26 @@
 <main id="main">
 <section class="band home-hero"><div class="in">
 <p class="kicker">The pyultrasync family</p>
-<h1>Four tools. Each does one job and says where it stops.</h1>
-<p class="lead">ai-crystallization and ad-mcp are for developers who build with language models. portdeck is for developers who work on several backend APIs. Sema is research software for people who study trend following. All four are written in Python, and each has a page of its own.</p>
+<h1>Three developer tools and one research project. Each does one job and says where it stops.</h1>
+<p class="lead">portdeck is for developers who work on several backend APIs. ai-crystallization and ad-mcp are for developers who build with language models. Sema is a different kind of thing: research software for people who study trend following. All four are written in Python, and each has a page of its own.</p>
 </div></section>
 
 <section class="band doors"><div class="in">
+
+<article class="door p-pd" id="portdeck">
+<div class="door-head"><img src="assets/portdeck.svg" width="56" height="56" alt="portdeck logo">
+<h2><a href="portdeck/">portdeck</a><span class="kind">Local dashboard</span></h2></div>
+<p class="say">Browse and call your backend APIs from one page on your own machine.</p>
+<p>For a developer who works on several backend APIs and wants to try their endpoints without writing each request by hand. It is for one person on one machine, not a team server.</p>
+<pre>[[services]]
+name = "demo-hello"
+address = "http://127.0.0.1:9100"
+openapiPath = "/openapi.json"
+readOnly = true</pre>
+<p class="cap">Five of the six lines of the quick start's services file: one stand-in API on this machine.</p>
+<p class="meta">Version 0.1.0. Python 3.11 to 3.14. macOS and Linux.</p>
+<a class="go" href="portdeck/">Open portdeck</a>
+</article>
 
 <article class="door p-aic" id="ai-crystallization"><span id="setup"></span><span id="cache"></span>
 <div class="door-head"><img src="assets/ai-crystallization.svg" width="56" height="56" alt="ai-crystallization logo">
@@ -72,33 +87,25 @@ answered by the function: 8, by the crystal: 8</pre>
 <a class="go" href="ad-mcp/">Open ad-mcp</a>
 </article>
 
-<article class="door p-pd" id="portdeck">
-<div class="door-head"><img src="assets/portdeck.svg" width="56" height="56" alt="portdeck logo">
-<h2><a href="portdeck/">portdeck</a><span class="kind">Local dashboard</span></h2></div>
-<p class="say">Browse and call your backend APIs from one page on your own machine.</p>
-<p>For a developer who works on several backend APIs and wants to try their endpoints without writing each request by hand. It is for one person on one machine, not a team server.</p>
-<pre>[[services]]
-name = "demo-hello"
-address = "http://127.0.0.1:9100"
-openapiPath = "/openapi.json"
-readOnly = true</pre>
-<p class="cap">Five of the six lines of the quick start's services file: one stand-in API on this machine.</p>
-<p class="meta">Version 0.1.0. Python 3.11 to 3.14. macOS and Linux.</p>
-<a class="go" href="portdeck/">Open portdeck</a>
-</article>
+</div></section>
 
-<article class="door p-sema" id="sema">
+<section class="band research"><div class="in">
+<h2 class="kicker">Research</h2>
+<article class="door wide p-sema" id="sema">
+<div>
 <div class="door-head"><img src="assets/sema.svg" width="56" height="56" alt="Sema logo">
 <h2><a href="sema/">Sema</a><span class="kind">Research software</span></h2></div>
 <p class="say">Builds a monthly trend-following book over 17 US ETFs and prints it.</p>
 <p>For people who study trend following and want readable code they can run and change. It is not investment advice, it makes no performance claim, and nothing is traded for you.</p>
+</div>
+<div>
 <pre>Trend book of 2026-12-01 (prices: made-up prices, fixed seed)
 Exposure by class: bond +41%, cmdty +14%, eq +49%, reit +11%</pre>
 <p class="cap">Two lines of the sample in its README, built on made-up prices.</p>
 <p class="meta">Python 3.11 or newer.</p>
 <a class="go" href="sema/">Open Sema</a>
+</div>
 </article>
-
 </div></section>
 
 <section class="band rule"><div class="in sec">
@@ -106,15 +113,15 @@ Exposure by class: bond +41%, cmdty +14%, eq +49%, reit +11%</pre>
 <div>
 <p>The four do not depend on each other. Pick by the job you have.</p>
 <div class="pick">
+<div class="p-pd"><h3><a href="portdeck/">portdeck</a></h3>
+<p><span class="lbl">Use it when</span>You work on several backend APIs, on this machine, on a remote host or in a Kubernetes cluster, and want one local page with a form for calling each.</p>
+<p><span class="lbl">Not for</span>A shared team tool or a hosted service, saved request collections, or Windows.</p></div>
 <div class="p-aic"><h3><a href="ai-crystallization/">ai-crystallization</a></h3>
 <p><span class="lbl">Use it when</span>You have a Python function that asks a model the same kind of question again and again, and it gives the same answer when an input repeats.</p>
 <p><span class="lbl">Not for</span>Saving model calls. A simple cache does that as well or better.</p></div>
 <div class="p-adm"><h3><a href="ad-mcp/">ad-mcp</a></h3>
 <p><span class="lbl">Use it when</span>You connect an assistant to an MCP server and want every tool call to pass one gateway, on a server that is not production.</p>
 <p><span class="lbl">Not for</span>Production data, code you do not trust, or a team that needs a hosted gateway with users and policies.</p></div>
-<div class="p-pd"><h3><a href="portdeck/">portdeck</a></h3>
-<p><span class="lbl">Use it when</span>You work on several backend APIs, on this machine, on a remote host or in a Kubernetes cluster, and want one local page with a form for calling each.</p>
-<p><span class="lbl">Not for</span>A shared team tool or a hosted service, saved request collections, or Windows.</p></div>
 <div class="p-sema"><h3><a href="sema/">Sema</a></h3>
 <p><span class="lbl">Use it when</span>You study trend following and want one command that prints a book, with each step from prices to weights in plain Python.</p>
 <p><span class="lbl">Not for</span>Advice on what to buy or sell. No performance figure is published, and decisions and losses are your own.</p></div>
@@ -127,7 +134,7 @@ Exposure by class: bond +41%, cmdty +14%, eq +49%, reit +11%</pre>
 <ul class="same">
 <li><b>Open source.</b> Apache-2.0 licence, with the source on GitHub.</li>
 <li><b>A setup prompt for your AI coding agent.</b> It shows what it would do and installs and changes nothing before your yes.</li>
-<li><b>A first run without an account.</b> ai-crystallization's quick start calls no model, ad-mcp's runs on an invented database, portdeck's calls a stand-in API on your own machine, and Sema prints a book with no account and no key.</li>
+<li><b>A first run without an account.</b> portdeck's quick start calls a stand-in API on your own machine, ai-crystallization's calls no model, ad-mcp's runs on an invented database, and Sema prints a book with no account and no key.</li>
 <li><b>A plain list of limits.</b> Each page says what the tool does not do and where its checks stop.</li>
 </ul>
 </div></div></section>
@@ -135,16 +142,16 @@ Exposure by class: bond +41%, cmdty +14%, eq +49%, reit +11%</pre>
 <footer class="band"><div class="in">
 <div><p><strong>pyultrasync</strong></p><p>The home of the pyultrasync family. Four separate tools, each with its own repository.</p><p>This site sets no cookies and loads nothing from other sites.</p></div>
 <div><p><strong>Tools</strong></p><ul>
+<li><a href="portdeck/">portdeck</a></li>
 <li><a href="ai-crystallization/">ai-crystallization</a></li>
 <li><a href="ad-mcp/">ad-mcp</a></li>
-<li><a href="portdeck/">portdeck</a></li>
 <li><a href="sema/">Sema</a></li>
 <li><a href="./">All tools</a></li>
 </ul></div>
 <div><p><strong>Found a problem?</strong></p><ul>
+<li><a href="https://github.com/pyultrasync/portdeck/issues">Open an issue for portdeck</a></li>
 <li><a href="https://github.com/pyultrasync/ai-crystallization/issues">Open an issue for ai-crystallization</a></li>
 <li><a href="https://github.com/pyultrasync/ad-mcp/issues">Open an issue for ad-mcp</a></li>
-<li><a href="https://github.com/pyultrasync/portdeck/issues">Open an issue for portdeck</a></li>
 <li><a href="https://github.com/pyultrasync/sema/issues">Open an issue for Sema</a></li>
 </ul></div>
 </div></footer>
