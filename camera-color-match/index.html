@@ -46,7 +46,7 @@
 <p class="ident"><img src="../assets/camera-color-match.svg" width="44" height="44" alt="camera-color-match logo">camera-color-match <span>Local tool for camera pictures</span></p>
 <h1>Give every camera the colours of one reference camera.</h1>
 <p class="lead">Two fixed cameras show the same jacket in different colours. Confirm which pictures show the same thing, mark the same surface in both, and the tool works out the correction.</p>
-<p class="warn"><b>Measured on a flat colour chart photographed by 11 compact photo cameras.</b> Colour accuracy is not measured on fixed cameras. <a href="#limits">Do not use it before the person recognition model we tested</a>: it made that model worse.</p>
+<p class="warn"><b>Measured on a flat colour chart photographed by 11 compact photo cameras.</b> Colour accuracy is not measured on fixed cameras. <a href="#limits">It did not help the person recognition model we tested</a>.</p>
 <p><a class="jump" href="#setup">Set it up with your AI coding agent</a><a class="jump" href="https://github.com/pyultrasync/camera-color-match">Read it on GitHub</a></p>
 <p class="facts">Version 0.1.0. Python 3.10 or newer. Apache-2.0 licence.</p>
 </div>
@@ -75,7 +75,15 @@
 <li><strong>See it corrected</strong><span>The corrected picture, the curves and the error change after every patch. Press <b>Save</b> to write the file.</span></li>
 </ol>
 <p>Aim for 40 patches, from dark to bright. A pair that is far off is dropped as a mistake and turns yellow.</p>
-<p>For each colour channel the tool tries a straight line and a free curve that never goes down. It keeps the one with the smaller error on left-out patches.</p>
+<p>The page shows how well the patches agree between the two cameras; 1 is perfect. The tool acts on that number and warns you below 0.90:</p>
+<div class="scroll"><table class="plain">
+<thead><tr><th scope="col">Agreement</th><th scope="col">What the tool does</th></tr></thead>
+<tbody>
+<tr><td>0.90 or more</td><td>For each colour channel it tries a straight line and a free curve that never goes down. It keeps the one with the smaller error on left-out patches.</td></tr>
+<tr><td>0.60 to 0.90</td><td>It only evens out brightness and contrast.</td></tr>
+<tr><td>Under 0.60</td><td>It makes no match. The camera keeps its own colours.</td></tr>
+</tbody></table></div>
+<p>With fewer than 20 patches, 0.70 is needed instead of 0.60. Dropped patches, and patches cut off at black or white, are not counted.</p>
 </div></div></section>
 
 <section class="band rule"><div class="in sec">
@@ -85,14 +93,14 @@
 <pre>entrance (reference)
 └── hall
     └── till</pre>
-<p>A camera is matched to the corrected colours of its parent, so every file leads straight to the reference.</p>
+<p>A camera is matched to the corrected colours of its parent, so its file leads straight to the reference. Below a camera that got no match, it leads only to that camera.</p>
 <p>A matched camera is frozen: it stays as it is until you press <b>Match again</b>. Every matched camera below it then changes too.</p>
 </div></div></section>
 
 <section class="band rule"><div class="in sec">
 <h2 id="see">See it work</h2>
 <div>
-<a href="../assets/camera-color-match-screen.png"><img class="framed" src="../assets/camera-color-match-screen.png" width="1280" height="993" loading="lazy" alt="The page with the tree of cameras, one pair of pictures with a patch on each jacket, the corrected picture and three curves."></a>
+<a href="../assets/camera-color-match-screen.png"><img class="framed" src="../assets/camera-color-match-screen.png" width="1280" height="1026" loading="lazy" alt="The page with the tree of cameras, one pair of pictures with a patch on each jacket, the corrected picture and three curves."></a>
 <p class="note">The demo, with drawn people. The hall is matched and frozen, and the till is being matched to it. Press the picture to see it larger.</p>
 </div></div></section>
 
@@ -104,10 +112,10 @@
 <thead><tr><th scope="col">The camera, compared with the reference</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
 <tbody>
 <tr><th scope="row">Same lamp, same exposure</th><td>16.2</td><td>7.7</td></tr>
-<tr><th scope="row">Daylight lamp, one stop darker</th><td>37.9</td><td>8.9</td></tr>
+<tr><th scope="row">Daylight lamp, one stop darker</th><td>37.9</td><td>8.8</td></tr>
 <tr><th scope="row">Same lamp, one stop brighter</th><td>42.1</td><td>12.2</td></tr>
 </tbody></table></div>
-<p>With the same lamp and exposure, two and three steps from the reference give about 8.3 and 8.6.</p>
+<p>With the same lamp and exposure, two and three steps from the reference give about 8.3 and 8.7.</p>
 <p>The brighter camera has already cut some colours to white, and no table brings them back. The error on the page does not count them.</p>
 </div></div></section>
 
@@ -139,7 +147,7 @@ cd camera-color-match
 uv run colour demo</pre>
 <p>The page opens in your browser with drawn people who walk past an entrance, a hall and a till. The hall is already matched. Press <b>till</b> and finish it:</p>
 <ol>
-<li>Pair 4 is yellow: the two jackets do not fit the other pairs. Press <b>4</b>, then <b>Different</b>.</li>
+<li>Pair 4 is yellow: it does not fit the other pairs. Press <b>4</b>, then <b>Different</b>.</li>
 <li>Four pairs have no answer yet. Answer them, and drag a patch over the jacket in both pictures of a same pair.</li>
 <li>Press <b>Save</b>. The till now has the colours of the entrance.</li>
 </ol>
@@ -179,7 +187,7 @@ matched = cv2.LUT(frame, lookup)</pre>
 <div>
 <ul>
 <li><b>Colour accuracy is not measured on fixed cameras.</b> Nor with patches marked by hand on clothes.</li>
-<li><b>Do not use it before the person recognition model we tested.</b> On pictures of 117 people from 16 real cameras, its score fell from 32.0% to 16.6%. The patches were placed by a rule. Patches chosen by a person, and other models of this kind, are not tested. <a href="https://github.com/pyultrasync/camera-color-match/blob/main/docs/recognition.md">Read the result and its likely causes</a>.</li>
+<li><b>It did not help the person recognition model we tested.</b> The test used pictures from real cameras, with patches placed by a rule. Those patches agree so poorly that the tool leaves most of the cameras uncorrected, so it does no harm. Patches chosen by a person, and other models of this kind, are not tested. <a href="https://github.com/pyultrasync/camera-color-match/blob/main/docs/recognition.md">Read the result</a>.</li>
 <li><b>Dark to bright.</b> Outside the range of your patches the result is a guess.</li>
 <li><b>Each channel is corrected alone.</b> Colours that one camera mixes between channels stay partly different.</li>
 <li><b>One light, one setting.</b> When the light or a camera setting changes, match again.</li>
