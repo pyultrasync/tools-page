@@ -284,4 +284,10 @@ figure+.after{margin-top:18px}
 .match img{display:block;width:100%;height:auto}
 .match i{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border:4px solid #e11d8f;border-radius:50%;box-shadow:0 0 0 2px #fff,inset 0 0 0 2px #fff;pointer-events:none}
 .match i[hidden]{display:none}
+/* the six-camera demo: a still picture until the demo has loaded */
+.linked{position:relative;margin:0 0 12px}
+.linked iframe{display:block;width:100%;border:0;position:absolute;left:0;top:0;opacity:0;pointer-events:none}
+.note+.credit{margin-top:12px}
+.linked.live picture{display:none}
+.linked.live iframe{position:static;opacity:1;pointer-events:auto}
 .credit{font-size:14px;color:var(--soft);overflow-wrap:anywhere}

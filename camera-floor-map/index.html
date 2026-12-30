@@ -47,7 +47,7 @@
 <h1>Find where a pixel of your camera picture is on your floor map.</h1>
 <p class="lead">A fixed camera sees people and things at some pixel of its picture. Click the same floor spots on the map and on the camera picture, and the tool works out the rest.</p>
 <p class="warn"><b>Tried on one real photo and plan, and with a real detector on computer-made people.</b> Not tried on a live camera. The approach comes from work whose results were used in more than 40 large retail stores, with about 150 cameras in each, most of them fisheye.</p>
-<p><a class="jump" href="#setup">Set it up with your AI coding agent</a><a class="jump" href="https://github.com/pyultrasync/camera-floor-map">Read it on GitHub</a></p>
+<p><a class="jump" href="#six">Try it with six cameras</a><a class="jump" href="#setup">Set it up with your AI coding agent</a><a class="jump" href="https://github.com/pyultrasync/camera-floor-map">Read it on GitHub</a></p>
 <p class="facts">Version 0.1.0. Python 3.10 or newer. Apache-2.0 licence. Not on PyPI.</p>
 </div>
 <figure class="shot">
@@ -56,9 +56,19 @@
 <p class="foot">The coloured desk outlines come from the plan. The saved fit puts them on the real desks in the photo.</p>
 </figure>
 </div></section>
-<nav class="onpage" aria-label="On this page"><ul class="in"><li><a href="#what">What it is</a></li><li><a href="#how">How it works</a></li><li><a href="#see">See it work</a></li><li><a href="#people">People from a detector</a></li><li><a href="#setup">Set it up</a></li><li><a href="#start">Start by hand</a></li><li><a href="#own">Your own pictures</a></li><li><a href="#code">Use it in your code</a></li><li><a href="#not">When you do not need it</a></li><li><a href="#limits">Known limits</a></li><li><a href="#source">Licence and source</a></li></ul></nav>
+<nav class="onpage" aria-label="On this page"><ul class="in"><li><a href="#six">Six cameras</a></li><li><a href="#what">What it is</a></li><li><a href="#how">How it works</a></li><li><a href="#see">See it work</a></li><li><a href="#people">People from a detector</a></li><li><a href="#setup">Set it up</a></li><li><a href="#start">Start by hand</a></li><li><a href="#own">Your own pictures</a></li><li><a href="#code">Use it in your code</a></li><li><a href="#not">When you do not need it</a></li><li><a href="#limits">Known limits</a></li><li><a href="#source">Licence and source</a></li></ul></nav>
 
-<section class="band"><div class="in sec">
+<section class="band"><div class="in">
+<h2 id="six">One floor plan, six cameras</h2>
+<p>Move the point anywhere, on the plan or in a picture, and every camera covering that spot follows. <b>Follow a person</b> shows one person passing between the cameras.</p>
+<div class="shot linked" id="linked"><picture><source media="(min-width: 1000px)" srcset="../assets/camera-floor-map-linked-wide.jpg" width="1620" height="693"><img src="../assets/camera-floor-map-linked.jpg" width="1017" height="1740" alt="A floor plan of a warehouse with six coloured outlines, and the pictures of six cameras. A ring marks one spot on the plan and the same spot in each camera that covers it."></picture></div>
+<p class="note" id="linked-how" hidden><a href="linked-cameras.html">Open the demo full size</a></p>
+<p class="note">The scene is rendered, and the walk and the boxes come with it: the page detects and recognises nobody. A spot behind a shelf is still marked.</p>
+<p class="note">For spots in open view, the cameras typically agree within 4 cm, and 19 times out of 20 within 13 cm. The matching points were computed from the scene with small errors added, not clicked by hand.</p>
+<p class="credit">Rendered scene, people and floor plan: <a href="https://huggingface.co/datasets/nvidia/PhysicalAI-SmartSpaces">PhysicalAI-SmartSpaces</a> by NVIDIA, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Pictures made smaller, plan cropped, turned and brightened, points and lines added.</p>
+</div></section>
+
+<section class="band rule"><div class="in sec">
 <h2 id="what">What it is</h2>
 <div>
 <p>camera-floor-map is a page you open on your own machine. It shows your floor map and a picture from your camera, side by side. You click a floor spot on one and the same spot on the other. From these pairs the tool works out how the two pictures fit together.</p>
@@ -256,6 +266,7 @@ print(move([(1950, 1224)], fitted))  # camera pixels in, map pixels out</pre>
 </ul></div>
 </div></footer>
 <script src="../assets/site.js"></script>
+<script src="../assets/linked-cameras.js"></script>
 <script src="../assets/floor-demo.js"></script>
 </body>
 </html>
