@@ -55,7 +55,7 @@
 <p class="foot">The coloured desk outlines come from the plan. The saved fit puts them on the real desks in the photo.</p>
 </figure>
 </div></section>
-<nav class="onpage" aria-label="On this page"><ul class="in"><li><a href="#what">What it is</a></li><li><a href="#how">How it works</a></li><li><a href="#see">See it work</a></li><li><a href="#setup">Set it up</a></li><li><a href="#start">Start by hand</a></li><li><a href="#own">Your own pictures</a></li><li><a href="#code">Use it in your code</a></li><li><a href="#not">When you do not need it</a></li><li><a href="#limits">Known limits</a></li><li><a href="#source">Licence and source</a></li></ul></nav>
+<nav class="onpage" aria-label="On this page"><ul class="in"><li><a href="#what">What it is</a></li><li><a href="#how">How it works</a></li><li><a href="#see">See it work</a></li><li><a href="#people">People from a detector</a></li><li><a href="#setup">Set it up</a></li><li><a href="#start">Start by hand</a></li><li><a href="#own">Your own pictures</a></li><li><a href="#code">Use it in your code</a></li><li><a href="#not">When you do not need it</a></li><li><a href="#limits">Known limits</a></li><li><a href="#source">Licence and source</a></li></ul></nav>
 
 <section class="band"><div class="in sec">
 <h2 id="what">What it is</h2>
@@ -90,6 +90,22 @@
 <p>The match comes from 29 desk corners clicked in both pictures. With each corner left out in turn and worked out from the others, it typically lands 3.9 map pixels (about 0.4 of a foot) from its place on the plan, and at most 6.4 (about 0.7 of a foot). A map pixel is one pixel of the plan picture, and 476 of them make 50 feet.</p>
 <p>The corners are on the desk tops, so the match holds at that height, not on the carpet. The plan is from 1914 and the photo from about 2009, and some desks have changed since the plan was drawn. This is one room: your own error depends on your pictures and your pairs.</p>
 <p class="credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:LOC_Main_Reading_Room_Highsmith.jpg">Main Reading Room of the Library of Congress</a> by Carol M. Highsmith, public domain. Plan: <a href="https://commons.wikimedia.org/wiki/File:Annual_Report_of_the_Librarian_of_Congress_(1914)_(14766894842).jpg">Annual Report of the Librarian of Congress, 1914</a>, no known copyright restrictions.</p>
+</div></div></section>
+
+<section class="band rule"><div class="in sec">
+<h2 id="people">People from a detector</h2>
+<div>
+<p>The middle of the bottom edge of a person's box is close to the feet, and a fit clicked on the floor moves it to the map. Two other points of the box, <code>top</code> for heads and <code>centre</code> for low things, need pairs clicked at that height.</p>
+<div class="match boxes">
+<img src="../assets/camera-floor-map-people-camera.jpg" width="1060" height="540" loading="lazy" alt="Camera view of a drawn shop with seven numbered people. Each has a box with a red dot in the middle of its bottom edge.">
+<img src="../assets/camera-floor-map-people-map.jpg" width="1029" height="720" loading="lazy" alt="Map of the same shop. For each numbered person, a red dot lies on or beside a black ring.">
+</div>
+<p class="credit">The people and the shop are drawn. Red dot: the middle of the bottom edge, moved to the map. Black ring: where the person really stands.</p>
+<pre>from camera_floor_map.fit import footprints, load
+
+boxes = [(412, 180, 468, 340)]  # left, top, right, bottom in camera pixels
+print(footprints(boxes, "bottom", load("shop/door_fit.json")))</pre>
+<p>In a test with drawn figures, not a real detector, the place was typically 0.26 metres off. It fails when the feet are hidden (1.4 metres) and at the edges of a view from straight above (1.3 to 1.8 metres).</p>
 </div></div></section>
 
 <section class="band rule"><div class="in sec">
@@ -128,7 +144,7 @@ uv run floor demo</pre>
 <p>Put the floor map in a folder as <code>plan.png</code>, and each camera picture as <code>&lt;camera&gt;.jpg</code>. Then open the folder:</p>
 <pre>uv run floor open &lt;folder&gt;</pre>
 <p>Is the camera picture bent by a wide lens? Straighten it with <a href="../camera-lens-tool/">camera-lens-tool</a>. A folder saved by that tool can go in as it is, and its corrected picture is used.</p>
-<p>Several views of one camera can share one set of pairs. A floor with more than one level can have one fit for each zone; the README shows how.</p>
+<p>Several views of one camera can share one set of pairs. A floor with more than one level can have one fit for each zone; the project's documentation shows how.</p>
 <p>For a camera called <code>door</code>, the tool writes:</p>
 <div class="scroll"><table class="plain">
 <thead><tr><th scope="col">File</th><th scope="col">What it is</th></tr></thead>
