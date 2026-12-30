@@ -87,7 +87,7 @@
 <div id="demo-plan"><img src="../assets/camera-floor-map-plan.jpg" width="900" height="900" loading="lazy" alt="Floor plan of the same room. A ring marks the same desk corner."><i style="left:71.95%;top:50.32%"></i></div>
 </div>
 <p id="demo-message" role="status">The two rings mark the same desk corner.</p>
-<p>The match comes from 29 desk corners clicked in both pictures. As a test, six of them were kept aside and the other 23 made the fit. Each of the six landed within half a foot, about 15 centimetres, of its place on the plan.</p>
+<p>The match comes from 29 desk corners clicked in both pictures. With each corner left out in turn and worked out from the others, it typically lands 3.9 map pixels (about 0.4 of a foot) from its place on the plan, and at most 6.4 (about 0.7 of a foot). A map pixel is one pixel of the plan picture, and 476 of them make 50 feet.</p>
 <p>The corners are on the desk tops, so the match holds at that height, not on the carpet. The plan is from 1914 and the photo from about 2009, and some desks have changed since the plan was drawn. This is one room: your own error depends on your pictures and your pairs.</p>
 <p class="credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:LOC_Main_Reading_Room_Highsmith.jpg">Main Reading Room of the Library of Congress</a> by Carol M. Highsmith, public domain. Plan: <a href="https://commons.wikimedia.org/wiki/File:Annual_Report_of_the_Librarian_of_Congress_(1914)_(14766894842).jpg">Annual Report of the Librarian of Congress, 1914</a>, no known copyright restrictions.</p>
 </div></div></section>
@@ -165,6 +165,7 @@ print(move([(1950, 1224)], fitted))  # camera pixels in, map pixels out</pre>
 <li><b>This version is new.</b> It has been tried on one real photo and plan, not yet on a live camera.</li>
 <li><b>One height.</b> It works for points at the height you clicked, which is normally the floor. The example uses the desk tops.</li>
 <li><b>Lens curve.</b> It works best on a picture whose lens curve is corrected beforehand.</li>
+<li><b>Spread the pairs.</b> Click spots all over the floor, not along one line.</li>
 <li><b>Stay inside the area you clicked.</b> Outside it, the error grows fast.</li>
 <li><b>The pairs belong to one picture.</b> If you move the camera or correct its lens again, click the pairs again.</li>
 <li><b>One saved fit for each camera.</b> Fitting it to a second map, or to another camera, replaces the saved one.</li>
