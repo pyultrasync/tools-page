@@ -45,7 +45,7 @@
 <p class="ident"><img src="../assets/camera-floor-map.svg" width="44" height="44" alt="camera-floor-map logo">camera-floor-map <span>Local tool for camera pictures</span></p>
 <h1>Find where a pixel of your camera picture is on your floor map.</h1>
 <p class="lead">A fixed camera sees people and things at some pixel of its picture. Click the same floor spots on the map and on the camera picture, and the tool works out the rest.</p>
-<p class="warn"><b>A rebuilt version of an earlier tool.</b> Results from that tool were used on real cameras in shopping malls and retail stores. This version has been tried on one real photo and plan, not yet on a live camera.</p>
+<p class="warn"><b>Tried on one real photo and plan, and on drawn people.</b> Not tried on a live camera. The approach comes from work whose results were used on real cameras in shopping malls and retail stores.</p>
 <p><a class="jump" href="#setup">Set it up with your AI coding agent</a><a class="jump" href="https://github.com/pyultrasync/camera-floor-map">Read it on GitHub</a></p>
 <p class="facts">Version 0.1.0. Python 3.10 or newer. Apache-2.0 licence. Not on PyPI.</p>
 </div>
@@ -178,7 +178,6 @@ print(move([(1950, 1224)], fitted))  # camera pixels in, map pixels out</pre>
 <h2 id="limits">Known limits</h2>
 <div>
 <ul>
-<li><b>This version is new.</b> It has been tried on one real photo and plan, not yet on a live camera.</li>
 <li><b>One height.</b> It works for points at the height you clicked, which is normally the floor. The example uses the desk tops.</li>
 <li><b>Lens curve.</b> It works best on a picture whose lens curve is corrected beforehand.</li>
 <li><b>Spread the pairs.</b> Click spots all over the floor, not along one line.</li>
