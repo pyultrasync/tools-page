@@ -60,7 +60,7 @@
 
 <section class="band"><div class="in">
 <h2 id="six">One floor plan, six cameras</h2>
-<p>Move the point anywhere, on the plan or in a picture, and every camera covering that spot follows. <b>Follow a person</b> shows one person passing between the cameras.</p>
+<p>Move the point anywhere, on the plan or in a picture, and every camera covering that spot follows. <b>Follow a person</b> shows one person passing between the cameras. You can make this page <a href="#linked-own">for your own cameras</a>.</p>
 <div class="shot linked" id="linked"><picture><source media="(min-width: 1000px)" srcset="../assets/camera-floor-map-linked-wide.jpg" width="1620" height="693"><img src="../assets/camera-floor-map-linked.jpg" width="1017" height="1740" alt="A floor plan of a warehouse with six coloured outlines, and the pictures of six cameras. A ring marks one spot on the plan and the same spot in each camera that covers it."></picture></div>
 <p class="note" id="linked-how" hidden><a href="linked-cameras.html">Open the demo full size</a></p>
 <p class="note">The scene is rendered, and the walk and the boxes come with it: the page detects and recognises nobody. A spot behind a shelf is still marked.</p>
@@ -179,6 +179,9 @@ uv run floor demo</pre>
 <pre>uv run floor open &lt;folder&gt;</pre>
 <p>Is the camera picture bent by a wide lens? Straighten it with <a href="../camera-lens-tool/">camera-lens-tool</a>. A folder saved by that tool can go in as it is, and its corrected picture is used. Each of its ceiling views counts as a camera of its own.</p>
 <p>Several views of one camera can share one set of pairs. A floor with more than one level can have one fit for each zone; the project's documentation shows how.</p>
+<p id="linked-own">Once your cameras are matched, link them all on one page:</p>
+<pre>uv run floor cameras &lt;folder&gt;</pre>
+<p>It saves <code>linked-cameras.html</code> in the folder, with your still pictures, any number of cameras and no walking person. A camera without enough pairs is left out, and the command names it. In a fisheye picture, click about 30 pairs: with fewer than 25 the point can jump, and it works only among the spots you clicked. The file holds your pictures, so share it only with people who may see them.</p>
 <p>For a camera called <code>door</code>, the tool writes:</p>
 <div class="scroll"><table class="plain">
 <thead><tr><th scope="col">File</th><th scope="col">What it is</th></tr></thead>
