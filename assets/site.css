@@ -273,6 +273,7 @@ figure+.after{margin-top:18px}
 .match{display:grid;gap:14px;align-items:start;margin:0 0 12px}
 @media(min-width:700px){.match{grid-template-columns:1601fr 1067fr}}
 @media(min-width:700px){.match.boxes{grid-template-columns:1963fr 1429fr}}
+@media(min-width:700px){.match.above{grid-template-columns:1778fr 1429fr}}
 .boxes img{border-radius:8px}
 .match div{position:relative;cursor:crosshair;touch-action:pan-y;border-radius:8px;overflow:hidden}
 .match img{display:block;width:100%;height:auto}

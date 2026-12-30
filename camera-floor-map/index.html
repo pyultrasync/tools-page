@@ -105,7 +105,16 @@
 
 boxes = [(412, 180, 468, 340)]  # left, top, right, bottom in camera pixels
 print(footprints(boxes, "bottom", load("shop/door_fit.json")))</pre>
-<p>In a test with drawn figures, not a real detector, the place was typically 0.26 metres off. It fails when the feet are hidden (1.4 metres) and at the edges of a view from straight above (1.3 to 1.8 metres).</p>
+<p>In a test with drawn figures, not a real detector, the place was typically 0.26 metres off. It fails when the feet are hidden (1.4 metres), and a ceiling camera needs one more step.</p>
+<h3>Ceiling cameras</h3>
+<p>Seen from above, people lean away from the point right below the camera. All vertical lines meet at that point, which is normally the centre of the picture. Give it to the tool, and it follows the line from the middle of the box towards that point. The feet are where the line leaves the box.</p>
+<div class="match boxes above">
+<img src="../assets/camera-floor-map-ceiling-camera.jpg" width="1280" height="720" loading="lazy" alt="A drawn shop seen from straight above. Nine numbered people lean outwards, and a line runs from each of their boxes to a cross in the centre.">
+<img src="../assets/camera-floor-map-ceiling-map.jpg" width="1029" height="720" loading="lazy" alt="Map of the same shop. The red dots lie at the black rings. Most orange dots lie well away from them.">
+</div>
+<p class="credit">The people and the shop are drawn. Blue cross: the point below the camera. Red dot: the feet found with it. Orange dot: the middle of the bottom edge. Black ring: where the person really stands.</p>
+<pre>footprints(boxes, "bottom", load("shop/ceiling_fit.json"), vanishing_point=(640, 360))</pre>
+<p>With drawn figures, not a real detector, and a straightened picture from a camera that looks straight down, the middle of the bottom edge was typically 1.65 metres off. With the point it was 0.25 metres.</p>
 </div></div></section>
 
 <section class="band rule"><div class="in sec">
