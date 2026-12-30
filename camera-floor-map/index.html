@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>camera-floor-map: find camera pixels on your floor map</title>
+<meta name="description" content="A tool you run on your own machine. Click the same floor spots on a map and on a camera picture, and it works out where the other pixels of the floor are on the map.">
+<link rel="canonical" href="https://pyultrasync.com/camera-floor-map/">
+<link rel="icon" type="image/svg+xml" href="../assets/camera-floor-map-16.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/camera-floor-map-32.png">
+<link rel="apple-touch-icon" href="../assets/camera-floor-map-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="pyultrasync">
+<meta property="og:title" content="camera-floor-map: find camera pixels on your floor map">
+<meta property="og:description" content="A tool you run on your own machine. Click the same floor spots on a map and on a camera picture, and it works out where the other pixels of the floor are on the map.">
+<meta property="og:url" content="https://pyultrasync.com/camera-floor-map/">
+<meta property="og:image" content="https://pyultrasync.com/assets/camera-floor-map-512.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="camera-floor-map: find camera pixels on your floor map">
+<meta name="twitter:description" content="A tool you run on your own machine. Click the same floor spots on a map and on a camera picture, and it works out where the other pixels of the floor are on the map.">
+<meta name="twitter:image" content="https://pyultrasync.com/assets/camera-floor-map-512.png">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c1a26" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="p-floor">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top"><div class="in bar">
+<a class="brand" href="../"><img src="../assets/pyultrasync.svg" width="32" height="32" alt=""><span>pyultrasync</span></a>
+<nav class="tools" aria-label="Categories"><ul class="tabs">
+<li><a href="../#ai">AI</a></li>
+<li><a href="../#developer-tools">Developer tools</a></li>
+<li><a href="../#computer-vision" aria-current="true">Computer vision</a></li>
+<li><a href="../#research">Research</a></li>
+</ul></nav>
+<a class="gh" href="https://github.com/pyultrasync">GitHub</a>
+</div></header>
+<nav class="here" aria-label="Projects in Computer vision"><div class="in"><span>In Computer vision</span><ul class="tabs">
+<li><a class="p-lens" href="../camera-lens-tool/"><img src="../assets/camera-lens-tool-16.svg" width="18" height="18" alt="">camera-lens-tool</a></li>
+<li><a class="p-floor" href="../camera-floor-map/" aria-current="page"><img src="../assets/camera-floor-map-16.svg" width="18" height="18" alt="">camera-floor-map</a></li>
+</ul></div></nav>
+<main id="main">
+<section class="band field"><div class="in hero2">
+<div>
+<p class="ident"><img src="../assets/camera-floor-map.svg" width="44" height="44" alt="camera-floor-map logo">camera-floor-map <span>Local tool for camera pictures</span></p>
+<h1>Find where a pixel of your camera picture is on your floor map.</h1>
+<p class="lead">A fixed camera sees people and things at some pixel of its picture. Click the same floor spots on the map and on the camera picture, and the tool works out the rest.</p>
+<p class="warn"><b>It has been tried on drawn pictures so far.</b> It has not yet been used with a real floor map and a real camera.</p>
+<p><a class="jump" href="#setup">Set it up with your AI coding agent</a><a class="jump" href="https://github.com/pyultrasync/camera-floor-map">Read it on GitHub</a></p>
+<p class="facts">Version 0.1.0. Python 3.10 or newer. Apache-2.0 licence. Not on PyPI.</p>
+</div>
+<figure class="shot">
+<figcaption class="cap">A drawn shop: the floor map, and the camera picture.</figcaption>
+<a href="../assets/camera-floor-map-shop.jpg"><img src="../assets/camera-floor-map-shop.jpg" width="980" height="1248" alt="A drawn floor map above a drawn camera picture of the same shop. Numbered dots mark the same floor spots in both. A magnifier shows a spot on the map, and a pink ring marks that spot in the camera picture."></a>
+<p class="foot">The pointer is on the map, with a magnifier beside it. The pink ring marks the same place in the camera picture.</p>
+</figure>
+</div></section>
+<nav class="onpage" aria-label="On this page"><ul class="in"><li><a href="#what">What it is</a></li><li><a href="#how">How it works</a></li><li><a href="#see">See it work</a></li><li><a href="#setup">Set it up</a></li><li><a href="#start">Start by hand</a></li><li><a href="#own">Your own pictures</a></li><li><a href="#code">Use it in your code</a></li><li><a href="#not">When you do not need it</a></li><li><a href="#limits">Known limits</a></li><li><a href="#source">Licence and source</a></li></ul></nav>
+
+<section class="band"><div class="in sec">
+<h2 id="what">What it is</h2>
+<div>
+<p>camera-floor-map is a page you open on your own machine. It shows your floor map and a picture from your camera, side by side. You click a floor spot on one and the same spot on the other. From these pairs the tool works out how the two pictures fit together.</p>
+<p>It is for anyone who has a floor map and a fixed camera, and wants positions on the map without measuring the camera.</p>
+<p>It does not find people or things in the picture. Your own program gives it a pixel, and gets back a place on the map.</p>
+</div></div></section>
+
+<section class="band rule"><div class="in sec">
+<h2 id="how">How it works</h2>
+<div>
+<ol class="flow">
+<li><strong>Click pairs</strong><span>Click a spot on the map, then the same spot on the camera picture. A magnifier shows the exact pixel.</span></li>
+<li class="main"><strong>Save the fit</strong><span>The tool works out how camera pixels turn into map pixels, and writes that to a file.</span></li>
+<li><strong>Use the fit</strong><span>Your own Python program passes in camera pixels and gets map pixels out.</span></li>
+</ol>
+<p>A fit needs 15 pairs. From then on the page shows an error after every click. Aim for 30 pairs, spread over the whole floor.</p>
+<p>Scroll to zoom, and drag a point to move it. <b>Undo</b> takes back the last change. Your clicks are kept as you make them.</p>
+</div></div></section>
+
+<section class="band rule"><div class="in sec">
+<h2 id="see">See it work</h2>
+<div>
+<p>The demo opens a drawn shop, so it needs no map and no camera. The camera called <code>door</code> already has its 58 pairs:</p>
+<figure><a href="../assets/camera-floor-map-demo.jpg"><img class="framed" src="../assets/camera-floor-map-demo.jpg" width="1600" height="950" loading="lazy" alt="The page of the tool. The floor map with numbered dots is on the left, the camera picture with the same numbers on the right. The text above says 58 pairs, typical error 2.3 map pixels, largest 38.2."></a></figure>
+<p class="after">Here the page shows a typical error of 2.3 map pixels, and a largest one of 38.2. To get these numbers, the tool leaves out each pair in turn and works out its place from the others. A map pixel is one pixel of the floor map picture. In this drawn shop 50 of them make a metre, so 2.3 is about 5 centimetres and 38.2 is about 76. These numbers are for the drawn shop, and say nothing about your own floor.</p>
+</div></div></section>
+
+<section class="band rule"><div class="in sec">
+<h2 class="agent" id="setup">Set it up with your AI coding agent</h2>
+<div>
+<p>Copy this prompt and paste it into your agent. It shows you every command first, and waits for your yes.</p>
+<div class="prompt"><button type="button" class="go copy" data-copy="prompt" aria-live="polite" hidden>Copy the prompt</button>
+<pre id="prompt">Set up camera-floor-map on this machine. Read its README and follow it:
+https://raw.githubusercontent.com/pyultrasync/camera-floor-map/main/README.md
+If you cannot read it, stop.
+
+1. Check the requirements: git, uv and a web browser.
+2. Show me the folder you would clone it into and every command you would run. Install and
+   change nothing before my yes.
+3. Clone https://github.com/pyultrasync/camera-floor-map and start the demo with: uv run floor demo
+4. Tell me how to stop it, and how to open my own floor map and camera picture with it.
+
+Rules: do not click the pairs for me. I choose the floor spots by eye.</pre></div>
+<p>Works with Claude Code, GitHub Copilot, Cursor, or any agent that can run commands and edit files.</p>
+</div></div></section>
+
+<section class="band rule"><div class="in sec">
+<h2 id="start">Or start by hand</h2>
+<div>
+<p>You need git, a web browser and <a href="https://docs.astral.sh/uv/">uv</a>. uv installs the rest, and Python too if this machine has none that fits.</p>
+<pre>git clone https://github.com/pyultrasync/camera-floor-map
+cd camera-floor-map
+uv run floor demo</pre>
+<p>The page opens in your browser. Move the pointer over one picture, and a ring marks the same place in the other. Choose the camera <code>till</code> to click pairs of your own. The demo keeps its files in the folder <code>floor-demo</code>. Press Ctrl+C in the terminal to stop.</p>
+<p><a class="go" href="https://github.com/pyultrasync/camera-floor-map#readme">Follow the README on GitHub</a></p>
+</div></div></section>
+
+<section class="band rule"><div class="in sec">
+<h2 id="own">Your own pictures</h2>
+<div>
+<p>Put the floor map in a folder as <code>plan.png</code>, and each camera picture as <code>&lt;camera&gt;.jpg</code>. Then open the folder:</p>
+<pre>uv run floor open &lt;folder&gt;</pre>
+<p>Is the camera picture bent by a wide lens? Straighten it with <a href="../camera-lens-tool/">camera-lens-tool</a>. A folder saved by that tool can go in as it is, and its corrected picture is used.</p>
+<p>Several views of one camera can share one set of pairs. A floor with more than one level can have one fit for each zone; the README shows how.</p>
+<p>For a camera called <code>door</code>, the tool writes:</p>
+<div class="scroll"><table class="plain">
+<thead><tr><th scope="col">File</th><th scope="col">What it is</th></tr></thead>
+<tbody>
+<tr><td><code>plan_door_matched_points.csv</code></td><td>every click, one line each</td></tr>
+<tr><td><code>door_camera_transformation.p</code></td><td>the fit, written when you press <b>Save the fit</b></td></tr>
+</tbody></table></div>
+</div></div></section>
+
+<section class="band rule"><div class="in sec">
+<h2 id="code">Use it in your code</h2>
+<div>
+<p>Press <b>Save the fit</b> in the demo, then run this from the <code>camera-floor-map</code> folder:</p>
+<pre>import pickle
+from camera_floor_map.fit import move
+
+fitted = pickle.load(open("floor-demo/door_camera_transformation.p", "rb"))
+print(move([(640, 400)], fitted))  # camera pixels in, map pixels out</pre>
+<p>The fit is a Python pickle file. Loading a pickle can run code, so open files you made yourself or trust.</p>
+</div></div></section>
+
+<section class="band rule"><div class="in sec">
+<h2 id="not">When you do not need it</h2>
+<div>
+<ul>
+<li>You need the place of something above the floor, such as a sign or a shelf top.</li>
+<li>Your camera turns or moves: the pairs belong to one picture.</li>
+<li>You want a tool that finds people or things in the picture for you.</li>
+</ul>
+</div></div></section>
+
+<section class="band rule"><div class="in sec">
+<h2 id="limits">Known limits</h2>
+<div>
+<ul>
+<li><b>Not yet used on a real site.</b> It has been tried on drawn pictures, not with a real floor map and a real camera.</li>
+<li><b>Floor points.</b> It works for points on the floor, not for things above it.</li>
+<li><b>Stay inside the area you clicked.</b> Outside it, the error grows fast.</li>
+<li><b>The pairs belong to one picture.</b> If you move the camera or correct its lens again, click the pairs again.</li>
+<li><b>One saved fit for each camera.</b> Fitting it to a second map, or to another camera, replaces the saved one.</li>
+</ul>
+<p>The page is served on this computer only and loads nothing from the internet.</p>
+</div></div></section>
+
+<section class="band rule"><div class="in sec">
+<h2 id="source">Licence and source</h2>
+<div>
+<p>Apache-2.0. The source, the tests and the README are on GitHub. The package is not on PyPI.</p>
+<p>Version 0.1.0. Found a problem? <a href="https://github.com/pyultrasync/camera-floor-map/issues">Open an issue</a>.</p>
+<p><a class="go" href="https://github.com/pyultrasync/camera-floor-map">Read it on GitHub</a></p>
+</div></div></section>
+<section class="band rule"><div class="in sec"><h2>More projects</h2><div>
+<h3>Also in Computer vision</h3>
+<div class="next">
+<a class="p-lens" href="../camera-lens-tool/"><img src="../assets/camera-lens-tool.svg" width="40" height="40" alt=""><div><small>Computer vision</small>camera-lens-tool<span>Straightens a wide camera picture with knobs.</span></div></a>
+</div>
+<h3>In other categories</h3>
+<div class="next">
+<a class="p-aic" href="../ai-crystallization/"><img src="../assets/ai-crystallization.svg" width="40" height="40" alt=""><div><small>AI</small>ai-crystallization<span>Turns a repeated LLM call into plain code, once it earns it.</span></div></a>
+<a class="p-adm" href="../ad-mcp/"><img src="../assets/ad-mcp.svg" width="40" height="40" alt=""><div><small>AI</small>ad-mcp<span>A gateway that checks every MCP tool call. A prototype.</span></div></a>
+<a class="p-loom" href="../loom/"><img src="../assets/loom.svg" width="40" height="40" alt=""><div><small>Developer tools</small>loom<span>Hands a small change to coding agents and waits for your Approve.</span></div></a>
+<a class="p-pd" href="../portdeck/"><img src="../assets/portdeck.svg" width="40" height="40" alt=""><div><small>Developer tools</small>portdeck<span>One local page to browse and call your backend APIs.</span></div></a>
+<a class="p-sema" href="../sema/"><img src="../assets/sema.svg" width="40" height="40" alt=""><div><small>Research</small>Sema<span>Research software that prints a monthly trend book.</span></div></a>
+</div>
+</div></div></section>
+</main>
+<footer class="band"><div class="in">
+<div><p><strong>pyultrasync</strong></p><p>The home of the pyultrasync family. Separate projects, each with its own repository.</p><p>This site sets no cookies and loads nothing from other sites.</p></div>
+<div><p><strong>Projects</strong></p><ul>
+<li>AI: <a href="../ai-crystallization/">ai-crystallization</a>, <a href="../ad-mcp/">ad-mcp</a></li>
+<li>Developer tools: <a href="../loom/">loom</a>, <a href="../portdeck/">portdeck</a></li>
+<li>Computer vision: <a href="../camera-lens-tool/">camera-lens-tool</a>, <a href="../camera-floor-map/">camera-floor-map</a></li>
+<li>Research: <a href="../sema/">Sema</a></li>
+<li><a href="../">All projects</a></li>
+</ul></div>
+<div><p><strong>Found a problem?</strong></p><ul>
+<li><a href="https://github.com/pyultrasync/ai-crystallization/issues">Open an issue for ai-crystallization</a></li>
+<li><a href="https://github.com/pyultrasync/ad-mcp/issues">Open an issue for ad-mcp</a></li>
+<li><a href="https://github.com/pyultrasync/loom/issues">Open an issue for loom</a></li>
+<li><a href="https://github.com/pyultrasync/portdeck/issues">Open an issue for portdeck</a></li>
+<li><a href="https://github.com/pyultrasync/camera-lens-tool/issues">Open an issue for camera-lens-tool</a></li>
+<li><a href="https://github.com/pyultrasync/camera-floor-map/issues">Open an issue for camera-floor-map</a></li>
+<li><a href="https://github.com/pyultrasync/sema/issues">Open an issue for Sema</a></li>
+</ul></div>
+</div></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>
