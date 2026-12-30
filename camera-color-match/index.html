@@ -46,7 +46,7 @@
 <p class="ident"><img src="../assets/camera-color-match.svg" width="44" height="44" alt="camera-color-match logo">camera-color-match <span>Local tool for camera pictures</span></p>
 <h1>Give every camera the colours of one reference camera.</h1>
 <p class="lead">Two fixed cameras show the same jacket in different colours. Confirm which pictures show the same thing, mark the same surface in both, and the tool works out the correction.</p>
-<p class="warn"><b>Measured on a flat colour chart photographed by 11 compact photo cameras.</b> Not tested on fixed cameras, and not tested for recognition across cameras.</p>
+<p class="warn"><b>Measured on a flat colour chart photographed by 11 compact photo cameras.</b> Colour accuracy is not measured on fixed cameras. <a href="#limits">Do not use it before the person recognition model we tested</a>: it made that model worse.</p>
 <p><a class="jump" href="#setup">Set it up with your AI coding agent</a><a class="jump" href="https://github.com/pyultrasync/camera-color-match">Read it on GitHub</a></p>
 <p class="facts">Version 0.1.0. Python 3.10 or newer. Apache-2.0 licence.</p>
 </div>
@@ -178,8 +178,8 @@ matched = cv2.LUT(frame, lookup)</pre>
 <h2 id="limits">Known limits</h2>
 <div>
 <ul>
-<li><b>Fixed cameras are not tested.</b> Nor are patches marked by hand on clothes.</li>
-<li><b>Recognition is not tested.</b> It is not known whether matched colours make recognition across cameras better.</li>
+<li><b>Colour accuracy is not measured on fixed cameras.</b> Nor with patches marked by hand on clothes.</li>
+<li><b>Do not use it before the person recognition model we tested.</b> On pictures of 117 people from 16 real cameras, its score fell from 32.0% to 16.6%. The patches were placed by a rule. Patches chosen by a person, and other models of this kind, are not tested. <a href="https://github.com/pyultrasync/camera-color-match/blob/main/docs/recognition.md">Read the result and its likely causes</a>.</li>
 <li><b>Dark to bright.</b> Outside the range of your patches the result is a guess.</li>
 <li><b>Each channel is corrected alone.</b> Colours that one camera mixes between channels stay partly different.</li>
 <li><b>One light, one setting.</b> When the light or a camera setting changes, match again.</li>
