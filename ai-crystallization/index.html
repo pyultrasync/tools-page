@@ -133,7 +133,7 @@ compared by the canary: 4, outcomes: ['canary_match']</pre>
 <section class="band rule"><div class="in sec">
 <h2 id="cache">Why not just a cache?</h2>
 <div>
-<p>If all you want is fewer model calls, use a cache: it does that as well or better. If your inputs repeat exactly, it is also simpler.</p>
+<p>If your inputs repeat exactly, use a cache: it is simpler.</p>
 <p>This library is for the case where you want code you can check in place of the model. What it adds:</p>
 <ul>
 <li><b>Answers for new inputs.</b> A rule you write, or a function a model writes when you ask for one, can also answer inputs it has never seen. In the <a href="#results">four small jobs</a> above, inputs rarely repeated, so a model wrote the functions.</li>

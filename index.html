@@ -117,7 +117,7 @@ run page: http://127.0.0.1:5757/runs/RUN_ID</pre>
 <p>For people who work with wide security cameras. You turn labelled knobs until the picture looks right, and save the correction as a file your own program can use. You judge the result by eye: it does not calibrate a camera for you.</p>
 </div>
 <div>
-<figure class="shot"><img src="assets/camera-lens-tool-pair.jpg" width="1088" height="304" loading="lazy" alt="The same church interior twice. On the left the pews and roof beams bend; on the right they are close to straight."></figure>
+<figure class="shot"><picture><source media="(max-width: 640px)" srcset="assets/camera-lens-tool-photo.jpg" width="980" height="1202"><img src="assets/camera-lens-tool-pair.jpg" width="1088" height="304" loading="lazy" alt="The same church interior twice. Before, the pews and roof beams bend; after, they are close to straight."></picture></figure>
 <p class="cap">Before and after, on a real photo. <a href="https://commons.wikimedia.org/wiki/File:St._Joseph_Church_-_Macton,_ON_(Interior)(Fisheye).jpg">Photo</a>: JFVoll, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. Corrected copy under the same licence.</p>
 <p class="meta">Version 0.1.0. Python 3.10 or newer. Not on PyPI.</p>
 <a class="go" href="camera-lens-tool/">Open camera-lens-tool</a>
@@ -155,7 +155,7 @@ Exposure by class: bond +41%, cmdty +14%, eq +49%, reit +11%</pre>
 <div class="pick">
 <div class="p-aic"><h3><a href="ai-crystallization/">ai-crystallization</a><span class="kind">AI</span></h3>
 <p><span class="lbl">Use it when</span>You have a Python function that asks a model the same kind of question again and again, and it gives the same answer when an input repeats.</p>
-<p><span class="lbl">Not for</span>Saving model calls. A simple cache does that as well or better.</p></div>
+<p><span class="lbl">Not for</span>Inputs that only ever repeat exactly. A cache is simpler for those.</p></div>
 <div class="p-adm"><h3><a href="ad-mcp/">ad-mcp</a><span class="kind">AI</span></h3>
 <p><span class="lbl">Use it when</span>You connect an assistant to an MCP server and want every tool call to pass one gateway, on a server that is not production.</p>
 <p><span class="lbl">Not for</span>Production data, code you do not trust, or a team that needs a hosted gateway with users and policies.</p></div>
