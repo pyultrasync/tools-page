@@ -83,6 +83,7 @@ nav.tools{margin-left:auto}
   .top .tabs a{padding-inline:7px;gap:5px;font-size:14px}
   .here .in>span{display:none}
   .here .tabs{margin-left:-8px}
+  .p-lens .here img,.p-floor .here img{display:none}
 }
 @media(max-width:359px){.top .tabs a{padding-inline:4px;font-size:12.5px}}
 [hidden]{display:none!important}
@@ -267,3 +268,4 @@ footer li{margin:0 0 4px}
 .shot img.top-crop{aspect-ratio:2.9;object-fit:cover;object-position:top}
 .door .shot+.cap{margin-top:8px}
 .framed{display:block;width:100%;height:auto;border:1px solid var(--rule);border-radius:8px}
+figure+.after{margin-top:18px}
