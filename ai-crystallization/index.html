@@ -133,23 +133,16 @@ compared by the canary: 4, outcomes: ['canary_match']</pre>
 <section class="band rule"><div class="in sec">
 <h2 id="cache">Why not just a cache?</h2>
 <div>
-<p>If all you want is fewer model calls, use a cache. In our trial on a steady job, a simple cache that waits for three identical answers did that slightly better, and it let out fewer outdated answers when the instructions changed.</p>
-<div class="scroll"><table class="nums">
-<thead><tr><th scope="col">On 600 calls</th><th scope="col">Simple cache</th><th scope="col">ai-crystallization</th></tr></thead>
-<tbody>
-<tr><th scope="row">Model calls on the steady job, checks included</th><td>347</td><td>359</td></tr>
-<tr><th scope="row">Outdated answers after the instructions changed</th><td>13</td><td>17</td></tr>
-<tr><th scope="row">Calls until the change was noticed</th><td>never</td><td>146</td></tr>
-</tbody></table></div>
-<p class="fine">One trial, 27 December 2026, version 0.1.0: sorting merchant names into three groups. Library figures are the middle of 20 runs; in one of them it never noticed the change. Every answer from code came from remembered answers, not from a written function. Data: District of Columbia open data, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
-<p class="fine">The saved answers behind these figures were recorded with the maintainer's own Claude Code instructions loaded. Those have nothing to do with the job, and answers recorded without them may differ. Replayed offline on the same recorded answers, version 0.2.0 comes close to a cautious cache and does not beat it: on the steady job code answered 242 of 600 calls against the cache's 253, and after the instructions changed it let out 11 outdated answers against 13.</p>
-<p>What the library adds:</p>
+<p>If all you want is fewer model calls, use a cache: it does that as well or better. If your inputs repeat exactly, it is also simpler.</p>
+<p>This library is for the case where you want code you can check in place of the model. What it adds:</p>
 <ul>
-<li><b>Code you can read and test.</b> A rule that you or a model writes is plain Python. It answers only after it has matched your function.</li>
-<li><b>A check that steps back.</b> One mismatch hands the job back to the model until code has earned it again; for a function a model wrote, it is the second in its last 20 checks. A cache never checks.</li>
-<li><b>A record.</b> See who answered, what was checked, and when code took over or stepped back.</li>
-<li><b>An undo.</b> One command hands the job back to your function for good.</li>
+<li><b>Answers for new inputs.</b> A rule you write, or a function a model writes when you ask for one, can also answer inputs it has never seen. In the <a href="#results">four small jobs</a> above, inputs rarely repeated, so a model wrote the functions.</li>
+<li><b>A comparison first.</b> The code answers only after it has matched your function on real calls.</li>
+<li><b>A check that steps back.</b> About 1 code answer in 10 is compared with your function. A wrong table entry is dropped. Your own rule is switched off at its first difference, and a function a model wrote at the second in its last 20 checks.</li>
+<li><b>A record.</b> See how many calls code and your function answered, and each change with its reason.</li>
+<li><b>An undo.</b> One command hands the job back to your function until you say otherwise.</li>
 </ul>
+<p>It does not solve outdated answers for you. After you change your prompt or model, give the function a new name in the library, or old answers can continue.</p>
 </div></div></section>
 
 <section class="band rule"><div class="in sec">
