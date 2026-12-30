@@ -22,10 +22,11 @@
     user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; background: #20242c; }
   .view:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
   .view img, .view video, .view svg { display: block; width: 100%; height: 100%; pointer-events: none; }
-  .view video, .view svg { position: absolute; inset: 0; }
+  .view video { object-fit: fill; }
+  .view svg { position: absolute; inset: 0; }
   .camera { border: 3px solid var(--colour); }
   .camera.blind { border-color: #b9bfca; }
-  .camera.blind img, .camera.blind video { opacity: .3; transition: opacity .2s; }
+  .camera.blind video { opacity: .3; transition: opacity .2s; }
   .number { position: absolute; right: 0; top: 0; min-width: 26px; padding: 1px 8px 2px 6px; text-align: center;
     border-bottom-left-radius: 6px; background: var(--colour); color: #111; font-weight: 700; pointer-events: none; }
   .blind .number { background: #b9bfca; }
@@ -158,10 +159,12 @@ cameras.forEach((camera, i) => {
   view.setAttribute("role", "application");
   view.setAttribute("aria-label", `${camera.name}. The arrow keys move the point.`);
   view.style.setProperty("--colour", COLOURS[i % COLOURS.length]);
-  view.innerHTML = `<img alt=""><video muted playsinline></video><span class="number">${i + 1}</span><div class="box" hidden></div><div class="point"></div>`;
-  view.querySelector("img").src = camera.picture;
+  view.innerHTML = `<video muted playsinline></video><span class="number">${i + 1}</span><div class="box" hidden></div><div class="point"></div>`;
   const bytes = Uint8Array.from(atob(camera.video.split(",")[1]), letter => letter.charCodeAt());
   camera.video = view.querySelector("video");
+  camera.video.poster = camera.picture;
+  camera.video.style.background = `url(${camera.picture}) 0 0 / 100% 100%`;  // Safari is a moment late with the poster
+  camera.video.style.aspectRatio = `${camera.size[0]} / ${camera.size[1]}`;
   camera.video.src = URL.createObjectURL(new Blob([bytes], {type: "video/mp4"}));
   document.querySelector("main").append(view);
   camera.outline = document.createElementNS("http://www.w3.org/2000/svg", "polygon");
@@ -175,8 +178,8 @@ const trail = document.createElementNS("http://www.w3.org/2000/svg", "polyline")
 lines.append(trail);
 
 function stop() {
+  if (moving === "walk") for (const {video} of cameras) video.load();  // shows the still picture again
   moving = null;
-  for (const {video} of cameras) video.pause();
   document.body.classList.remove("walking");
   trail.removeAttribute("points");
   for (const box of document.querySelectorAll(".box")) box.hidden = true;
@@ -193,7 +196,7 @@ function goRound(seconds) {
 function playAll() {
   for (const {video} of cameras) {
     video.currentTime = 0;
-    video.play();
+    video.play().catch(() => {});  // stopped before it began
   }
 }
 cameras[0].video.addEventListener("ended", playAll);
