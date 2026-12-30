@@ -46,7 +46,7 @@
 <p class="ident"><img src="../assets/camera-color-match.svg" width="44" height="44" alt="camera-color-match logo">camera-color-match <span>Local tool for camera pictures</span></p>
 <h1>Give every camera the colours of one reference camera.</h1>
 <p class="lead">Two fixed cameras show the same jacket in different colours. Confirm which pictures show the same thing, mark the same surface in both, and the tool works out the correction.</p>
-<p class="warn"><b>Measured on a colour chart photographed by 11 real cameras.</b> It is not tested whether matched colours make recognition across cameras better.</p>
+<p class="warn"><b>Measured on a flat colour chart photographed by 11 compact photo cameras.</b> Not tested on fixed cameras, and not tested for recognition across cameras.</p>
 <p><a class="jump" href="#setup">Set it up with your AI coding agent</a><a class="jump" href="https://github.com/pyultrasync/camera-color-match">Read it on GitHub</a></p>
 <p class="facts">Version 0.1.0. Python 3.10 or newer. Apache-2.0 licence.</p>
 </div>
@@ -99,7 +99,7 @@
 <section class="band rule"><div class="in sec">
 <h2 id="accuracy">How accurate it is</h2>
 <div>
-<p>A chart of 140 colours was photographed by 11 real cameras. The table shows how far a colour of one camera is from the same colour of another, in levels of 255. The match uses 40 patches, and the other 100 are measured.</p>
+<p>A flat chart of 140 colours was photographed by 11 compact photo cameras. The table shows how far a colour of one camera is from the same colour of another, in levels of 255. The match uses 40 patches, and the other 100 are measured.</p>
 <div class="scroll"><table class="nums">
 <thead><tr><th scope="col">The camera, compared with the reference</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
 <tbody>
@@ -178,6 +178,7 @@ matched = cv2.LUT(frame, lookup)</pre>
 <h2 id="limits">Known limits</h2>
 <div>
 <ul>
+<li><b>Fixed cameras are not tested.</b> Nor are patches marked by hand on clothes.</li>
 <li><b>Recognition is not tested.</b> It is not known whether matched colours make recognition across cameras better.</li>
 <li><b>Dark to bright.</b> Outside the range of your patches the result is a guess.</li>
 <li><b>Each channel is corrected alone.</b> Colours that one camera mixes between channels stay partly different.</li>
