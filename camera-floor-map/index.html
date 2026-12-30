@@ -45,14 +45,14 @@
 <p class="ident"><img src="../assets/camera-floor-map.svg" width="44" height="44" alt="camera-floor-map logo">camera-floor-map <span>Local tool for camera pictures</span></p>
 <h1>Find where a pixel of your camera picture is on your floor map.</h1>
 <p class="lead">A fixed camera sees people and things at some pixel of its picture. Click the same floor spots on the map and on the camera picture, and the tool works out the rest.</p>
-<p class="warn"><b>It has been tried on drawn pictures so far.</b> It has not yet been used with a real floor map and a real camera.</p>
+<p class="warn"><b>A rebuilt version of an earlier tool.</b> Results from that tool were used on real cameras in shopping malls and retail stores. This version has been tried on one real photo and plan, not yet on a live camera.</p>
 <p><a class="jump" href="#setup">Set it up with your AI coding agent</a><a class="jump" href="https://github.com/pyultrasync/camera-floor-map">Read it on GitHub</a></p>
 <p class="facts">Version 0.1.0. Python 3.10 or newer. Apache-2.0 licence. Not on PyPI.</p>
 </div>
 <figure class="shot">
-<figcaption class="cap">A drawn shop: the floor map, and the camera picture.</figcaption>
-<a href="../assets/camera-floor-map-shop.jpg"><img src="../assets/camera-floor-map-shop.jpg" width="980" height="1248" alt="A drawn floor map above a drawn camera picture of the same shop. Numbered dots mark the same floor spots in both. A magnifier shows a spot on the map, and a pink ring marks that spot in the camera picture."></a>
-<p class="foot">The pointer is on the map, with a magnifier beside it. The pink ring marks the same place in the camera picture.</p>
+<figcaption class="cap">A real room: a 1914 floor plan, and a photo from about 2009.</figcaption>
+<a href="../assets/camera-floor-map-room.jpg"><img src="../assets/camera-floor-map-room.jpg" width="1060" height="1255" alt="A printed floor plan of a round reading room above a photo of the same room. The desk outlines are coloured on the plan, and the same outlines lie on the real desks in the photo."></a>
+<p class="foot">The coloured desk outlines come from the plan. The saved fit puts them on the real desks in the photo.</p>
 </figure>
 </div></section>
 <nav class="onpage" aria-label="On this page"><ul class="in"><li><a href="#what">What it is</a></li><li><a href="#how">How it works</a></li><li><a href="#see">See it work</a></li><li><a href="#setup">Set it up</a></li><li><a href="#start">Start by hand</a></li><li><a href="#own">Your own pictures</a></li><li><a href="#code">Use it in your code</a></li><li><a href="#not">When you do not need it</a></li><li><a href="#limits">Known limits</a></li><li><a href="#source">Licence and source</a></li></ul></nav>
@@ -73,16 +73,23 @@
 <li class="main"><strong>Save the fit</strong><span>The tool works out how camera pixels turn into map pixels, and writes that to a file.</span></li>
 <li><strong>Use the fit</strong><span>Your own Python program passes in camera pixels and gets map pixels out.</span></li>
 </ol>
-<p>A fit needs 15 pairs. From then on the page shows an error after every click. Aim for 30 pairs, spread over the whole floor.</p>
+<p>A fit needs 8 pairs. From then on the page shows an error after every click. Aim for 30 pairs, spread over the whole floor. A pair that is far off turns yellow: check it, and add pairs around it.</p>
+<p>The tool tries two fits: a straight one for pictures without lens curve, and from 15 pairs a curved one. It keeps the one with the smaller typical error, and the page says which.</p>
 <p>Scroll to zoom, and drag a point to move it. <b>Undo</b> takes back the last change. Your clicks are kept as you make them.</p>
 </div></div></section>
 
 <section class="band rule"><div class="in sec">
 <h2 id="see">See it work</h2>
 <div>
-<p>The demo opens a drawn shop, so it needs no map and no camera. The camera called <code>door</code> already has its 58 pairs:</p>
-<figure><a href="../assets/camera-floor-map-demo.jpg"><img class="framed" src="../assets/camera-floor-map-demo.jpg" width="1600" height="950" loading="lazy" alt="The page of the tool. The floor map with numbered dots is on the left, the camera picture with the same numbers on the right. The text above says 58 pairs, typical error 2.3 map pixels, largest 38.2."></a></figure>
-<p class="after">Here the page shows a typical error of 2.3 map pixels, and a largest one of 38.2. To get these numbers, the tool leaves out each pair in turn and works out its place from the others. A map pixel is one pixel of the floor map picture. In this drawn shop 50 of them make a metre, so 2.3 is about 5 centimetres and 38.2 is about 76. These numbers are for the drawn shop, and say nothing about your own floor.</p>
+<p id="demo-how" hidden>Point at a reading desk in the photo, or tap it. The ring shows the same spot on the floor plan. It works the other way too.</p>
+<div class="match">
+<div id="demo-photo"><img src="../assets/camera-floor-map-photo.jpg" width="1400" height="934" loading="lazy" alt="Photo of a round reading room with rings of desks. A ring marks a desk corner on the right."><i style="left:81.25%;top:76.45%"></i></div>
+<div id="demo-plan"><img src="../assets/camera-floor-map-plan.jpg" width="900" height="900" loading="lazy" alt="Floor plan of the same room. A ring marks the same desk corner."><i style="left:71.95%;top:50.32%"></i></div>
+</div>
+<p id="demo-message" role="status">The two rings mark the same desk corner.</p>
+<p>The match comes from 29 desk corners clicked in both pictures. With each corner left out in turn and worked out from the others, it typically lands 3.9 map pixels (about 0.4 of a foot) from its place on the plan, and at most 6.4 (about 0.7 of a foot). A map pixel is one pixel of the plan picture, and 476 of them make 50 feet.</p>
+<p>The corners are on the desk tops, so the match holds at that height, not on the carpet. The plan is from 1914 and the photo from about 2009, and some desks have changed since the plan was drawn. This is one room: your own error depends on your pictures and your pairs.</p>
+<p class="credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:LOC_Main_Reading_Room_Highsmith.jpg">Main Reading Room of the Library of Congress</a> by Carol M. Highsmith, public domain. Plan: <a href="https://commons.wikimedia.org/wiki/File:Annual_Report_of_the_Librarian_of_Congress_(1914)_(14766894842).jpg">Annual Report of the Librarian of Congress, 1914</a>, no known copyright restrictions.</p>
 </div></div></section>
 
 <section class="band rule"><div class="in sec">
@@ -111,7 +118,7 @@ Rules: do not click the pairs for me. I choose the floor spots by eye.</pre></di
 <pre>git clone https://github.com/pyultrasync/camera-floor-map
 cd camera-floor-map
 uv run floor demo</pre>
-<p>The page opens in your browser. Move the pointer over one picture, and a ring marks the same place in the other. Choose the camera <code>till</code> to click pairs of your own. The demo keeps its files in the folder <code>floor-demo</code>. Press Ctrl+C in the terminal to stop.</p>
+<p>The page opens in your browser with the reading room and its 29 pairs. Move the pointer over one picture, and a ring marks the same place in the other. Press <b>Clear all pairs</b> to click your own. The demo keeps its files in the folder <code>reading-room</code>. Press Ctrl+C in the terminal to stop.</p>
 <p><a class="go" href="https://github.com/pyultrasync/camera-floor-map#readme">Follow the README on GitHub</a></p>
 </div></div></section>
 
@@ -127,7 +134,7 @@ uv run floor demo</pre>
 <thead><tr><th scope="col">File</th><th scope="col">What it is</th></tr></thead>
 <tbody>
 <tr><td><code>plan_door_matched_points.csv</code></td><td>every click, one line each</td></tr>
-<tr><td><code>door_camera_transformation.p</code></td><td>the fit, written when you press <b>Save the fit</b></td></tr>
+<tr><td><code>door_fit.json</code></td><td>the fit, written when you press <b>Save the fit</b></td></tr>
 </tbody></table></div>
 </div></div></section>
 
@@ -135,19 +142,17 @@ uv run floor demo</pre>
 <h2 id="code">Use it in your code</h2>
 <div>
 <p>Press <b>Save the fit</b> in the demo, then run this from the <code>camera-floor-map</code> folder:</p>
-<pre>import pickle
-from camera_floor_map.fit import move
+<pre>from camera_floor_map.fit import load, move
 
-fitted = pickle.load(open("floor-demo/door_camera_transformation.p", "rb"))
-print(move([(640, 400)], fitted))  # camera pixels in, map pixels out</pre>
-<p>The fit is a Python pickle file. Loading a pickle can run code, so open files you made yourself or trust.</p>
+fitted = load("reading-room/reading-room_fit.json")
+print(move([(1950, 1224)], fitted))  # camera pixels in, map pixels out</pre>
 </div></div></section>
 
 <section class="band rule"><div class="in sec">
 <h2 id="not">When you do not need it</h2>
 <div>
 <ul>
-<li>You need the place of something above the floor, such as a sign or a shelf top.</li>
+<li>You need the place of things at many heights, such as signs and shelf tops.</li>
 <li>Your camera turns or moves: the pairs belong to one picture.</li>
 <li>You want a tool that finds people or things in the picture for you.</li>
 </ul>
@@ -157,8 +162,10 @@ print(move([(640, 400)], fitted))  # camera pixels in, map pixels out</pre>
 <h2 id="limits">Known limits</h2>
 <div>
 <ul>
-<li><b>Not yet used on a real site.</b> It has been tried on drawn pictures, not with a real floor map and a real camera.</li>
-<li><b>Floor points.</b> It works for points on the floor, not for things above it.</li>
+<li><b>This version is new.</b> It has been tried on one real photo and plan, not yet on a live camera.</li>
+<li><b>One height.</b> It works for points at the height you clicked, which is normally the floor. The example uses the desk tops.</li>
+<li><b>Lens curve.</b> It works best on a picture whose lens curve is corrected beforehand.</li>
+<li><b>Spread the pairs.</b> Click spots all over the floor, not along one line.</li>
 <li><b>Stay inside the area you clicked.</b> Outside it, the error grows fast.</li>
 <li><b>The pairs belong to one picture.</b> If you move the camera or correct its lens again, click the pairs again.</li>
 <li><b>One saved fit for each camera.</b> Fitting it to a second map, or to another camera, replaces the saved one.</li>
@@ -208,5 +215,6 @@ print(move([(640, 400)], fitted))  # camera pixels in, map pixels out</pre>
 </ul></div>
 </div></footer>
 <script src="../assets/site.js"></script>
+<script src="../assets/floor-demo.js"></script>
 </body>
 </html>
