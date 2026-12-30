@@ -2,9 +2,9 @@
 
 The home page of the pyultrasync family, at https://pyultrasync.com. Plain static files, no build step.
 
-- `index.html`: the front page, with a way in to each tool.
-- `portdeck/`, `loom/`, `ai-crystallization/`, `ad-mcp/`, `sema/`: one page per tool.
+- `index.html`: the front page. It groups the projects into four categories: AI, Developer tools, Computer vision and Research.
+- `ai-crystallization/`, `ad-mcp/`, `loom/`, `portdeck/`, `camera-lens-tool/`, `sema/`: one page per project. Its header lists the projects in the same category.
 - `404.html`: shown for an address that does not exist.
-- `sitemap.xml`, `robots.txt`: for search engines. The sitemap lists the six pages.
+- `sitemap.xml`, `robots.txt`: for search engines. The sitemap lists the front page and every project page.
 - `assets/site.css`: the one stylesheet. `assets/site.js`: the copy buttons.
-- `assets/`: logos and diagrams. `ai-crystallization.png` and `ad-mcp.png` stay at the top level for old links.
+- `assets/`: logos, diagrams and pictures. The photo on the camera-lens-tool page is by JFVoll, Wikimedia Commons, CC BY-SA 3.0. `ai-crystallization.png` and `ad-mcp.png` stay at the top level for old links.
