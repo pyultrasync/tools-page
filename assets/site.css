@@ -269,3 +269,11 @@ footer li{margin:0 0 4px}
 .door .shot+.cap{margin-top:8px}
 .framed{display:block;width:100%;height:auto;border:1px solid var(--rule);border-radius:8px}
 figure+.after{margin-top:18px}
+/* two pictures with a ring on the same spot (camera-floor-map) */
+.match{display:grid;gap:14px;align-items:start;margin:0 0 12px}
+@media(min-width:700px){.match{grid-template-columns:1601fr 1067fr}}
+.match div{position:relative;cursor:crosshair;touch-action:pan-y;border-radius:8px;overflow:hidden}
+.match img{display:block;width:100%;height:auto}
+.match i{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border:4px solid #e11d8f;border-radius:50%;box-shadow:0 0 0 2px #fff,inset 0 0 0 2px #fff;pointer-events:none}
+.match i[hidden]{display:none}
+.credit{font-size:14px;color:var(--soft)}

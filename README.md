@@ -6,5 +6,5 @@ The home page of the pyultrasync family, at https://pyultrasync.com. Plain stati
 - `ai-crystallization/`, `ad-mcp/`, `loom/`, `portdeck/`, `camera-lens-tool/`, `camera-floor-map/`, `sema/`: one page per project. Its header lists the projects in the same category.
 - `404.html`: shown for an address that does not exist.
 - `sitemap.xml`, `robots.txt`: for search engines. The sitemap lists the front page and every project page.
-- `assets/site.css`: the one stylesheet. `assets/site.js`: the copy buttons.
+- `assets/site.css`: the one stylesheet. `assets/site.js`: the copy buttons. `assets/floor-demo.js`: the two linked pictures on the camera-floor-map page.
 - `assets/`: logos, diagrams and pictures. The photo on the camera-lens-tool page is by JFVoll, Wikimedia Commons, CC BY-SA 3.0. `ai-crystallization.png` and `ad-mcp.png` stay at the top level for old links.
