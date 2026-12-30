@@ -45,7 +45,7 @@
 <p class="ident"><img src="../assets/camera-floor-map.svg" width="44" height="44" alt="camera-floor-map logo">camera-floor-map <span>Local tool for camera pictures</span></p>
 <h1>Find where a pixel of your camera picture is on your floor map.</h1>
 <p class="lead">A fixed camera sees people and things at some pixel of its picture. Click the same floor spots on the map and on the camera picture, and the tool works out the rest.</p>
-<p class="warn"><b>Tried on one real photo and plan, and on drawn people.</b> Not tried on a live camera. The approach comes from work whose results were used on real cameras in shopping malls and retail stores.</p>
+<p class="warn"><b>Tried on one real photo and plan, and with a real detector on computer-made people.</b> Not tried on a live camera. The approach comes from work whose results were used in more than 40 large retail stores, with about 150 cameras in each, most of them fisheye.</p>
 <p><a class="jump" href="#setup">Set it up with your AI coding agent</a><a class="jump" href="https://github.com/pyultrasync/camera-floor-map">Read it on GitHub</a></p>
 <p class="facts">Version 0.1.0. Python 3.10 or newer. Apache-2.0 licence. Not on PyPI.</p>
 </div>
@@ -96,16 +96,17 @@
 <h2 id="people">People from a detector</h2>
 <div>
 <p>The middle of the bottom edge of a person's box is close to the feet, and a fit clicked on the floor moves it to the map. Two other points of the box, <code>top</code> for heads and <code>centre</code> for low things, need pairs clicked at that height.</p>
-<div class="match boxes">
-<img src="../assets/camera-floor-map-people-camera.jpg" width="1060" height="540" loading="lazy" alt="Camera view of a drawn shop with seven numbered people. Each has a box with a red dot in the middle of its bottom edge.">
-<img src="../assets/camera-floor-map-people-map.jpg" width="1029" height="720" loading="lazy" alt="Map of the same shop. For each numbered person, a red dot lies on or beside a black ring.">
+<div class="match detector">
+<img src="../assets/camera-floor-map-detector-camera.jpg" width="1600" height="900" loading="lazy" alt="Camera view of a computer-made warehouse. Eight numbered people have yellow boxes with a dot in the middle of the bottom edge. Robots have grey boxes.">
+<img src="../assets/camera-floor-map-detector-map.jpg" width="1074" height="900" loading="lazy" alt="Floor plan of the same warehouse. For each numbered person, a yellow ring lies on or near a green dot.">
 </div>
-<p class="credit">The people and the shop are drawn. Red dot: the middle of the bottom edge, moved to the map. Black ring: where the person really stands.</p>
+<p class="credit">Yellow ring: the place found. Green dot: the true place. Grey boxes: robots and other mistakes of the detector.</p>
+<p class="credit">Rendered scene and floor plan: PhysicalAI-SmartSpaces by NVIDIA (<a href="https://huggingface.co/datasets/nvidia/PhysicalAI-SmartSpaces">https://huggingface.co/datasets/nvidia/PhysicalAI-SmartSpaces</a>), CC BY 4.0 (<a href="https://creativecommons.org/licenses/by/4.0/">https://creativecommons.org/licenses/by/4.0/</a>). Boxes, points and labels added; plan cropped and brightened.</p>
 <pre>from camera_floor_map.fit import footprints, load
 
 boxes = [(412, 180, 468, 340)]  # left, top, right, bottom in camera pixels
 print(footprints(boxes, "bottom", load("shop/door_fit.json")))</pre>
-<p>In a test with drawn figures, not a real detector, the place was typically 0.26 metres off. It fails when the feet are hidden (1.4 metres), and a ceiling camera needs one more step.</p>
+<p>Tested with a real detector on 240 pictures from four cameras in one computer-made warehouse. Of the 2,096 people at least 40 pixels high, it found 1,676 and placed them typically 0.25 metres from their true place, 19 of 20 within 1.2 metres. Most large errors come from hidden feet. The detector also took robots for people, and the floor clicks were simulated. A ceiling camera needs one more step.</p>
 <h3>Ceiling cameras</h3>
 <p>Seen from above, people lean away from the point right below the camera. All vertical lines meet at that point, which is normally the centre of the picture. Give it to the tool, and it follows the line from the middle of the box towards that point. The feet are where the line leaves the box.</p>
 <div class="match boxes above">
@@ -115,6 +116,18 @@ print(footprints(boxes, "bottom", load("shop/door_fit.json")))</pre>
 <p class="credit">The people and the shop are drawn. Blue cross: the point below the camera. Red dot: the feet found with it. Orange dot: the middle of the bottom edge. Black ring: where the person really stands.</p>
 <pre>footprints(boxes, "bottom", load("shop/ceiling_fit.json"), vanishing_point=(640, 360))</pre>
 <p>With drawn figures, not a real detector, and a straightened picture from a camera that looks straight down, the middle of the bottom edge was typically 1.65 metres off. With the point it was 0.25 metres.</p>
+<h3 id="one-step">One step for live video</h3>
+<p>You click the pairs on a straightened picture, but a detector usually sees the original one. Join the lens file from <a href="../camera-lens-tool/">camera-lens-tool</a> and the fit into one table, once per camera. A detection on the original picture then goes straight to the floor map.</p>
+<pre>import numpy as np
+from camera_floor_map.fit import footprints, load
+from camera_floor_map.one_step import one_step
+
+lens_map = np.load("shop/ceiling/ceiling.map.npy")
+table = one_step(lens_map, load("shop/ceiling_fit.json"), 1280, 1280)  # the original picture's width and height
+np.save("shop/ceiling_floor.npy", table)
+
+footprints(boxes, "bottom", load("shop/ceiling_floor.npy"), vanishing_point=(640, 640))</pre>
+<p>The boxes and the vanishing point are in pixels of the original picture.</p>
 </div></div></section>
 
 <section class="band rule"><div class="in sec">
