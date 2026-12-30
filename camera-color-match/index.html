@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>camera-color-match: the same colours on every camera</title>
+<meta name="description" content="A tool you run on your own machine. Confirm which pictures of two cameras show the same thing, and it gives every camera the colours of one reference camera.">
+<link rel="canonical" href="https://pyultrasync.com/camera-color-match/">
+<link rel="icon" type="image/svg+xml" href="../assets/camera-color-match-16.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/camera-color-match-32.png">
+<link rel="apple-touch-icon" href="../assets/camera-color-match-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="pyultrasync">
+<meta property="og:title" content="camera-color-match: the same colours on every camera">
+<meta property="og:description" content="A tool you run on your own machine. Confirm which pictures of two cameras show the same thing, and it gives every camera the colours of one reference camera.">
+<meta property="og:url" content="https://pyultrasync.com/camera-color-match/">
+<meta property="og:image" content="https://pyultrasync.com/assets/camera-color-match-512.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="camera-color-match: the same colours on every camera">
+<meta name="twitter:description" content="A tool you run on your own machine. Confirm which pictures of two cameras show the same thing, and it gives every camera the colours of one reference camera.">
+<meta name="twitter:image" content="https://pyultrasync.com/assets/camera-color-match-512.png">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c1a26" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="p-color">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top"><div class="in bar">
+<a class="brand" href="../"><img src="../assets/pyultrasync.svg" width="32" height="32" alt=""><span>pyultrasync</span></a>
+<nav class="tools" aria-label="Categories"><ul class="tabs">
+<li><a href="../#ai">AI</a></li>
+<li><a href="../#developer-tools">Developer tools</a></li>
+<li><a href="../#computer-vision" aria-current="true">Computer vision</a></li>
+<li><a href="../#research">Research</a></li>
+</ul></nav>
+<a class="gh" href="https://github.com/pyultrasync">GitHub</a>
+</div></header>
+<nav class="here" aria-label="Projects in Computer vision"><div class="in"><span>In Computer vision</span><ul class="tabs">
+<li><a class="p-lens" href="../camera-lens-tool/"><img src="../assets/camera-lens-tool-16.svg" width="18" height="18" alt="">camera-lens-tool</a></li>
+<li><a class="p-floor" href="../camera-floor-map/"><img src="../assets/camera-floor-map-16.svg" width="18" height="18" alt="">camera-floor-map</a></li>
+<li><a class="p-color" href="../camera-color-match/" aria-current="page"><img src="../assets/camera-color-match-16.svg" width="18" height="18" alt="">camera-color-match</a></li>
+</ul></div></nav>
+<main id="main">
+<section class="band field"><div class="in hero2">
+<div>
+<p class="ident"><img src="../assets/camera-color-match.svg" width="44" height="44" alt="camera-color-match logo">camera-color-match <span>Local tool for camera pictures</span></p>
+<h1>Give every camera the colours of one reference camera.</h1>
+<p class="lead">Two fixed cameras show the same jacket in different colours. Confirm which pictures show the same thing, mark the same surface in both, and the tool works out the correction.</p>
+<p class="warn"><b>Measured on a flat colour chart photographed by 11 compact photo cameras.</b> Not tested on fixed cameras, and not tested for recognition across cameras.</p>
+<p><a class="jump" href="#setup">Set it up with your AI coding agent</a><a class="jump" href="https://github.com/pyultrasync/camera-color-match">Read it on GitHub</a></p>
+<p class="facts">Version 0.1.0. Python 3.10 or newer. Apache-2.0 licence.</p>
+</div>
+<figure class="shot">
+<figcaption class="cap">One jacket at three cameras, before and after.</figcaption>
+<img src="../assets/camera-color-match-tree.svg" width="560" height="480" alt="The entrance is the reference. The hall is matched to the entrance, and the till to the hall. The same jacket looks greener in the hall and blue at the till. After matching, it has the entrance colour at both.">
+<p class="foot">A drawing, with the jacket colours of the demo.</p>
+</figure>
+</div></section>
+<nav class="onpage" aria-label="On this page"><ul class="in"><li><a href="#what">What it is</a></li><li><a href="#how">How it works</a></li><li><a href="#tree">The cameras are a tree</a></li><li><a href="#see">See it work</a></li><li><a href="#accuracy">How accurate it is</a></li><li><a href="#setup">Set it up</a></li><li><a href="#start">Start by hand</a></li><li><a href="#own">Your own pictures</a></li><li><a href="#code">Use it on live video</a></li><li><a href="#limits">Known limits</a></li><li><a href="#source">Licence and source</a></li></ul></nav>
+
+<section class="band"><div class="in sec">
+<h2 id="what">What it is</h2>
+<div>
+<p>camera-color-match is a page you open on your own machine. It shows pictures of two cameras side by side, and the corrected picture next to them. The result is one small file per camera, for pictures and live video.</p>
+<p>It is for anyone who compares or searches pictures from several fixed cameras.</p>
+<p>Three tools for fixed cameras: straighten the picture with <a href="../camera-lens-tool/">camera-lens-tool</a>, put people on the floor plan with <a href="../camera-floor-map/">camera-floor-map</a>, and match the colours with this one.</p>
+</div></div></section>
+
+<section class="band rule"><div class="in sec">
+<h2 id="how">How it works</h2>
+<div>
+<ol class="flow">
+<li><strong>Confirm a pair</strong><span>Two pictures, one from each camera. Say if they show the same thing: <b>Same</b>, <b>Different</b> or <b>Unsure</b>.</span></li>
+<li class="main"><strong>Drag a patch</strong><span>Drag a rectangle over the same surface in both pictures, such as the jacket.</span></li>
+<li><strong>See it corrected</strong><span>The corrected picture, the curves and the error change after every patch. Press <b>Save</b> to write the file.</span></li>
+</ol>
+<p>Aim for 40 patches, from dark to bright. A pair that is far off is dropped as a mistake and turns yellow.</p>
+<p>For each colour channel the tool tries a straight line and a free curve that never goes down. It keeps the one with the smaller error on left-out patches.</p>
+</div></div></section>
+
+<section class="band rule"><div class="in sec">
+<h2 id="tree">The cameras are a tree</h2>
+<div>
+<p>Choose one camera as the reference, usually the entrance. Every other camera is matched to a parent: the reference, or a camera that is already matched. The order is yours, for example the way people walk through the shop:</p>
+<pre>entrance (reference)
+└── hall
+    └── till</pre>
+<p>A camera is matched to the corrected colours of its parent, so every file leads straight to the reference.</p>
+<p>A matched camera is frozen: it stays as it is until you press <b>Match again</b>. Every matched camera below it then changes too.</p>
+</div></div></section>
+
+<section class="band rule"><div class="in sec">
+<h2 id="see">See it work</h2>
+<div>
+<a href="../assets/camera-color-match-screen.png"><img class="framed" src="../assets/camera-color-match-screen.png" width="1280" height="993" loading="lazy" alt="The page with the tree of cameras, one pair of pictures with a patch on each jacket, the corrected picture and three curves."></a>
+<p class="note">The demo, with drawn people. The hall is matched and frozen, and the till is being matched to it. Press the picture to see it larger.</p>
+</div></div></section>
+
+<section class="band rule"><div class="in sec">
+<h2 id="accuracy">How accurate it is</h2>
+<div>
+<p>A flat chart of 140 colours was photographed by 11 compact photo cameras. The table shows how far a colour of one camera is from the same colour of another, in levels of 255. The match uses 40 patches, and the other 100 are measured.</p>
+<div class="scroll"><table class="nums">
+<thead><tr><th scope="col">The camera, compared with the reference</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+<tbody>
+<tr><th scope="row">Same lamp, same exposure</th><td>16.2</td><td>7.7</td></tr>
+<tr><th scope="row">Daylight lamp, one stop darker</th><td>37.9</td><td>8.9</td></tr>
+<tr><th scope="row">Same lamp, one stop brighter</th><td>42.1</td><td>12.2</td></tr>
+</tbody></table></div>
+<p>With the same lamp and exposure, two and three steps from the reference give about 8.3 and 8.6.</p>
+<p>The brighter camera has already cut some colours to white, and no table brings them back. The error on the page does not count them.</p>
+</div></div></section>
+
+<section class="band rule"><div class="in sec">
+<h2 class="agent" id="setup">Set it up with your AI coding agent</h2>
+<div>
+<p>Copy this prompt and paste it into your agent. It shows you every command first, and waits for your yes.</p>
+<div class="prompt"><button type="button" class="go copy" data-copy="prompt" aria-live="polite" hidden>Copy the prompt</button>
+<pre id="prompt">Set up camera-color-match on this machine. Read its README and follow it:
+https://raw.githubusercontent.com/pyultrasync/camera-color-match/main/README.md
+If you cannot read it, stop.
+
+1. Check the requirements: git, uv and a web browser.
+2. Show me the folder you would clone it into and every command you would run. Install and
+   change nothing before my yes.
+3. Clone https://github.com/pyultrasync/camera-color-match and start the demo with: uv run colour demo
+4. Tell me how to stop it, and how to open my own pictures with it.
+
+Rules: do not answer the pairs for me. I decide by eye which pictures show the same thing.</pre></div>
+<p>Works with Claude Code, GitHub Copilot, Cursor, or any agent that can run commands and edit files.</p>
+</div></div></section>
+
+<section class="band rule"><div class="in sec">
+<h2 id="start">Or start by hand</h2>
+<div>
+<p>You need git, a web browser and <a href="https://docs.astral.sh/uv/">uv</a>.</p>
+<pre>git clone https://github.com/pyultrasync/camera-color-match
+cd camera-color-match
+uv run colour demo</pre>
+<p>The page opens in your browser with drawn people who walk past an entrance, a hall and a till. The hall is already matched. Press <b>till</b> and finish it:</p>
+<ol>
+<li>Pair 4 is yellow: the two jackets do not fit the other pairs. Press <b>4</b>, then <b>Different</b>.</li>
+<li>Four pairs have no answer yet. Answer them, and drag a patch over the jacket in both pictures of a same pair.</li>
+<li>Press <b>Save</b>. The till now has the colours of the entrance.</li>
+</ol>
+<p>Your work is kept in the folder <code>colour-demo</code>. Press Ctrl+C in the terminal to stop.</p>
+<p><a class="go" href="https://github.com/pyultrasync/camera-color-match#readme">Follow the README on GitHub</a></p>
+</div></div></section>
+
+<section class="band rule"><div class="in sec">
+<h2 id="own">Your own pictures</h2>
+<div>
+<p>Put the pictures of each camera in its own folder: <code>shop/entrance/</code>, <code>shop/hall/</code> and <code>shop/till/</code>. Then open the folder:</p>
+<pre>uv run colour open shop</pre>
+<p>Pick pairs on the page, or let your own embeddings propose them; the README has the code. You still confirm every pair. Nothing leaves your computer.</p>
+<p>For the till, matched to the hall, the tool writes:</p>
+<div class="scroll"><table class="plain">
+<thead><tr><th scope="col">File</th><th scope="col">What it is</th></tr></thead>
+<tbody>
+<tr><td><code>hall_till_pairs.csv</code></td><td>your answers and patches</td></tr>
+<tr><td><code>till_colour.json</code></td><td>the correction, written when you press <b>Save</b></td></tr>
+</tbody></table></div>
+</div></div></section>
+
+<section class="band rule"><div class="in sec">
+<h2 id="code">Use it on live video</h2>
+<div>
+<p>Your own code needs only OpenCV:</p>
+<pre>import json, cv2, numpy as np
+
+tables = np.array(json.load(open("till_colour.json"))["tables"], np.uint8)
+lookup = tables.T.reshape(256, 1, 3)
+matched = cv2.LUT(frame, lookup)</pre>
+<p>The last line is all that runs on each frame of a live video.</p>
+</div></div></section>
+
+<section class="band rule"><div class="in sec">
+<h2 id="limits">Known limits</h2>
+<div>
+<ul>
+<li><b>Fixed cameras are not tested.</b> Nor are patches marked by hand on clothes.</li>
+<li><b>Recognition is not tested.</b> It is not known whether matched colours make recognition across cameras better.</li>
+<li><b>Dark to bright.</b> Outside the range of your patches the result is a guess.</li>
+<li><b>Each channel is corrected alone.</b> Colours that one camera mixes between channels stay partly different.</li>
+<li><b>One light, one setting.</b> When the light or a camera setting changes, match again.</li>
+<li><b>One reference.</b> Cameras that end at two different references cannot be compared.</li>
+</ul>
+</div></div></section>
+
+<section class="band rule"><div class="in sec">
+<h2 id="source">Licence and source</h2>
+<div>
+<p>Apache-2.0. The source, the tests and the README are on GitHub.</p>
+<p>Version 0.1.0. Found a problem? <a href="https://github.com/pyultrasync/camera-color-match/issues">Open an issue</a>.</p>
+<p><a class="go" href="https://github.com/pyultrasync/camera-color-match">Read it on GitHub</a></p>
+</div></div></section>
+<section class="band rule"><div class="in sec"><h2>More projects</h2><div>
+<h3>Also in Computer vision</h3>
+<div class="next">
+<a class="p-lens" href="../camera-lens-tool/"><img src="../assets/camera-lens-tool.svg" width="40" height="40" alt=""><div><small>Computer vision</small>camera-lens-tool<span>Straightens a wide camera picture with knobs.</span></div></a>
+<a class="p-floor" href="../camera-floor-map/"><img src="../assets/camera-floor-map.svg" width="40" height="40" alt=""><div><small>Computer vision</small>camera-floor-map<span>Finds camera pixels on your floor map.</span></div></a>
+</div>
+<h3>In other categories</h3>
+<div class="next">
+<a class="p-aic" href="../ai-crystallization/"><img src="../assets/ai-crystallization.svg" width="40" height="40" alt=""><div><small>AI</small>ai-crystallization<span>Turns a repeated LLM call into plain code, once it earns it.</span></div></a>
+<a class="p-adm" href="../ad-mcp/"><img src="../assets/ad-mcp.svg" width="40" height="40" alt=""><div><small>AI</small>ad-mcp<span>A gateway that checks every MCP tool call. A prototype.</span></div></a>
+<a class="p-loom" href="../loom/"><img src="../assets/loom.svg" width="40" height="40" alt=""><div><small>Developer tools</small>loom<span>Hands a small change to coding agents and waits for your Approve.</span></div></a>
+<a class="p-pd" href="../portdeck/"><img src="../assets/portdeck.svg" width="40" height="40" alt=""><div><small>Developer tools</small>portdeck<span>One local page to browse and call your backend APIs.</span></div></a>
+<a class="p-sema" href="../sema/"><img src="../assets/sema.svg" width="40" height="40" alt=""><div><small>Research</small>Sema<span>Research software that prints a monthly trend book.</span></div></a>
+</div>
+</div></div></section>
+</main>
+<footer class="band"><div class="in">
+<div><p><strong>pyultrasync</strong></p><p>The home of the pyultrasync family. Separate projects, each with its own repository.</p><p>This site sets no cookies and loads nothing from other sites.</p></div>
+<div><p><strong>Projects</strong></p><ul>
+<li>AI: <a href="../ai-crystallization/">ai-crystallization</a>, <a href="../ad-mcp/">ad-mcp</a></li>
+<li>Developer tools: <a href="../loom/">loom</a>, <a href="../portdeck/">portdeck</a></li>
+<li>Computer vision: <a href="../camera-lens-tool/">camera-lens-tool</a>, <a href="../camera-floor-map/">camera-floor-map</a>, <a href="../camera-color-match/">camera-color-match</a></li>
+<li>Research: <a href="../sema/">Sema</a></li>
+<li><a href="../">All projects</a></li>
+</ul></div>
+<div><p><strong>Found a problem?</strong></p><ul>
+<li><a href="https://github.com/pyultrasync/ai-crystallization/issues">Open an issue for ai-crystallization</a></li>
+<li><a href="https://github.com/pyultrasync/ad-mcp/issues">Open an issue for ad-mcp</a></li>
+<li><a href="https://github.com/pyultrasync/loom/issues">Open an issue for loom</a></li>
+<li><a href="https://github.com/pyultrasync/portdeck/issues">Open an issue for portdeck</a></li>
+<li><a href="https://github.com/pyultrasync/camera-lens-tool/issues">Open an issue for camera-lens-tool</a></li>
+<li><a href="https://github.com/pyultrasync/camera-floor-map/issues">Open an issue for camera-floor-map</a></li>
+<li><a href="https://github.com/pyultrasync/camera-color-match/issues">Open an issue for camera-color-match</a></li>
+<li><a href="https://github.com/pyultrasync/sema/issues">Open an issue for Sema</a></li>
+</ul></div>
+</div></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

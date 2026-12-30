@@ -13,6 +13,7 @@
 .p-pd{--tile:#116e56;--field:#116e56;--link:#0e6650;--tint:#eaf5f1;--btn:#116e56;--btn-ink:#fff}
 .p-lens{--tile:#c2256e;--field:#b01f62;--link:#a81d5e;--tint:#fcf0f5;--btn:#b01f62;--btn-ink:#fff}
 .p-floor{--tile:#0b7285;--field:#0b6a7b;--link:#0a6070;--tint:#e9f6f8;--btn:#0b6a7b;--btn-ink:#fff}
+.p-color{--tile:#7473ec;--field:#5453c6;--link:#4d4cbd;--tint:#f1f1fd;--btn:#5453c6;--btn-ink:#fff}
 .p-sema{--tile:#449d46;--field:#2a782e;--link:#22692a;--tint:#eef7ee;--btn:#2a782e;--btn-ink:#fff}
 @media (prefers-color-scheme:dark){
   :root{--bg:#0c1a26;--ink:#eaf4fb;--soft:#a9bdcc;--rule:#28404f;--code:#14283a;--panel:#11222f;
@@ -23,6 +24,7 @@
   .p-pd{--field:#0f5f4a;--link:#74d3b6;--tint:#0f2b28;--btn:#3fb793;--btn-ink:#04140f}
   .p-lens{--field:#8f1a50;--link:#f5a3c7;--tint:#2a1730;--btn:#ea78ac;--btn-ink:#22061a}
   .p-floor{--field:#0a5866;--link:#7fd3e3;--tint:#0d2b35;--btn:#4db9cc;--btn-ink:#04151a}
+  .p-color{--field:#4443a6;--link:#b6b5fa;--tint:#1a1d3f;--btn:#9d9cf5;--btn-ink:#0a0a24}
   .p-sema{--field:#24682a;--link:#84d588;--tint:#122a22;--btn:#5fbe63;--btn-ink:#06170a}
 }
 
@@ -69,7 +71,7 @@ nav.tools{margin-left:auto}
 .here{border-bottom:1px solid var(--rule);background:var(--panel);padding:0 max(5vw,18px)}
 .here .in{display:flex;flex-wrap:wrap;align-items:center;gap:0 14px}
 .here .in>span{color:var(--soft);font-size:15px}
-.here .tabs{margin:0 0 -1px}
+.here .tabs{margin:0 0 -1px;flex-wrap:wrap}
 .here .tabs a{padding:10px 13px;font-size:15px}
 .gh{padding:6px 0 14px;font-weight:600;font-size:16px}
 @media(max-width:999px){
@@ -83,7 +85,8 @@ nav.tools{margin-left:auto}
   .top .tabs a{padding-inline:7px;gap:5px;font-size:14px}
   .here .in>span{display:none}
   .here .tabs{margin-left:-8px}
-  .p-lens .here img,.p-floor .here img{display:none}
+  .p-lens .here img,.p-floor .here img,.p-color .here img{display:none}
+  .p-lens .here .tabs,.p-floor .here .tabs,.p-color .here .tabs{justify-content:flex-start}
 }
 @media(max-width:359px){.top .tabs a{padding-inline:4px;font-size:12.5px}}
 [hidden]{display:none!important}

@@ -38,6 +38,7 @@
 <nav class="here" aria-label="Projects in Computer vision"><div class="in"><span>In Computer vision</span><ul class="tabs">
 <li><a class="p-lens" href="../camera-lens-tool/" aria-current="page"><img src="../assets/camera-lens-tool-16.svg" width="18" height="18" alt="">camera-lens-tool</a></li>
 <li><a class="p-floor" href="../camera-floor-map/"><img src="../assets/camera-floor-map-16.svg" width="18" height="18" alt="">camera-floor-map</a></li>
+<li><a class="p-color" href="../camera-color-match/"><img src="../assets/camera-color-match-16.svg" width="18" height="18" alt="">camera-color-match</a></li>
 </ul></div></nav>
 <main id="main">
 <section class="band field"><div class="in hero2">
@@ -129,7 +130,7 @@ uv run lens demo</pre>
 <tr><td><code>door.map.npy</code></td><td>the correction itself</td></tr>
 <tr><td><code>door.jpg</code>, <code>door_corrected.png</code></td><td>the picture before and after</td></tr>
 </tbody></table></div>
-<p>To find where that camera's pixels are on a floor map, use <a href="../camera-floor-map/">camera-floor-map</a>. The folder can go in as it is.</p>
+<p>Three tools for fixed cameras: straighten the picture with this one, put people on the floor plan with <a href="../camera-floor-map/">camera-floor-map</a>, and match the colours with <a href="../camera-color-match/">camera-color-match</a>. The folder can go into camera-floor-map as it is.</p>
 </div></div></section>
 
 <section class="band rule"><div class="in sec">
@@ -178,6 +179,7 @@ corrected = cv2.remap(frame, lens_map, None, cv2.INTER_LINEAR)</pre>
 <h3>Also in Computer vision</h3>
 <div class="next">
 <a class="p-floor" href="../camera-floor-map/"><img src="../assets/camera-floor-map.svg" width="40" height="40" alt=""><div><small>Computer vision</small>camera-floor-map<span>Finds camera pixels on your floor map.</span></div></a>
+<a class="p-color" href="../camera-color-match/"><img src="../assets/camera-color-match.svg" width="40" height="40" alt=""><div><small>Computer vision</small>camera-color-match<span>Gives every camera the colours of one reference camera.</span></div></a>
 </div>
 <h3>In other categories</h3>
 <div class="next">
@@ -194,7 +196,7 @@ corrected = cv2.remap(frame, lens_map, None, cv2.INTER_LINEAR)</pre>
 <div><p><strong>Projects</strong></p><ul>
 <li>AI: <a href="../ai-crystallization/">ai-crystallization</a>, <a href="../ad-mcp/">ad-mcp</a></li>
 <li>Developer tools: <a href="../loom/">loom</a>, <a href="../portdeck/">portdeck</a></li>
-<li>Computer vision: <a href="../camera-lens-tool/">camera-lens-tool</a>, <a href="../camera-floor-map/">camera-floor-map</a></li>
+<li>Computer vision: <a href="../camera-lens-tool/">camera-lens-tool</a>, <a href="../camera-floor-map/">camera-floor-map</a>, <a href="../camera-color-match/">camera-color-match</a></li>
 <li>Research: <a href="../sema/">Sema</a></li>
 <li><a href="../">All projects</a></li>
 </ul></div>
@@ -205,6 +207,7 @@ corrected = cv2.remap(frame, lens_map, None, cv2.INTER_LINEAR)</pre>
 <li><a href="https://github.com/pyultrasync/portdeck/issues">Open an issue for portdeck</a></li>
 <li><a href="https://github.com/pyultrasync/camera-lens-tool/issues">Open an issue for camera-lens-tool</a></li>
 <li><a href="https://github.com/pyultrasync/camera-floor-map/issues">Open an issue for camera-floor-map</a></li>
+<li><a href="https://github.com/pyultrasync/camera-color-match/issues">Open an issue for camera-color-match</a></li>
 <li><a href="https://github.com/pyultrasync/sema/issues">Open an issue for Sema</a></li>
 </ul></div>
 </div></footer>
