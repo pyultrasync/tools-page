@@ -113,7 +113,7 @@ run page: http://127.0.0.1:5757/runs/RUN_ID</pre>
 <div class="door-head"><img src="assets/camera-lens-tool.svg" width="56" height="56" alt="camera-lens-tool logo">
 <h3><a href="camera-lens-tool/">camera-lens-tool</a><span class="kind">Local tool for camera pictures</span></h3></div>
 <p class="say">Straightens the bent lines of a wide camera picture, and does the same to live video.</p>
-<p>For people who work with wide security cameras. You turn labelled knobs until the picture looks right, and save the correction as a file your own program can use. You judge the result by eye: it does not calibrate a camera for you.</p>
+<p>For people who work with wide security cameras. You turn labelled knobs until the picture looks right, and save the correction as a file your own program can use. A fisheye camera on the ceiling becomes a top view and five views in which people stand upright. You judge the result by eye: it does not calibrate a camera for you.</p>
 <figure class="shot"><picture><source media="(max-width: 640px)" srcset="assets/camera-lens-tool-photo.jpg" width="980" height="1202"><img src="assets/camera-lens-tool-pair.jpg" width="1088" height="304" loading="lazy" alt="The same church interior twice. Before, the pews and roof beams bend; after, they are close to straight."></picture></figure>
 <p class="cap">Before and after, on a real photo. <a href="https://commons.wikimedia.org/wiki/File:St._Joseph_Church_-_Macton,_ON_(Interior)(Fisheye).jpg">Photo</a>: JFVoll, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. Corrected copy under the same licence.</p>
 <p class="meta">Version 0.1.0. Python 3.10 or newer. Not on PyPI.</p>
@@ -188,7 +188,7 @@ Exposure by class: bond +41%, cmdty +14%, eq +49%, reit +11%</pre>
 <p><span class="lbl">Use it when</span>You work on several backend APIs, on this machine, on a remote host or in a Kubernetes cluster, and want one local page with a form for calling each.</p>
 <p><span class="lbl">Not for</span>A shared team tool or a hosted service, saved request collections, or Windows.</p></div>
 <div class="p-lens"><h3><a href="camera-lens-tool/">camera-lens-tool</a><span class="kind">Computer vision</span></h3>
-<p><span class="lbl">Use it when</span>You have a camera whose wide lens bends straight walls and shelves, and want one saved correction for its live video.</p>
+<p><span class="lbl">Use it when</span>You have a camera whose wide lens bends straight walls and shelves, or a fisheye camera on the ceiling, and want a saved correction for its live video.</p>
 <p><span class="lbl">Not for</span>Automatic calibration, measuring, or one correction for several picture sizes.</p></div>
 <div class="p-floor"><h3><a href="camera-floor-map/">camera-floor-map</a><span class="kind">Computer vision</span></h3>
 <p><span class="lbl">Use it when</span>You have a floor map and a fixed camera, and want to turn camera pixels into places on the map.</p>

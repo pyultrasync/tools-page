@@ -56,7 +56,7 @@
 <p class="foot"><a href="https://commons.wikimedia.org/wiki/File:St._Joseph_Church_-_Macton,_ON_(Interior)(Fisheye).jpg">Photo</a>: JFVoll, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. Corrected copy under the same licence.</p>
 </figure>
 </div></section>
-<nav class="onpage" aria-label="On this page"><ul class="in"><li><a href="#what">What it is</a></li><li><a href="#how">How it works</a></li><li><a href="#see">See it work</a></li><li><a href="#setup">Set it up</a></li><li><a href="#start">Start by hand</a></li><li><a href="#own">Your own camera</a></li><li><a href="#video">Use it on live video</a></li><li><a href="#not">When you do not need it</a></li><li><a href="#limits">Known limits</a></li><li><a href="#source">Licence and source</a></li></ul></nav>
+<nav class="onpage" aria-label="On this page"><ul class="in"><li><a href="#what">What it is</a></li><li><a href="#how">How it works</a></li><li><a href="#see">See it work</a></li><li><a href="#ceiling">A camera on the ceiling</a></li><li><a href="#setup">Set it up</a></li><li><a href="#start">Start by hand</a></li><li><a href="#own">Your own camera</a></li><li><a href="#video">Use it on live video</a></li><li><a href="#not">When you do not need it</a></li><li><a href="#limits">Known limits</a></li><li><a href="#source">Licence and source</a></li></ul></nav>
 
 <section class="band"><div class="in sec">
 <h2 id="what">What it is</h2>
@@ -74,7 +74,7 @@
 <li class="main"><strong>Save</strong><span>The tool writes the correction as a map: for each corrected pixel, where it comes from in the camera picture.</span></li>
 <li><strong>Use the map</strong><span>Your own program applies the same map to every video frame, with one OpenCV call.</span></li>
 </ol>
-<p>There are two ways to straighten. <b>Lens numbers</b> is the usual one, and its main knob is called Barrel. <b>Curve</b> is for very wide lenses that give a round picture: you click the lens centre, fit a ring to the round picture and turn the strength.</p>
+<p>There are three lens models. <b>Lens numbers</b> is the usual one, and its main knob is called Barrel. <b>Curve</b> is for very wide lenses that give a round picture: you click the lens centre, fit a ring to the round picture and turn the strength. <b>Ceiling views</b> is for a <a href="#ceiling">fisheye camera that looks straight down</a>.</p>
 <p>More knobs are folded under the main ones: move, stretch, flip, crop and fine tuning.</p>
 </div></div></section>
 
@@ -83,6 +83,30 @@
 <div>
 <p>The demo opens the page with a real photo and a drawn moving video, so it needs no camera. Here Barrel was turned 14 steps to the left:</p>
 <figure><a href="../assets/camera-lens-tool-demo.jpg"><img class="framed" src="../assets/camera-lens-tool-demo.jpg" width="1280" height="729" loading="lazy" alt="The page of the tool. Knobs named Barrel, Rotate, Skew and Scale on the left. On the right a photo of a hall and a grid video, bent before and straight after."></a></figure>
+</div></div></section>
+
+<section class="band rule"><div class="in sec">
+<h2 id="ceiling">A camera on the ceiling</h2>
+<div>
+<p>A fisheye camera that looks straight down shows people lying, tilted or head down. <b>Ceiling views</b> cuts its round picture into one view looking straight down and five upright views round it, so an ordinary people detector works on them.</p>
+<p>People near the middle are whole in the top view, and people further out stand upright in the others.</p>
+<div class="match boxes views">
+<img src="../assets/camera-lens-tool-ceiling-round.jpg" width="536" height="536" loading="lazy" alt="A drawn round ceiling picture with five numbered slices, an orange ring and a blue ring. Coloured figures lean outwards.">
+<picture><source media="(max-width: 699px)" srcset="../assets/camera-lens-tool-ceiling-views-phone.jpg" width="750" height="808"><img src="../assets/camera-lens-tool-ceiling-views.jpg" width="1129" height="536" loading="lazy" alt="The top view and the five views made from it. In the five views the coloured figures stand upright."></picture>
+</div>
+<p class="credit">A drawn ceiling picture with its slices, and the six views made from it.</p>
+<p>Choose <b>Ceiling views</b> as the lens model, click the lens centre and fit the ring with <b>Lens circle</b>. Then check by eye: someone whose feet are both just outside the orange ring should have their whole head inside the blue ring.</p>
+<p>The tool runs no detector itself. With one ordinary person detector, this many of 100 people were found:</p>
+<div class="scroll"><table class="nums">
+<thead><tr><th scope="col">Rendered pictures</th><th scope="col">Whole picture</th><th scope="col">Top view and five views</th></tr></thead>
+<tbody>
+<tr><th scope="row">Warehouse, nobody closer than 2.5 m</th><td>21</td><td>75</td></tr>
+<tr><th scope="row">Rooms, everybody</th><td>57</td><td>82</td></tr>
+<tr><th scope="row">Rooms, people under the camera</th><td>71</td><td>72</td></tr>
+</tbody></table></div>
+<p>The detector shrinks every picture to 640 pixels, so people far from the camera become too small in the whole picture. Right under the camera the views do no better: they keep those people, and find far more elsewhere.</p>
+<p>This was measured on rendered people with one detector, not on real ceiling footage. The room pictures were picked because someone stands under the camera. In the warehouse, the views also gave more boxes where nobody stands.</p>
+<p class="credit">Measured on <a href="https://huggingface.co/datasets/nvidia/PhysicalAI-SmartSpaces">PhysicalAI-SmartSpaces</a> by NVIDIA (warehouse) and <a href="https://www.tu-chemnitz.de/etit/dst/forschung/comp_vision/datasets/theodore/index.php.en">THEODORE</a> (rooms), both <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, with the <a href="https://github.com/Peterande/D-FINE">D-FINE</a> small detector. <a href="https://github.com/pyultrasync/camera-lens-tool/blob/main/docs/credits.md">Full credits</a>.</p>
 </div></div></section>
 
 <section class="band rule"><div class="in sec">
@@ -130,6 +154,7 @@ uv run lens demo</pre>
 <tr><td><code>door.map.npy</code></td><td>the correction itself</td></tr>
 <tr><td><code>door.jpg</code>, <code>door_corrected.png</code></td><td>the picture before and after</td></tr>
 </tbody></table></div>
+<p>A ceiling camera has a map and a picture for each view instead: <code>door_top.map.npy</code>, <code>door_top.png</code>, <code>door_view1.map.npy</code>, <code>door_view1.png</code> and so on.</p>
 <p>Three tools for fixed cameras: straighten the picture with this one, put people on the floor plan with <a href="../camera-floor-map/">camera-floor-map</a>, and match the colours with <a href="../camera-color-match/">camera-color-match</a>. The folder can go into camera-floor-map as it is.</p>
 </div></div></section>
 
@@ -142,7 +167,7 @@ import numpy
 
 lens_map = numpy.load("door/door.map.npy")
 corrected = cv2.remap(frame, lens_map, None, cv2.INTER_LINEAR)</pre>
-<p><code>frame</code> is one picture from your camera. It must have the same size as <code>door.jpg</code>.</p>
+<p><code>frame</code> is one picture from your camera. It must have the same size as <code>door.jpg</code>. For a ceiling camera, make one call for each view.</p>
 </div></div></section>
 
 <section class="band rule"><div class="in sec">
@@ -162,7 +187,7 @@ corrected = cv2.remap(frame, lens_map, None, cv2.INTER_LINEAR)</pre>
 <li><b>You are the judge.</b> There is no automatic calibration and no score for how straight the result is.</li>
 <li><b>One map fits one picture size.</b> If the camera's picture size changes, tune and save again.</li>
 <li><b>Straightening can cut the edges.</b> Parts of the picture near the edge can fall outside the corrected one.</li>
-<li><b>No ceiling cameras that look all around.</b> A settings file made for one is refused.</li>
+<li><b>Ceiling views need a camera that looks straight down.</b> Right under it, only the top view shows a whole person. The starting numbers keep a person 1.7 m tall whole in at least one view under 3 m and 6 m ceilings. The README has the settings for a 2.5 m ceiling.</li>
 <li><b>It does not reconnect.</b> If a live camera stops sending pictures, start the tool again.</li>
 </ul>
 <p>The page is served on this computer only and loads nothing from the internet.</p>
