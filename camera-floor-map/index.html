@@ -107,7 +107,7 @@ boxes = [(412, 180, 468, 340)]  # left, top, right, bottom in camera pixels
 print(footprints(boxes, "bottom", load("shop/door_fit.json")))</pre>
 <p>In a test with drawn figures, not a real detector, the place was typically 0.26 metres off. It fails when the feet are hidden (1.4 metres), and a ceiling camera needs one more step.</p>
 <h3>Ceiling cameras</h3>
-<p>Seen from above, people lean away from the point right below the camera. All vertical lines meet at that point, which is normally the centre of the picture. Give it to the tool, and it follows the line from that point through the box to the feet.</p>
+<p>Seen from above, people lean away from the point right below the camera. All vertical lines meet at that point, which is normally the centre of the picture. Give it to the tool, and it follows the line from the middle of the box towards that point. The feet are where the line leaves the box.</p>
 <div class="match boxes above">
 <img src="../assets/camera-floor-map-ceiling-camera.jpg" width="1280" height="720" loading="lazy" alt="A drawn shop seen from straight above. Nine numbered people lean outwards, and a line runs from each of their boxes to a cross in the centre.">
 <img src="../assets/camera-floor-map-ceiling-map.jpg" width="1029" height="720" loading="lazy" alt="Map of the same shop. The red dots lie at the black rings. Most orange dots lie well away from them.">
