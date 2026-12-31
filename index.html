@@ -3,235 +3,46 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>pyultrasync: open source projects in AI, developer tools, computer vision and research</title>
-<meta name="description" content="The home of the pyultrasync family: ai-crystallization, ad-mcp, loom, portdeck, camera-lens-tool, camera-floor-map, camera-color-match and Sema. What each one does, how to start, and where it stops.">
+<title>pyultrasync: open source tools for AI, computer vision, developers and research</title>
+<meta name="description" content="Eight open source Python projects in four categories: AI, computer vision, developer tools and research. Each does one job and says where it stops.">
 <link rel="canonical" href="https://pyultrasync.com/">
 <link rel="icon" type="image/svg+xml" href="assets/pyultrasync-16.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/pyultrasync-32.png">
 <link rel="apple-touch-icon" href="assets/pyultrasync-180.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="pyultrasync">
-<meta property="og:title" content="pyultrasync: open source projects in AI, developer tools, computer vision and research">
-<meta property="og:description" content="The home of the pyultrasync family: ai-crystallization, ad-mcp, loom, portdeck, camera-lens-tool, camera-floor-map, camera-color-match and Sema. What each one does, how to start, and where it stops.">
+<meta property="og:title" content="pyultrasync: open source tools for AI, computer vision, developers and research">
+<meta property="og:description" content="Eight open source Python projects in four categories: AI, computer vision, developer tools and research. Each does one job and says where it stops.">
 <meta property="og:url" content="https://pyultrasync.com/">
 <meta property="og:image" content="https://pyultrasync.com/assets/pyultrasync-512.png">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="pyultrasync: open source projects in AI, developer tools, computer vision and research">
-<meta name="twitter:description" content="The home of the pyultrasync family: ai-crystallization, ad-mcp, loom, portdeck, camera-lens-tool, camera-floor-map, camera-color-match and Sema. What each one does, how to start, and where it stops.">
+<meta name="twitter:title" content="pyultrasync: open source tools for AI, computer vision, developers and research">
+<meta name="twitter:description" content="Eight open source Python projects in four categories: AI, computer vision, developer tools and research. Each does one job and says where it stops.">
 <meta name="twitter:image" content="https://pyultrasync.com/assets/pyultrasync-512.png">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0c1a26" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="assets/site.css">
 <script>
-/* Old in-page links from the single page land on the right new page. */
-(function(){var m={'#ad-mcp':'ad-mcp/','#setup':'ai-crystallization/#setup','#cache':'ai-crystallization/#cache','#ai-crystallization':'ai-crystallization/','#portdeck':'portdeck/','#loom':'loom/','#sema':'sema/','#camera-lens-tool':'camera-lens-tool/','#camera-floor-map':'camera-floor-map/','#camera-color-match':'camera-color-match/'};var t=m[location.hash];if(t)location.replace(t)})();
+/* Old in-page links from the single front page land on the right new page. */
+(function(){var m={'#ai':'ai/','#computer-vision':'computer-vision/','#developer-tools':'developer-tools/','#research':'research/','#ai-crystallization':'ai-crystallization/','#ad-mcp':'ad-mcp/','#loom':'loom/','#portdeck':'portdeck/','#camera-lens-tool':'camera-lens-tool/','#camera-floor-map':'camera-floor-map/','#camera-color-match':'camera-color-match/','#sema':'sema/','#setup':'ai-crystallization/#setup','#cache':'ai-crystallization/#cache'};var t=m[location.hash];if(t)location.replace(t)})();
 </script>
 </head>
-<body>
+<body class="start">
 <a class="skip" href="#main">Skip to the content</a>
-<header class="top"><div class="in bar">
+<header class="top plain"><div class="in bar">
 <a class="brand" href="./" aria-current="page"><img src="assets/pyultrasync.svg" width="32" height="32" alt=""><span>pyultrasync</span></a>
-<nav class="tools" aria-label="Categories"><ul class="tabs">
-<li><a href="#ai">AI</a></li>
-<li><a href="#developer-tools">Developer tools</a></li>
-<li><a href="#computer-vision">Computer vision</a></li>
-<li><a href="#research">Research</a></li>
-</ul></nav>
 <a class="gh" href="https://github.com/pyultrasync">GitHub</a>
 </div></header>
-<main id="main">
-<section class="band home-hero"><div class="in">
-<p class="kicker">The pyultrasync family</p>
-<h1>Eight open source projects. Each does one job and says where it stops.</h1>
-<p class="lead">Two are for developers who build with language models. Two help with everyday work on your own repositories and APIs. Three are for camera pictures: one straightens them, one finds their pixels on a floor map, and one matches the colours of several cameras. One is research software for people who study trend following. All eight are written in Python, and each has a page of its own.</p>
-</div></section>
-
-<section class="band cat" id="ai"><div class="in">
-<h2>AI</h2>
-<p class="for">For developers whose application or assistant uses a language model.</p>
-<div class="doors">
-<article class="door p-aic" id="ai-crystallization"><span id="setup"></span><span id="cache"></span>
-<div class="door-head"><img src="assets/ai-crystallization.svg" width="56" height="56" alt="ai-crystallization logo">
-<h3><a href="ai-crystallization/">ai-crystallization</a><span class="kind">Python library</span></h3></div>
-<p class="say">Turns a repeated LLM call into plain code, but only once it earns it.</p>
-<p>For developers who already have a function that asks a model for a typed answer. Code must first match your function, a sample of its answers is still checked, each step is recorded, and one command hands the job back.</p>
-<pre>shadowing -> serving
-stage: serving
-answered by the function: 10, by the crystal: 6</pre>
-<p class="cap">Three of the seven lines the quick start prints. It needs no model and no key.</p>
-<p class="meta">Version 0.3.0. Python 3.12 or newer.</p>
-<a class="go" href="ai-crystallization/">Open ai-crystallization</a>
-</article>
-
-<article class="door p-adm" id="ad-mcp">
-<div class="door-head"><img src="assets/ad-mcp.svg" width="56" height="56" alt="ad-mcp logo">
-<h3><a href="ad-mcp/">ad-mcp</a><span class="kind">MCP gateway, a prototype</span></h3></div>
-<p class="say">A gateway that checks every MCP tool call, and keeps the programs that worked.</p>
-<p>For developers who connect an assistant to an MCP server and want to try these checks on a server that is not production. It runs on invented data and is not a sandbox against hostile code.</p>
-<pre>{"rows_read": 480, "top_depot": "DP-82525", "quantity": 9674}</pre>
-<p class="cap">A kept program, run again by name with no model call. Invented data.</p>
-<p class="meta">Version 0.0.1. Python 3.11 or 3.12.</p>
-<a class="go" href="ad-mcp/">Open ad-mcp</a>
-</article>
-</div>
-</div></section>
-
-<section class="band cat" id="developer-tools"><div class="in">
-<h2>Developer tools</h2>
-<p class="for">For everyday work on your own repositories and backend APIs.</p>
-<div class="doors">
-<article class="door p-loom" id="loom">
-<div class="door-head"><img src="assets/loom.svg" width="56" height="56" alt="loom logo">
-<h3><a href="loom/">loom</a><span class="kind">Local server for coding agents</span></h3></div>
-<p class="say">Hand a small change on your own repository to coding agents, read the diff once, approve once.</p>
-<p>For a developer with a few GitHub repositories and a Claude Code subscription who does not merge an agent's change unread. It runs agents on your machine with your own permissions, and with the default settings nothing is pushed until you press Approve.</p>
-<pre>final state: held for approval
-run page: http://127.0.0.1:5757/runs/RUN_ID</pre>
-<p class="cap">Two lines the run command printed in the one live run of the approval path so far. The run id is replaced by RUN_ID.</p>
-<p class="meta">Version 0.1.0. Python 3.13. Not on PyPI.</p>
-<a class="go" href="loom/">Open loom</a>
-</article>
-
-<article class="door p-pd" id="portdeck">
-<div class="door-head"><img src="assets/portdeck.svg" width="56" height="56" alt="portdeck logo">
-<h3><a href="portdeck/">portdeck</a><span class="kind">Local dashboard</span></h3></div>
-<p class="say">Browse and call your backend APIs from one page on your own machine.</p>
-<p>For a developer who works on several backend APIs and wants to try their endpoints without writing each request by hand. It is for one person on one machine, not a team server.</p>
-<figure class="shot"><img class="top-crop" src="assets/portdeck-demo.png" width="1440" height="1200" loading="lazy" alt="The portdeck services list with demo-orders, demo-inventory and demo-shipping answering"></figure>
-<p class="cap">The services list, with three invented demo services answering.</p>
-<p class="meta">Version 0.1.0. Python 3.11 to 3.14. macOS and Linux.</p>
-<a class="go" href="portdeck/">Open portdeck</a>
-</article>
-</div>
-</div></section>
-
-<section class="band cat" id="computer-vision"><div class="in">
-<h2>Computer vision</h2>
-<p class="for">For people who work with camera pictures and video.</p>
-<div class="doors">
-<article class="door p-lens" id="camera-lens-tool">
-<div class="door-head"><img src="assets/camera-lens-tool.svg" width="56" height="56" alt="camera-lens-tool logo">
-<h3><a href="camera-lens-tool/">camera-lens-tool</a><span class="kind">Local tool for camera pictures</span></h3></div>
-<p class="say">Straightens the bent lines of a wide camera picture, and does the same to live video.</p>
-<p>For people who work with wide security cameras. You turn labelled knobs until the picture looks right, and save the correction as a file your own program can use. A fisheye camera on the ceiling becomes a top view and five views in which people stand upright. You judge the result by eye: it does not calibrate a camera for you.</p>
-<figure class="shot"><picture><source media="(max-width: 640px)" srcset="assets/camera-lens-tool-photo.jpg" width="980" height="1202"><img src="assets/camera-lens-tool-pair.jpg" width="1088" height="304" loading="lazy" alt="The same church interior twice. Before, the pews and roof beams bend; after, they are close to straight."></picture></figure>
-<p class="cap">Before and after, on a real photo. <a href="https://commons.wikimedia.org/wiki/File:St._Joseph_Church_-_Macton,_ON_(Interior)(Fisheye).jpg">Photo</a>: JFVoll, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. Corrected copy under the same licence.</p>
-<p class="meta">Version 0.1.0. Python 3.10 or newer. Not on PyPI.</p>
-<a class="go" href="camera-lens-tool/">Open camera-lens-tool</a>
-</article>
-
-<article class="door p-floor" id="camera-floor-map">
-<div class="door-head"><img src="assets/camera-floor-map.svg" width="56" height="56" alt="camera-floor-map logo">
-<h3><a href="camera-floor-map/">camera-floor-map</a><span class="kind">Local tool for camera pictures</span></h3></div>
-<p class="say">Finds where a pixel of a fixed camera's picture is on your floor map.</p>
-<p>For anyone with a floor map and a fixed camera. You click the same floor spots on the map and on the camera picture, and it works out the rest. The approach comes from work whose results were used in more than 40 large retail stores, with about 150 cameras in each, most of them fisheye. The tool itself has been tried on one real photo and plan, and with a real detector on computer-made people, not on a live camera. Its page has a demo with six linked cameras.</p>
-<figure class="shot"><picture><source media="(max-width: 640px)" srcset="assets/camera-floor-map-room.jpg" width="1060" height="1255"><img src="assets/camera-floor-map-pair.jpg" width="1088" height="304" loading="lazy" alt="A printed floor plan of a round reading room, and a photo of the same room with the plan's desk outlines on the real desks."></picture></figure>
-<p class="cap">A 1914 floor plan, and its desk outlines on a photo of the same room.</p>
-<p class="meta">Version 0.1.0. Python 3.10 or newer. Not on PyPI.</p>
-<a class="go" href="camera-floor-map/">Open camera-floor-map</a>
-</article>
-
-<article class="door wide p-color" id="camera-color-match">
-<div>
-<div class="door-head"><img src="assets/camera-color-match.svg" width="56" height="56" alt="camera-color-match logo">
-<h3><a href="camera-color-match/">camera-color-match</a><span class="kind">Local tool for camera pictures</span></h3></div>
-<p class="say">Gives every camera the colours of one reference camera.</p>
-<p>For anyone who compares pictures from several fixed cameras. You confirm which pictures show the same thing and mark the same surface in both. The result is one small file per camera, for pictures and live video. When the patches agree poorly, it warns you, and may leave the colours alone.</p>
-</div>
-<div>
-<figure class="shot"><picture><source media="(max-width: 640px)" srcset="assets/camera-color-match-tree.svg" width="560" height="480"><img src="assets/camera-color-match-row.svg" width="1088" height="304" loading="lazy" alt="The entrance is the reference. The hall is matched to the entrance, and the till to the hall. The same jacket looks greener in the hall and blue at the till. After matching, it has the entrance colour at both."></picture></figure>
-<p class="cap">One jacket at three cameras, before and after. A drawing, with the jacket colours of the demo.</p>
-<p class="meta">Version 0.1.0. Python 3.10 or newer.</p>
-<a class="go" href="camera-color-match/">Open camera-color-match</a>
-</div>
-</article>
-</div>
-</div></section>
-
-<section class="band cat" id="research"><div class="in">
-<h2>Research</h2>
-<p class="for">For people who study a subject and want code they can read and change.</p>
-<div class="doors">
-<article class="door wide p-sema" id="sema">
-<div>
-<div class="door-head"><img src="assets/sema.svg" width="56" height="56" alt="Sema logo">
-<h3><a href="sema/">Sema</a><span class="kind">Research software</span></h3></div>
-<p class="say">Builds a monthly trend-following book over 17 US ETFs and prints it.</p>
-<p>For people who study trend following and want readable code they can run and change. It is not investment advice, it makes no performance claim, and nothing is traded for you.</p>
-</div>
-<div>
-<pre>Trend book of 2026-12-01 (prices: made-up prices, fixed seed)
-Exposure by class: bond +41%, cmdty +14%, eq +49%, reit +11%</pre>
-<p class="cap">Two lines of the sample in its README, built on made-up prices.</p>
-<p class="meta">Python 3.11 or newer.</p>
-<a class="go" href="sema/">Open Sema</a>
-</div>
-</article>
-</div>
-</div></section>
-
-<section class="band rule"><div class="in sec">
-<h2>Which one is for you</h2>
-<div>
-<p>The eight do not depend on each other. Pick by the job you have.</p>
-<div class="pick">
-<div class="p-aic"><h3><a href="ai-crystallization/">ai-crystallization</a><span class="kind">AI</span></h3>
-<p><span class="lbl">Use it when</span>You have a Python function that asks a model the same kind of question again and again, and it gives the same answer when an input repeats.</p>
-<p><span class="lbl">Not for</span>Inputs that only ever repeat exactly. A cache is simpler for those.</p></div>
-<div class="p-adm"><h3><a href="ad-mcp/">ad-mcp</a><span class="kind">AI</span></h3>
-<p><span class="lbl">Use it when</span>You connect an assistant to an MCP server and want every tool call to pass one gateway, on a server that is not production.</p>
-<p><span class="lbl">Not for</span>Production data, code you do not trust, or a team that needs a hosted gateway with users and policies.</p></div>
-<div class="p-loom"><h3><a href="loom/">loom</a><span class="kind">Developer tools</span></h3>
-<p><span class="lbl">Use it when</span>You have a small, well-specified change for a GitHub repository of your own, and want to hand it to coding agents and come back to a diff to approve.</p>
-<p><span class="lbl">Not for</span>A change you are still designing, a main branch that does not pass its own lint and tests, or a hosted service or team tool.</p></div>
-<div class="p-pd"><h3><a href="portdeck/">portdeck</a><span class="kind">Developer tools</span></h3>
-<p><span class="lbl">Use it when</span>You work on several backend APIs, on this machine, on a remote host or in a Kubernetes cluster, and want one local page with a form for calling each.</p>
-<p><span class="lbl">Not for</span>A shared team tool or a hosted service, saved request collections, or Windows.</p></div>
-<div class="p-lens"><h3><a href="camera-lens-tool/">camera-lens-tool</a><span class="kind">Computer vision</span></h3>
-<p><span class="lbl">Use it when</span>You have a camera whose wide lens bends straight walls and shelves, or a fisheye camera on the ceiling, and want a saved correction for its live video.</p>
-<p><span class="lbl">Not for</span>Automatic calibration, measuring, or one correction for several picture sizes.</p></div>
-<div class="p-floor"><h3><a href="camera-floor-map/">camera-floor-map</a><span class="kind">Computer vision</span></h3>
-<p><span class="lbl">Use it when</span>You have a floor map and a fixed camera, and want to turn camera pixels into places on the map.</p>
-<p><span class="lbl">Not for</span>Things at many heights, a camera that turns or moves, or finding people in the picture.</p></div>
-<div class="p-color"><h3><a href="camera-color-match/">camera-color-match</a><span class="kind">Computer vision</span></h3>
-<p><span class="lbl">Use it when</span>You have several fixed cameras that show the same thing in different colours, and want them all to match one of them.</p>
-<p><span class="lbl">Not for</span>Light or camera settings that keep changing, or matching without a person who confirms the pairs.</p></div>
-<div class="p-sema"><h3><a href="sema/">Sema</a><span class="kind">Research</span></h3>
-<p><span class="lbl">Use it when</span>You study trend following and want one command that prints a book, with each step from prices to weights in plain Python.</p>
-<p><span class="lbl">Not for</span>Advice on what to buy or sell. No performance figure is published, and decisions and losses are your own.</p></div>
-</div>
-</div></div></section>
-
-<section class="band rule"><div class="in sec">
-<h2>The same in all eight</h2>
-<div>
-<ul class="same">
-<li><b>Open source.</b> Apache-2.0 licence, with the source on GitHub.</li>
-<li><b>A setup prompt for your AI coding agent.</b> It shows what it would do and installs and changes nothing before your yes.</li>
-<li><b>A start that says what it needs.</b> Seven run with no account: ai-crystallization's quick start calls no model, ad-mcp's runs on an invented database, portdeck's calls a stand-in API on your own machine, camera-lens-tool's demo draws its own picture and video, camera-floor-map's opens a photo and a floor plan of a real room, camera-color-match's draws its own people, and Sema prints a book with no account and no key. loom needs a GitHub sign-in app that you register and a Claude Code subscription; its install check alone needs no account.</li>
-<li><b>A plain list of limits.</b> Each page says what the project does not do and where its checks stop.</li>
+<main id="main" class="in">
+<h1>Open source tools that each do one job and say where they stop.</h1>
+<p class="lead">Eight Python projects in four kinds of work.</p>
+<ul class="ways">
+<li><a class="way c-ai" href="ai/"><h2>AI</h2><p>Turn repeated model calls into plain code, and check an assistant's tool calls.</p><svg class="art" viewBox="-4 -2 222 190" aria-hidden="true"><path class="w" d="M18 14h104a18 18 0 0 1 18 18v14a18 18 0 0 1-18 18H56L36 80l3-16H18A18 18 0 0 1 0 46V32a18 18 0 0 1 18-18Z"/><path class="l2" d="M24 32h92M24 46h58"/><path class="l" d="M150 44c26 0 32 12 32 34m-10-9 10 11 10-11"/><path class="w" d="M96 94h104l14 14v58l-14 14H96l-14-14v-58Z"/><path class="l2" d="M102 116h34M114 134h70M114 152h46"/></svg></a></li>
+<li><a class="way c-cv" href="computer-vision/"><h2>Computer vision</h2><p>Straighten camera pictures, find their pixels on a floor map, and match their colours.</p><svg class="art" viewBox="-4 -2 222 190" aria-hidden="true"><rect class="l" x="6" y="12" width="204" height="166" rx="10"/><path class="l" d="M6 74h52M144 178v-50M144 12v28"/><path class="t" d="M18 24 202 88 116 170Z"/><path class="t" d="M198 24 62 166 26 84Z"/><path class="w" d="m8 4 26 10-10 20L4 26ZM208 4l-26 10 10 20 20-8Z"/><circle class="w" cx="108" cy="102" r="21"/><circle class="k" cx="108" cy="102" r="14"/><circle class="w" cx="108" cy="102" r="6"/></svg></a></li>
+<li><a class="way c-dev" href="developer-tools/"><h2>Developer tools</h2><p>Hand small changes to coding agents, and call your backend APIs from one page.</p><svg class="art" viewBox="-4 -2 222 190" aria-hidden="true"><rect class="w" x="14" y="6" width="164" height="150" rx="12"/><path class="l2" d="M52 32h84M52 56h62M66 80h84M66 104h52M52 128h70"/><path class="l3" d="M29 80h14m-7-7v14M29 104h14m-7-7v14M29 56h14"/><circle class="k r" cx="172" cy="146" r="38"/><path class="l4" d="m154 147 13 13 24-27"/></svg></a></li>
+<li><a class="way c-res" href="research/"><h2>Research</h2><p>Print a monthly trend-following book and read every step behind it. Not investment advice.</p><svg class="art" viewBox="-4 -2 222 190" aria-hidden="true"><path class="l" d="M4 118h208"/><g class="w"><rect x="10" y="22" width="24" height="90" rx="4"/><rect x="44" y="36" width="24" height="76" rx="4"/><rect x="78" y="54" width="24" height="58" rx="4"/><rect x="146" y="70" width="24" height="42" rx="4"/><rect x="180" y="82" width="24" height="30" rx="4"/></g><rect class="l" x="113" y="125" width="22" height="50" rx="4"/></svg></a></li>
 </ul>
-</div></div></section>
 </main>
-<footer class="band"><div class="in">
-<div><p><strong>pyultrasync</strong></p><p>The home of the pyultrasync family. Separate projects, each with its own repository.</p><p>This site sets no cookies and loads nothing from other sites.</p></div>
-<div><p><strong>Projects</strong></p><ul>
-<li>AI: <a href="ai-crystallization/">ai-crystallization</a>, <a href="ad-mcp/">ad-mcp</a></li>
-<li>Developer tools: <a href="loom/">loom</a>, <a href="portdeck/">portdeck</a></li>
-<li>Computer vision: <a href="camera-lens-tool/">camera-lens-tool</a>, <a href="camera-floor-map/">camera-floor-map</a>, <a href="camera-color-match/">camera-color-match</a></li>
-<li>Research: <a href="sema/">Sema</a></li>
-<li><a href="./">All projects</a></li>
-</ul></div>
-<div><p><strong>Found a problem?</strong></p><ul>
-<li><a href="https://github.com/pyultrasync/ai-crystallization/issues">Open an issue for ai-crystallization</a></li>
-<li><a href="https://github.com/pyultrasync/ad-mcp/issues">Open an issue for ad-mcp</a></li>
-<li><a href="https://github.com/pyultrasync/loom/issues">Open an issue for loom</a></li>
-<li><a href="https://github.com/pyultrasync/portdeck/issues">Open an issue for portdeck</a></li>
-<li><a href="https://github.com/pyultrasync/camera-lens-tool/issues">Open an issue for camera-lens-tool</a></li>
-<li><a href="https://github.com/pyultrasync/camera-floor-map/issues">Open an issue for camera-floor-map</a></li>
-<li><a href="https://github.com/pyultrasync/camera-color-match/issues">Open an issue for camera-color-match</a></li>
-<li><a href="https://github.com/pyultrasync/sema/issues">Open an issue for Sema</a></li>
-</ul></div>
-</div></footer>
+<footer class="band small"><div class="in"><p>Every project is open source under the Apache-2.0 licence, with its source on <a href="https://github.com/pyultrasync">GitHub</a>.</p><p>This site sets no cookies and loads nothing from other sites.</p></div></footer>
 </body>
 </html>

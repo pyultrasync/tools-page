@@ -1,12 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>https://pyultrasync.com/</loc></url>
+<url><loc>https://pyultrasync.com/ai/</loc></url>
 <url><loc>https://pyultrasync.com/ai-crystallization/</loc></url>
 <url><loc>https://pyultrasync.com/ad-mcp/</loc></url>
-<url><loc>https://pyultrasync.com/loom/</loc></url>
-<url><loc>https://pyultrasync.com/portdeck/</loc></url>
+<url><loc>https://pyultrasync.com/computer-vision/</loc></url>
 <url><loc>https://pyultrasync.com/camera-lens-tool/</loc></url>
 <url><loc>https://pyultrasync.com/camera-floor-map/</loc></url>
 <url><loc>https://pyultrasync.com/camera-color-match/</loc></url>
+<url><loc>https://pyultrasync.com/developer-tools/</loc></url>
+<url><loc>https://pyultrasync.com/loom/</loc></url>
+<url><loc>https://pyultrasync.com/portdeck/</loc></url>
+<url><loc>https://pyultrasync.com/research/</loc></url>
 <url><loc>https://pyultrasync.com/sema/</loc></url>
 </urlset>
