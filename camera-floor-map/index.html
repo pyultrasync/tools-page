@@ -46,8 +46,8 @@
 <p class="ident"><img src="../assets/camera-floor-map.svg" width="44" height="44" alt="camera-floor-map logo">camera-floor-map <span>Local tool for camera pictures</span></p>
 <h1>Find where a pixel of your camera picture is on your floor map.</h1>
 <p class="lead">A fixed camera sees people and things at some pixel of its picture. Click the same floor spots on the map and on the camera picture, and the tool works out the rest.</p>
-<p class="warn"><b>Tried on one real photo and plan, and with a real detector on computer-made people.</b> Not tried on a live camera. The approach comes from work whose results were used in more than 40 large retail stores, with about 150 cameras in each, most of them fisheye.</p>
-<p><a class="jump" href="#six">Try it with six cameras</a><a class="jump" href="#setup">Set it up with your AI coding agent</a><a class="jump" href="https://github.com/pyultrasync/camera-floor-map">Read it on GitHub</a></p>
+<p class="warn"><b>Tried on one real photo and plan, and with a real detector on computer-made videos.</b> Not tried on real videos or a live camera. The approach comes from work whose results were used in more than 40 large retail stores, with about 150 cameras in each, most of them fisheye.</p>
+<p><a class="jump" href="#six">Try it with six cameras</a><a class="jump" href="#videos">People as dots on the plan</a><a class="jump" href="#setup">Set it up with your AI coding agent</a><a class="jump" href="https://github.com/pyultrasync/camera-floor-map">Read it on GitHub</a></p>
 <p class="facts">Version 0.1.0. Python 3.10 or newer. Apache-2.0 licence. Not on PyPI.</p>
 </div>
 <figure class="shot">
@@ -56,7 +56,7 @@
 <p class="foot">The coloured desk outlines come from the plan. The saved fit puts them on the real desks in the photo.</p>
 </figure>
 </div></section>
-<nav class="onpage" aria-label="On this page"><ul class="in"><li><a href="#six">Six cameras</a></li><li><a href="#what">What it is</a></li><li><a href="#how">How it works</a></li><li><a href="#see">See it work</a></li><li><a href="#people">People from a detector</a></li><li><a href="#setup">Set it up</a></li><li><a href="#start">Start by hand</a></li><li><a href="#own">Your own pictures</a></li><li><a href="#code">Use it in your code</a></li><li><a href="#not">When you do not need it</a></li><li><a href="#limits">Known limits</a></li><li><a href="#source">Licence and source</a></li></ul></nav>
+<nav class="onpage" aria-label="On this page"><ul class="in"><li><a href="#six">Six cameras</a></li><li><a href="#videos">People in videos</a></li><li><a href="#what">What it is</a></li><li><a href="#how">How it works</a></li><li><a href="#see">See it work</a></li><li><a href="#people">Boxes in your code</a></li><li><a href="#setup">Set it up</a></li><li><a href="#start">Start by hand</a></li><li><a href="#own">Your own pictures</a></li><li><a href="#code">Use it in your code</a></li><li><a href="#not">When you do not need it</a></li><li><a href="#limits">Known limits</a></li><li><a href="#source">Licence and source</a></li></ul></nav>
 
 <section class="band"><div class="in">
 <h2 id="six">One floor plan, six cameras</h2>
@@ -68,12 +68,36 @@
 <p class="credit">Rendered scene, people and floor plan: <a href="https://huggingface.co/datasets/nvidia/PhysicalAI-SmartSpaces">PhysicalAI-SmartSpaces</a> by NVIDIA, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Pictures made smaller, plan cropped, turned and brightened, points and lines added.</p>
 </div></section>
 
+<section class="band rule"><div class="in">
+<h2 id="videos">People in your videos, as dots on the plan</h2>
+<p>Put a video next to each matched camera picture. The tool finds the people in the videos, follows them in each camera, and shows them as moving dots with short tails on your floor plan.</p>
+<figure class="shot"><img src="../assets/camera-floor-map-people.jpg" width="1260" height="520" loading="lazy" alt="A floor plan with orange dots and short tails, and six camera pictures around it with boxes around the same people."></figure>
+<p class="credit">Rendered scene, people and floor plan: <a href="https://huggingface.co/datasets/nvidia/PhysicalAI-SmartSpaces">PhysicalAI-SmartSpaces</a> by NVIDIA, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Pictures made smaller, plan cropped, turned and brightened, boxes, dots and lines added.</p>
+<p>See the scene above on your machine, or run it on your own matched cameras:</p>
+<pre>uv run floor people demo
+uv run --extra detector -p 3.12 floor people &lt;folder&gt; --scale 0.02</pre>
+<p><code>--scale</code> is the metres in one pixel of the plan. The first run downloads a free detector, D-FINE small (42 MB, Apache-2.0). Your videos stay on your computer.</p>
+<p>Measured in three computer-made warehouses, one minute each. <b>Real cameras are untested.</b></p>
+<div class="scroll"><table class="plain">
+<thead><tr><th scope="col">With the free detector</th><th scope="col">Busy room</th><th scope="col">Quiet room</th><th scope="col">Crowd</th></tr></thead>
+<tbody>
+<tr><td>Finding: people in full view who get a box, in 100</td><td>90</td><td>78</td><td>40</td></tr>
+<tr><td>Following in one camera: breaks per person per minute</td><td>8.4</td><td>5.8</td><td>17.5</td></tr>
+<tr><td>Placing: typical distance from the true place</td><td>0.14 m</td><td>0.14 m</td><td>0.16 m</td></tr>
+<tr><td>On the plan: people in full view with their own dot, in 100</td><td>91</td><td>94</td><td>61</td></tr>
+<tr><td>On the plan: dots where nobody is, in 100</td><td>5</td><td>29</td><td>5</td></tr>
+<tr><td>On the plan: changes of trail per person per minute</td><td>4.7</td><td>5.0</td><td>15.0</td></tr>
+</tbody></table></div>
+<p>The detector sets most of these limits. In a crowd the following itself also breaks often, even with perfect boxes. You can put in the boxes of your own detector. A detector trained for your cameras could give 87 to 98 in 100 people their dot, by a simulation in which half of the free one's mistakes were put right.</p>
+<p>It takes walking robots for people, can leave out people who sit or crouch and small children, and recognises nobody: somebody who leaves every camera's view and comes back has a new trail. <a href="https://github.com/pyultrasync/camera-floor-map/blob/main/docs/people.md">All results, files and limits</a>.</p>
+</div></section>
+
 <section class="band rule"><div class="in sec">
 <h2 id="what">What it is</h2>
 <div>
 <p>camera-floor-map is a page you open on your own machine. It shows your floor map and a picture from your camera, side by side. You click a floor spot on one and the same spot on the other. From these pairs the tool works out how the two pictures fit together.</p>
 <p>It is for anyone who has a floor map and a fixed camera, and wants positions on the map without measuring the camera.</p>
-<p>It does not find people or things in the picture. Your own program gives it a pixel, and gets back a place on the map.</p>
+<p>It can also find the people in your recorded videos and <a href="#videos">show them on the map</a>. Or your own program gives it a pixel, and gets back a place on the map.</p>
 <p>Three tools for fixed cameras: straighten the picture with <a href="../camera-lens-tool/">camera-lens-tool</a>, put people on the floor plan with this one, and match the colours with <a href="../camera-color-match/">camera-color-match</a>.</p>
 </div></div></section>
 
@@ -105,7 +129,7 @@
 </div></div></section>
 
 <section class="band rule"><div class="in sec">
-<h2 id="people">People from a detector</h2>
+<h2 id="people">A person's box in your own code</h2>
 <div>
 <p>The middle of the bottom edge of a person's box is close to the feet, and a fit clicked on the floor moves it to the map. Two other points of the box, <code>top</code> for heads and <code>centre</code> for low things, need pairs clicked at that height.</p>
 <div class="match detector">
@@ -207,7 +231,7 @@ print(move([(1950, 1224)], fitted))  # camera pixels in, map pixels out</pre>
 <ul>
 <li>You need the place of things at many heights, such as signs and shelf tops.</li>
 <li>Your camera turns or moves: the pairs belong to one picture.</li>
-<li>You want a tool that finds people or things in the picture for you.</li>
+<li>You want to count visitors, or to know who somebody is.</li>
 </ul>
 </div></div></section>
 
@@ -222,7 +246,7 @@ print(move([(1950, 1224)], fitted))  # camera pixels in, map pixels out</pre>
 <li><b>The pairs belong to one picture.</b> If you move the camera or correct its lens again, click the pairs again.</li>
 <li><b>One saved fit for each camera.</b> Fitting it to a second map, or to another camera, replaces the saved one.</li>
 </ul>
-<p>The page is served on this computer only and loads nothing from the internet.</p>
+<p>The pages stay on this computer and load nothing from the internet. Only the detector is downloaded, once, if you use it.</p>
 </div></div></section>
 
 <section class="band rule"><div class="in sec">

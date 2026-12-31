@@ -63,14 +63,14 @@
 <div>
 <div class="door-head"><img src="../assets/camera-floor-map.svg" width="64" height="64" alt="camera-floor-map logo">
 <h2><a href="../camera-floor-map/">camera-floor-map</a><span class="kind">Local tool for camera pictures</span></h2></div>
-<p class="say">Finds where a pixel of a fixed camera's picture is on your floor map.</p>
+<p class="say">Finds where a pixel of a fixed camera's picture is on your floor map, and shows the people in your videos there.</p>
 </div>
 <figure class="shot"><figcaption class="cap">One spot, on the floor plan and in the cameras that cover it.</figcaption><a href="../camera-floor-map/#six"><img src="../assets/camera-floor-map-linked-wide.jpg" width="1620" height="693" loading="lazy" alt="Try the live demo: a floor plan of a warehouse with six coloured outlines, and the pictures of six cameras. A ring marks one spot on the plan and the same spot in each camera that covers it."></a><p class="foot"><a href="../camera-floor-map/#six">Move the spot yourself</a>. Rendered scene, people and floor plan: <a href="https://huggingface.co/datasets/nvidia/PhysicalAI-SmartSpaces">PhysicalAI-SmartSpaces</a> by NVIDIA, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Pictures made smaller, plan cropped, turned and brightened, points and lines added.</p></figure>
 <div>
 <dl>
 <dt>Use it when</dt><dd>You have a floor map and a fixed camera, and want to turn camera pixels into places on the map.</dd>
-<dt>Not for</dt><dd>Things at many heights, a camera that turns or moves, or finding people in the picture.</dd>
-<dt>Tried on</dt><dd>One real photo and plan, and a real detector on computer-made people. Not on a live camera. The approach comes from work whose results were used in more than 40 large retail stores, with about 150 cameras in each, most of them fisheye.</dd>
+<dt>Not for</dt><dd>Things at many heights, a camera that turns or moves, counting visitors, or knowing who somebody is.</dd>
+<dt>Tried on</dt><dd>One real photo and plan, and a real detector on computer-made videos. Not on real videos or a live camera. The approach comes from work whose results were used in more than 40 large retail stores, with about 150 cameras in each, most of them fisheye.</dd>
 <dt>To start</dt><dd>The demo opens a photo and a floor plan of a real room. Python 3.10 or newer.</dd>
 </dl>
 <a class="go" href="../camera-floor-map/">Open camera-floor-map</a>
