@@ -229,13 +229,13 @@ table.plain tbody th{font-weight:600;white-space:nowrap}
 /* ---------- category page ---------- */
 .kicker{display:flex;align-items:center;gap:10px;font-weight:700;margin:0 0 18px;color:var(--soft);font-size:15px;letter-spacing:.06em;text-transform:uppercase}
 .kicker::before{content:"";width:11px;height:11px;border-radius:50%;background:var(--dot)}
-.cathero{padding-block:clamp(28px,4vw,52px)}
+.cathero{padding-block:clamp(24px,3.2vw,40px)}
 .cathero h1{font-size:clamp(40px,6.4vw,72px);margin-bottom:14px}
 .cathero p:last-child{margin-bottom:0}
 .cathero .art{width:min(250px,60%);margin:0 auto}
 .which ul{list-style:none;margin:0;padding:0;max-width:none}
 .which li{margin:0}.which li+li{border-top:1px solid #d3dfe8}
-.field .which a{display:grid;gap:3px;padding:13px 16px;color:#10202e;text-decoration:none;font-size:16.5px}
+.field .which a{display:grid;gap:2px;padding:10px 16px;color:#10202e;text-decoration:none;font-size:16.5px}
 .which img{width:28px!important;flex:none}
 .which b{display:flex;align-items:center;gap:9px;color:#0768a5;text-decoration:underline}
 .field .which a:hover{background:#eef4f8}
