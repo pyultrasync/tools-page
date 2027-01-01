@@ -46,7 +46,7 @@
 <p class="ident"><img src="../assets/camera-lens-tool.svg" width="44" height="44" alt="camera-lens-tool logo">camera-lens-tool <span>Local tool for camera pictures</span></p>
 <h1>Straighten a wide camera picture with knobs, then use the result on live video.</h1>
 <p class="lead">Wide security camera lenses bend straight walls and shelves. Turn a few labelled knobs until the picture looks right, and save the correction as a file your own program can use.</p>
-<p class="warn"><b>You tune it by eye.</b> It does not calibrate a camera for you, and a saved correction fits one picture size.</p>
+<p class="warn"><b>On a ceiling fisheye, a detector found 75 of 100 people in its upright views, and 21 in the whole picture.</b> Measured on a rendered warehouse with nobody closer than 2.5 m, <a href="#ceiling">not on real ceiling footage</a>.</p>
 <p><a class="jump" href="#setup">Set it up with your AI coding agent</a><a class="jump" href="https://github.com/pyultrasync/camera-lens-tool">Read it on GitHub</a></p>
 <p class="facts">Version 0.1.0. Python 3.10 or newer. Apache-2.0 licence. Not on PyPI.</p>
 </div>
@@ -56,7 +56,7 @@
 <p class="foot"><a href="https://commons.wikimedia.org/wiki/File:St._Joseph_Church_-_Macton,_ON_(Interior)(Fisheye).jpg">Photo</a>: JFVoll, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. Corrected copy under the same licence.</p>
 </figure>
 </div></section>
-<nav class="onpage" aria-label="On this page"><ul class="in"><li><a href="#what">What it is</a></li><li><a href="#how">How it works</a></li><li><a href="#see">See it work</a></li><li><a href="#ceiling">A camera on the ceiling</a></li><li><a href="#setup">Set it up</a></li><li><a href="#start">Start by hand</a></li><li><a href="#own">Your own camera</a></li><li><a href="#video">Use it on live video</a></li><li><a href="#not">When you do not need it</a></li><li><a href="#limits">Known limits</a></li><li><a href="#source">Licence and source</a></li></ul></nav>
+<nav class="onpage" aria-label="On this page"><ul class="in"><li><a href="#what">What it is</a></li><li><a href="#how">How it works</a></li><li><a href="#see">See it work</a></li><li><a href="#ceiling">A camera on the ceiling</a></li><li><a href="#setup">Set it up</a></li><li><a href="#start">Start by hand</a></li><li><a href="#own">Your own camera</a></li><li><a href="#video">Use it on live video</a></li><li><a href="#not">When you do not need it</a></li><li><a href="#limits">Where it can improve</a></li><li><a href="#source">Licence and source</a></li></ul></nav>
 
 <section class="band"><div class="in sec">
 <h2 id="what">What it is</h2>
@@ -104,8 +104,8 @@
 <tr><th scope="row">Rooms, everybody</th><td>57</td><td>82</td></tr>
 <tr><th scope="row">Rooms, people under the camera</th><td>71</td><td>72</td></tr>
 </tbody></table></div>
-<p>The detector shrinks every picture to 640 pixels, so people far from the camera become too small in the whole picture. Right under the camera the views do no better: they keep those people, and find far more elsewhere.</p>
-<p>This was measured on rendered people with one detector, not on real ceiling footage. The room pictures were picked because someone stands under the camera. In the warehouse, the views also gave more boxes where nobody stands.</p>
+<p>The detector shrinks every picture to 640 pixels, so people far from the camera become too small in the whole picture. Right under the camera the views do no better.</p>
+<p>This was measured on rendered people with one detector, not on real ceiling footage. The room pictures were picked because someone stands under the camera.</p>
 <p class="credit">Measured on <a href="https://huggingface.co/datasets/nvidia/PhysicalAI-SmartSpaces">PhysicalAI-SmartSpaces</a> by NVIDIA (warehouse) and <a href="https://www.tu-chemnitz.de/etit/dst/forschung/comp_vision/datasets/theodore/index.php.en">THEODORE</a> (rooms), both <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, with the <a href="https://github.com/Peterande/D-FINE">D-FINE</a> small detector. <a href="https://github.com/pyultrasync/camera-lens-tool/blob/main/docs/credits.md">Full credits</a>.</p>
 </div></div></section>
 
@@ -181,14 +181,21 @@ corrected = cv2.remap(frame, lens_map, None, cv2.INTER_LINEAR)</pre>
 </div></div></section>
 
 <section class="band rule"><div class="in sec">
-<h2 id="limits">Known limits</h2>
+<h2 id="limits">Where it can improve</h2>
 <div>
+<p>Can you help with one of these? <a href="https://github.com/pyultrasync/camera-lens-tool/issues">Open an issue</a>.</p>
 <ul>
-<li><b>You are the judge.</b> There is no automatic calibration and no score for how straight the result is.</li>
+<li><b>Automatic calibration.</b> You are the judge, and there is no score for how straight the result is. A measured error would help.</li>
+<li><b>People right under a ceiling camera.</b> Only the top view shows a whole person there. The detector found 72 of 100 in the views and 71 in the whole picture.</li>
+<li><b>Boxes on nobody.</b> In the rendered warehouse the views gave about 12 per 100 pictures, the whole picture 5. A way to drop them would help.</li>
+<li><b>Real ceiling footage.</b> The views are tested on rendered people only. Results from a real camera would help.</li>
+<li><b>Reconnecting.</b> If a live camera stops sending pictures, you must start the tool again.</li>
+</ul>
+<h3>By design</h3>
+<ul>
 <li><b>One map fits one picture size.</b> If the camera's picture size changes, tune and save again.</li>
 <li><b>Straightening can cut the edges.</b> Parts of the picture near the edge can fall outside the corrected one.</li>
-<li><b>Ceiling views need a camera that looks straight down.</b> Right under it, only the top view shows a whole person. The starting numbers keep a person 1.7 m tall whole in at least one view under 3 m and 6 m ceilings. The README has the settings for a 2.5 m ceiling.</li>
-<li><b>It does not reconnect.</b> If a live camera stops sending pictures, start the tool again.</li>
+<li><b>Ceiling views need a camera that looks straight down.</b> The starting numbers keep a person 1.7 m tall whole in at least one view under 3 m and 6 m ceilings. The README has the settings for a 2.5 m ceiling.</li>
 </ul>
 <p>The page is served on this computer only and loads nothing from the internet.</p>
 </div></div></section>

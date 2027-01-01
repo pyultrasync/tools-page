@@ -55,7 +55,7 @@
 <p class="foot">The services list with three demo services answering, above the API viewer with one call answered. From the README.</p>
 </figure>
 </div></section>
-<nav class="onpage" aria-label="On this page"><ul class="in"><li><a href="#what">What it is</a></li><li><a href="#how">How it works</a></li><li><a href="#see">See it work</a></li><li><a href="#setup">Set it up</a></li><li><a href="#start">Start by hand</a></li><li><a href="#own">Your own services</a></li><li><a href="#not">When you do not need it</a></li><li><a href="#data">Where your data goes</a></li><li><a href="#limits">Safety and limits</a></li><li><a href="#source">Licence and source</a></li></ul></nav>
+<nav class="onpage" aria-label="On this page"><ul class="in"><li><a href="#what">What it is</a></li><li><a href="#how">How it works</a></li><li><a href="#see">See it work</a></li><li><a href="#setup">Set it up</a></li><li><a href="#start">Start by hand</a></li><li><a href="#own">Your own services</a></li><li><a href="#not">When you do not need it</a></li><li><a href="#data">Where your data goes</a></li><li><a href="#limits">Safety</a></li><li><a href="#improve">Where it can improve</a></li><li><a href="#source">Licence and source</a></li></ul></nav>
 
 <section class="band"><div class="in sec">
 <h2 id="what">What it is</h2>
@@ -196,7 +196,7 @@ readOnly = true</pre>
 </div></div></section>
 
 <section class="band rule"><div class="in sec">
-<h2 id="limits">Safety and limits</h2>
+<h2 id="limits">Safety</h2>
 <div>
 <p>Every proxied call passes all six of these checks:</p>
 <ul class="cols">
@@ -208,7 +208,7 @@ readOnly = true</pre>
 <li>a per-process random token, embedded in the served page, must be presented on every proxied call.</li>
 </ul>
 <p>Beyond those, a <code>readOnly</code> service refuses every method except GET, HEAD and OPTIONS at the proxy, a context matching <code>PORTDECK_CONTEXT_DENY</code> is refused before any <code>kubectl</code> call, and a call to a service always verifies certificates.</p>
-<h3>Its limits</h3>
+<h3>What it does not protect</h3>
 <ul class="cols">
 <li><b>It acts with your own kubeconfig access.</b></li>
 <li><b><code>readOnly</code> and the deny-list are enforced by portdeck, not by the cluster.</b></li>
@@ -216,6 +216,17 @@ readOnly = true</pre>
 <li><b>Each forward's local port can be reached by any program on this machine without the token.</b> The token and the six checks guard the proxy route, not the forwarded port.</li>
 <li><b><code>readOnly</code> is enforced only on the proxy route.</b> A request sent straight to a forward's local port reaches the service unchecked.</li>
 <li><b>It is for one developer's machine, never a shared service.</b></li>
+</ul>
+</div></div></section>
+
+<section class="band rule"><div class="in sec">
+<h2 id="improve">Where it can improve</h2>
+<div>
+<p>Can you help with one of these? <a href="https://github.com/pyultrasync/portdeck/issues">Open an issue</a>.</p>
+<ul>
+<li><b>Windows.</b> It runs on macOS and Linux only. A tested port would help.</li>
+<li><b>Open ports.</b> Any program on this machine can reach a forward's local port. A way to keep other programs off it would help.</li>
+<li><b>Saved requests.</b> The recent calls list is kept in memory only. A way to save requests without storing secrets would help.</li>
 </ul>
 </div></div></section>
 
