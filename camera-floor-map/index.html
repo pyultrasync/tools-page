@@ -47,7 +47,7 @@
 <h1>Find where a pixel of your camera picture is on your floor map.</h1>
 <p class="lead">A fixed camera sees people and things at some pixel of its picture. Click the same floor spots on the map and on the camera picture, and the tool works out the rest.</p>
 <p class="warn"><b>Tried on one real photo and plan, on computer-made videos, and on short public videos from real cameras.</b> Not tried on a live camera. The approach comes from work whose results were used in more than 40 large retail stores, with about 150 cameras in each, most of them fisheye.</p>
-<p><a class="jump" href="#six">Try it with six cameras</a><a class="jump" href="#videos">People as dots on the plan</a><a class="jump" href="#setup">Set it up with your AI coding agent</a><a class="jump" href="https://github.com/pyultrasync/camera-floor-map">Read it on GitHub</a></p>
+<p><a class="jump" href="#six">Try it with six cameras</a><a class="jump" href="#videos">Track people on the floor plan</a><a class="jump" href="#setup">Set it up with your AI coding agent</a><a class="jump" href="https://github.com/pyultrasync/camera-floor-map">Read it on GitHub</a></p>
 <p class="facts">Version 0.1.0. Python 3.10 or newer. Apache-2.0 licence. Not on PyPI.</p>
 </div>
 <figure class="shot">
@@ -56,7 +56,7 @@
 <p class="foot">The coloured desk outlines come from the plan. The saved fit puts them on the real desks in the photo.</p>
 </figure>
 </div></section>
-<nav class="onpage" aria-label="On this page"><ul class="in"><li><a href="#six">Six cameras</a></li><li><a href="#videos">People in videos</a></li><li><a href="#what">What it is</a></li><li><a href="#how">How it works</a></li><li><a href="#see">See it work</a></li><li><a href="#people">Boxes in your code</a></li><li><a href="#setup">Set it up</a></li><li><a href="#start">Start by hand</a></li><li><a href="#own">Your own pictures</a></li><li><a href="#code">Use it in your code</a></li><li><a href="#not">When you do not need it</a></li><li><a href="#limits">Known limits</a></li><li><a href="#source">Licence and source</a></li></ul></nav>
+<nav class="onpage" aria-label="On this page"><ul class="in"><li><a href="#six">Six cameras</a></li><li><a href="#videos">Track people</a></li><li><a href="#what">What it is</a></li><li><a href="#how">How it works</a></li><li><a href="#see">See it work</a></li><li><a href="#people">Boxes in your code</a></li><li><a href="#setup">Set it up</a></li><li><a href="#start">Start by hand</a></li><li><a href="#own">Your own pictures</a></li><li><a href="#code">Use it in your code</a></li><li><a href="#not">When you do not need it</a></li><li><a href="#limits">Known limits</a></li><li><a href="#source">Licence and source</a></li></ul></nav>
 
 <section class="band"><div class="in">
 <h2 id="six">One floor plan, six cameras</h2>
@@ -69,7 +69,7 @@
 </div></section>
 
 <section class="band rule"><div class="in">
-<h2 id="videos">People in your videos, as dots on the plan</h2>
+<h2 id="videos">Track people on the floor plan</h2>
 <p>Put a video next to each matched camera picture. The tool finds the people in the videos, follows them in each camera, and shows them as moving dots with short tails on your floor plan.</p>
 <figure class="shot"><img src="../assets/camera-floor-map-people.jpg" width="1260" height="520" loading="lazy" alt="A floor plan with orange dots and short tails, and six camera pictures around it with boxes around the same people."></figure>
 <p class="credit">Rendered scene, people and floor plan: <a href="https://huggingface.co/datasets/nvidia/PhysicalAI-SmartSpaces">PhysicalAI-SmartSpaces</a> by NVIDIA, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Pictures made smaller, plan cropped, turned and brightened, boxes, dots and lines added.</p>
@@ -77,7 +77,7 @@
 <pre>uv run floor people demo
 uv run --extra detector -p 3.12 floor people &lt;folder&gt; --scale 0.02</pre>
 <p><code>--scale</code> is the metres in one pixel of the plan. The first run downloads a free detector, D-FINE small (42 MB, Apache-2.0). Your videos stay on your computer.</p>
-<h3>On real cameras</h3>
+<h3 id="real-cameras">On real cameras</h3>
 <figure class="shot"><video style="display:block;width:100%;height:auto" src="../assets/camera-floor-map-gym.mp4" poster="../assets/camera-floor-map-gym.jpg" width="1600" height="900" controls muted loop playsinline preload="none" aria-label="A 12-second clip. Dots with short tails move on the plan of a basketball court, and boxes follow the same people in two camera pictures. Heads are blurred."></video></figure>
 <p class="credit">Footage: <a href="https://mevadata.org">MEVA</a> by Kitware and IARPA, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Heads blurred, lens curve removed, points and lines added.</p>
 <p>Also tried on short public videos from real cameras. In an open gym, a person found in both cameras became one dot 83% of the time. In a crowded gym it was 79%. People with hidden legs are often missed or placed wrongly. The clip shows the open gym.</p>
