@@ -46,7 +46,7 @@
 <p class="ident"><img src="../assets/camera-floor-map.svg" width="44" height="44" alt="camera-floor-map logo">camera-floor-map <span>Local tool for camera pictures</span></p>
 <h1>Find where a pixel of your camera picture is on your floor map.</h1>
 <p class="lead">A fixed camera sees people and things at some pixel of its picture. Click the same floor spots on the map and on the camera picture, and the tool works out the rest.</p>
-<p class="warn"><b>Tried on one real photo and plan, and with a real detector on computer-made videos.</b> Not tried on real videos or a live camera. The approach comes from work whose results were used in more than 40 large retail stores, with about 150 cameras in each, most of them fisheye.</p>
+<p class="warn"><b>Tried on one real photo and plan, on computer-made videos, and on short public videos from real cameras.</b> Not tried on a live camera. The approach comes from work whose results were used in more than 40 large retail stores, with about 150 cameras in each, most of them fisheye.</p>
 <p><a class="jump" href="#six">Try it with six cameras</a><a class="jump" href="#videos">People as dots on the plan</a><a class="jump" href="#setup">Set it up with your AI coding agent</a><a class="jump" href="https://github.com/pyultrasync/camera-floor-map">Read it on GitHub</a></p>
 <p class="facts">Version 0.1.0. Python 3.10 or newer. Apache-2.0 licence. Not on PyPI.</p>
 </div>
@@ -77,7 +77,21 @@
 <pre>uv run floor people demo
 uv run --extra detector -p 3.12 floor people &lt;folder&gt; --scale 0.02</pre>
 <p><code>--scale</code> is the metres in one pixel of the plan. The first run downloads a free detector, D-FINE small (42 MB, Apache-2.0). Your videos stay on your computer.</p>
-<p>Measured in three computer-made warehouses, one minute each. <b>Real cameras are untested.</b></p>
+<h3>On real cameras</h3>
+<figure class="shot"><video style="display:block;width:100%;height:auto" src="../assets/camera-floor-map-gym.mp4" poster="../assets/camera-floor-map-gym.jpg" width="1600" height="900" controls muted loop playsinline preload="none" aria-label="A 12-second clip. Dots with short tails move on the plan of a basketball court, and boxes follow the same people in two camera pictures. Heads are blurred."></video></figure>
+<p class="credit">Footage: <a href="https://mevadata.org">MEVA</a> by Kitware and IARPA, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Heads blurred, lens curve removed, points and lines added.</p>
+<p>Also tried on short public videos from real cameras. In an open gym, a person found in both cameras became one dot 83% of the time. In a crowded gym it was 79%. People with hidden legs are often missed or placed wrongly. The clip shows the open gym.</p>
+<div class="scroll"><table class="plain">
+<thead><tr><th scope="col">Two cameras, one minute each time</th><th scope="col">Open gym</th><th scope="col">Crowded gym</th></tr></thead>
+<tbody>
+<tr><td>Finding: people in full view who get a box, in 100</td><td>72</td><td>88</td></tr>
+<tr><td>Finding: partly hidden people who get a box, in 100</td><td>30</td><td>35</td></tr>
+<tr><td>Placing: typical distance between the two cameras' places</td><td>0.25 m</td><td>0.20 m</td></tr>
+<tr><td>Placing: more than 1 m apart, in 100</td><td>5</td><td>17</td></tr>
+<tr><td>On the plan: changes of trail per person per minute</td><td>15.7</td><td>9.4</td></tr>
+</tbody></table></div>
+<h3>In computer-made warehouses</h3>
+<p>Three rooms, one minute each, where the true place of everybody is known.</p>
 <div class="scroll"><table class="plain">
 <thead><tr><th scope="col">With the free detector</th><th scope="col">Busy room</th><th scope="col">Quiet room</th><th scope="col">Crowd</th></tr></thead>
 <tbody>
