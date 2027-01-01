@@ -57,7 +57,7 @@
 <p class="foot">Output of the quick start. Every tool, customer and database in it is made up.</p>
 </figure>
 </div></section>
-<nav class="onpage" aria-label="On this page"><ul class="in"><li><a href="#what">What it is</a></li><li><a href="#how">How it works</a></li><li><a href="#see">See it work</a></li><li><a href="#setup">Set it up</a></li><li><a href="#not">When you do not need it</a></li><li><a href="#limits">Known limits</a></li><li><a href="#source">Licence and source</a></li></ul></nav>
+<nav class="onpage" aria-label="On this page"><ul class="in"><li><a href="#what">What it is</a></li><li><a href="#how">How it works</a></li><li><a href="#see">See it work</a></li><li><a href="#setup">Set it up</a></li><li><a href="#not">When you do not need it</a></li><li><a href="#limits">Where it can improve</a></li><li><a href="#source">Licence and source</a></li></ul></nav>
 
 <section class="band"><div class="in sec">
 <h2 id="what">What it is</h2>
@@ -80,12 +80,20 @@
 <li><b>The record.</b> Each run, tool call and refusal is one typed event in a file that is appended to and never rewritten.</li>
 </ul>
 </div>
+<h3>What it enforces</h3>
+<ul>
+<li>Every tool call goes through one gateway, and every refusal is a typed event in the record.</li>
+<li>A tool not declared read-only is refused unless <code>AD_MCP_WRITES_ENABLED</code> is on.</li>
+<li>A program holds no credential, just a proxy whose calls go to the gateway.</li>
+<li>An MCP client runs a kept program after your approval, and while its code matches the hash you approved. On a non-production setup you opt into, a trusted agent key can approve instead, for programs whose tools are all read-only.</li>
+</ul>
 <p class="fine">Results from your configured servers, and the values of kept programs, are masked for five common kinds of personal data before they reach an MCP client. Results of the invented demo tools are not masked.</p>
 </div></div></section>
 
 <section class="band rule"><div class="in sec">
 <h2 id="see">See it work</h2>
 <div>
+<p>In one small test on invented data, five stored programs answered 15 questions correctly, with no model call, in 15 to 87 ms each. The tools ran inside the test process, not on a real server.</p>
 <p>The quick start runs on an invented database with no credential. This is its small program. It reads every shipment and adds up the quantities per depot. A model would normally write it; here it is written for you.</p>
 <pre>def run(tools, args):
     sql = "SELECT depot_code, status, quantity FROM shipments JOIN depots USING (depot_id)"
@@ -152,27 +160,23 @@ uv run ad-mcp write-trial-folder "$HOME/ad-mcp-trial"</pre>
 </div></div></section>
 
 <section class="band rule"><div class="in sec">
-<h2 id="limits">Known limits</h2>
+<h2 id="limits">Where it can improve</h2>
 <div>
-<p>These are stated plainly, not hidden. SECURITY.md in the repository has the full list.</p>
+<p>SECURITY.md in the repository has the full list. Can you help with one of these? <a href="https://github.com/pyultrasync/ad-mcp/issues">Open an issue</a>.</p>
 <ul class="cols">
-<li><b>The executor is not a sandbox against hostile code.</b> It stops code that does not try to get around it. Code in the child process can still open a socket or a file. There is no network or filesystem confinement.</li>
-<li><b>Read-only is taken on your word.</b> ad-mcp trusts the config's statement of which tools are read-only. It does not check that such a tool writes nothing, or which server stands behind a config name.</li>
+<li><b>A sandbox against hostile code.</b> This one stops code that does not try to get around it. Code in the child process can still open a socket or a file. Network and filesystem confinement would help.</li>
+<li><b>A check that read-only tools only read.</b> ad-mcp trusts the config's statement of which tools are read-only. It does not check that such a tool writes nothing, or which server stands behind a config name.</li>
+<li><b>Consent to a write.</b> With writes on, a write to a configured server is forwarded with nothing but the MCP client's own approval prompt as consent. A separate yes for each write would help.</li>
+<li><b>Memory limits on macOS.</b> They are enforced on Linux only.</li>
+<li><b>A firm time limit.</b> It is checked between tool calls, so a slow tool call can run past it. A descendant process that leaves the child's process group can outlive it.</li>
+<li><b>A real policy decision point.</b> Each enforcement point decides by fixed rules for the single local caller.</li>
+<li><b>Atomic promotion.</b> A crash between two writes can leave a promoted program with no promotion event.</li>
+<li><b>Tests on real servers.</b> It was tested mostly on invented data.</li>
+</ul>
+<h3>By design</h3>
+<ul>
 <li><b>Model-written code is kept out by a label and a setting, and nothing else.</b> The setting is <code>AD_MCP_MONTY_RUNS_GENERATED_UNREVIEWED</code>, off by default. Leave it off.</li>
 <li><b>Your command line can run a kept program you have not approved.</b> Until you approve it, the check stops an MCP client and not you.</li>
-<li><b>Memory limits</b> are enforced on Linux, not on macOS.</li>
-<li><b>The time limit</b> is checked between tool calls, so a slow tool call can run past it.</li>
-<li><b>A descendant process</b> that leaves the child's process group can outlive the time limit.</li>
-<li><b>There is no real policy decision point.</b> Each enforcement point decides by fixed rules for the single local caller.</li>
-<li><b>Consent to a write is not verified.</b> With writes on, a write to a configured server is forwarded with nothing but the MCP client's own approval prompt as consent.</li>
-<li><b>Promotion is not atomic.</b> A crash between two writes can leave a promoted program with no promotion event.</li>
-</ul>
-<h3>What it does enforce</h3>
-<ul>
-<li>Every tool call goes through one gateway, and every refusal is a typed event in the record.</li>
-<li>A tool not declared read-only is refused unless <code>AD_MCP_WRITES_ENABLED</code> is on.</li>
-<li>A program holds no credential, just a proxy whose calls go to the gateway.</li>
-<li>An MCP client runs a kept program after your approval, and while its code matches the hash you approved. On a non-production setup you opt into, a trusted agent key can approve instead, for programs whose tools are all read-only.</li>
 </ul>
 </div></div></section>
 

@@ -44,6 +44,7 @@
 <p class="ident"><img src="../assets/ai-crystallization.svg" width="44" height="44" alt="ai-crystallization logo">ai-crystallization <span>Python library</span></p>
 <h1>Use the powerful models for hard work. Let plain code handle the small, repeated jobs.</h1>
 <p class="lead">ai-crystallization turns a repeated LLM call into plain code, but only once it earns it.</p>
+<p>In <a href="#results">one test</a> of four small text jobs, mostly made-up text, code gave 700 of 1,960 answers, and none differed from the model's. If a function a model wrote later turns bad, about 20 wrong answers can go out before it is switched off.</p>
 <p><a class="jump" href="#setup">Set it up with your AI coding agent</a></p>
 <p class="job">One job, say: turn <b>Monday, January 20, 2025</b> into <b>2025-01-20</b></p>
 <ol class="steps">
@@ -149,7 +150,19 @@ compared by the canary: 4, outcomes: ['canary_match']</pre>
 <h2 id="suits">Who it suits</h2>
 <div>
 <p>Jobs where each input has one right answer that code can work out from the input itself, such as putting a date, an amount or a reference number into a fixed format. So far we have shown this on a small set of dates and on <a href="#results">four small text jobs</a>, mostly made-up text. Labelling and routing jobs are a poor fit: in our tests the model often did not give the same answer twice, and where it did, the rules it wrote still differed from it too often to take over, so most calls stayed with your function or with the table of answers it had already given.</p>
-<p>A change in the prompt or the model can take many calls to notice. Until then, code can give outdated answers.</p>
+</div></div></section>
+
+<section class="band rule"><div class="in sec">
+<h2 id="improve">Where it can improve</h2>
+<div>
+<p>Can you help with one of these? <a href="https://github.com/pyultrasync/ai-crystallization/issues">Open an issue</a>.</p>
+<ul>
+<li><b>Steady mistakes.</b> Code is compared with your function, not with the truth, so it repeats the model's steady mistakes. Known right answers to compare with would help.</li>
+<li><b>Slow detection.</b> By default about 20 wrong answers can leave before a written function that turned bad is off, and a change in the prompt or the model can take many calls to notice. A check that reacts sooner would help.</li>
+<li><b>Harder formats.</b> In the four small jobs, code answered 5 of the 490 reference number calls. Better written functions would help.</li>
+<li><b>Labelling and routing.</b> The functions a model wrote differed from it too often to take over. A way to find the steady part of such a job would help.</li>
+<li><b>Evidence.</b> The test was one run, on mostly made-up text. Runs on real text from other applications would help.</li>
+</ul>
 </div></div></section>
 
 <section class="band rule"><div class="in sec">

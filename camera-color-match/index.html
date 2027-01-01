@@ -46,7 +46,7 @@
 <p class="ident"><img src="../assets/camera-color-match.svg" width="44" height="44" alt="camera-color-match logo">camera-color-match <span>Local tool for camera pictures</span></p>
 <h1>Give every camera the colours of one reference camera.</h1>
 <p class="lead">Two fixed cameras show the same jacket in different colours. Confirm which pictures show the same thing, mark the same surface in both, and the tool works out the correction.</p>
-<p class="warn"><b>Measured on a flat colour chart photographed by 11 compact photo cameras.</b> Colour accuracy is not measured on fixed cameras. <a href="#limits">It did not help the person recognition model we tested</a>.</p>
+<p class="warn"><b>With 40 patches, the difference between two cameras fell from 16.2 to 7.7 levels of 255.</b> <a href="#accuracy">Measured</a> on a flat colour chart photographed by compact photo cameras, with the same lamp and exposure. Colour accuracy is not measured on fixed cameras.</p>
 <p><a class="jump" href="#setup">Set it up with your AI coding agent</a><a class="jump" href="https://github.com/pyultrasync/camera-color-match">Read it on GitHub</a></p>
 <p class="facts">Version 0.1.0. Python 3.10 or newer. Apache-2.0 licence.</p>
 </div>
@@ -56,7 +56,7 @@
 <p class="foot">A drawing, with the jacket colours of the demo.</p>
 </figure>
 </div></section>
-<nav class="onpage" aria-label="On this page"><ul class="in"><li><a href="#what">What it is</a></li><li><a href="#how">How it works</a></li><li><a href="#tree">The cameras are a tree</a></li><li><a href="#see">See it work</a></li><li><a href="#accuracy">How accurate it is</a></li><li><a href="#setup">Set it up</a></li><li><a href="#start">Start by hand</a></li><li><a href="#own">Your own pictures</a></li><li><a href="#code">Use it on live video</a></li><li><a href="#limits">Known limits</a></li><li><a href="#source">Licence and source</a></li></ul></nav>
+<nav class="onpage" aria-label="On this page"><ul class="in"><li><a href="#what">What it is</a></li><li><a href="#how">How it works</a></li><li><a href="#tree">The cameras are a tree</a></li><li><a href="#see">See it work</a></li><li><a href="#accuracy">How accurate it is</a></li><li><a href="#setup">Set it up</a></li><li><a href="#start">Start by hand</a></li><li><a href="#own">Your own pictures</a></li><li><a href="#code">Use it on live video</a></li><li><a href="#limits">Where it can improve</a></li><li><a href="#source">Licence and source</a></li></ul></nav>
 
 <section class="band"><div class="in sec">
 <h2 id="what">What it is</h2>
@@ -183,14 +183,18 @@ matched = cv2.LUT(frame, lookup)</pre>
 </div></div></section>
 
 <section class="band rule"><div class="in sec">
-<h2 id="limits">Known limits</h2>
+<h2 id="limits">Where it can improve</h2>
 <div>
+<p>Can you help with one of these? <a href="https://github.com/pyultrasync/camera-color-match/issues">Open an issue</a>.</p>
 <ul>
-<li><b>Colour accuracy is not measured on fixed cameras.</b> Nor with patches marked by hand on clothes.</li>
-<li><b>It did not help the person recognition model we tested.</b> The test used pictures from real cameras, with patches placed by a rule. Those patches agree so poorly that the tool leaves most of the cameras uncorrected, so it does no harm. Patches chosen by a person, and other models of this kind, are not tested. <a href="https://github.com/pyultrasync/camera-color-match/blob/main/docs/recognition.md">Read the result</a>.</li>
+<li><b>Accuracy on fixed cameras.</b> It is not measured there, nor with patches marked by hand on clothes. Pictures of one colour chart from several fixed cameras would help.</li>
+<li><b>Recognising people.</b> It did not help the person recognition model we tested. The test used pictures from real cameras, with patches placed by a rule. Those patches agree so poorly that the tool leaves most of the cameras uncorrected, so it does no harm. Tests with patches chosen by a person, and with other models of this kind, would help. <a href="https://github.com/pyultrasync/camera-color-match/blob/main/docs/recognition.md">Read the result</a>.</li>
+<li><b>Mixed colours.</b> Each channel is corrected alone, so colours that one camera mixes between channels stay partly different. A correction across channels would help.</li>
+<li><b>Changing light.</b> When the light or a camera setting changes, you must match again. A way to notice the change would help.</li>
+</ul>
+<h3>By design</h3>
+<ul>
 <li><b>Dark to bright.</b> Outside the range of your patches the result is a guess.</li>
-<li><b>Each channel is corrected alone.</b> Colours that one camera mixes between channels stay partly different.</li>
-<li><b>One light, one setting.</b> When the light or a camera setting changes, match again.</li>
 <li><b>One reference.</b> Cameras that end at two different references cannot be compared.</li>
 </ul>
 </div></div></section>

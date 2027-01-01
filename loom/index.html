@@ -59,7 +59,7 @@ run page: http://127.0.0.1:5757/runs/RUN_ID</pre>
 <p class="foot">Five of the six lines printed in the one live run of the approval path so far, from the README. Identifiers are replaced by words in capitals.</p>
 </figure>
 </div></section>
-<nav class="onpage" aria-label="On this page"><ul class="in"><li><a href="#what">What it is</a></li><li><a href="#how">How it works</a></li><li><a href="#see">See it work</a></li><li><a href="#setup">Set it up</a></li><li><a href="#start">Start by hand</a></li><li><a href="#not">When you do not need it</a></li><li><a href="#security">Security</a></li><li><a href="#limits">Known limits</a></li><li><a href="#source">Licence and source</a></li></ul></nav>
+<nav class="onpage" aria-label="On this page"><ul class="in"><li><a href="#what">What it is</a></li><li><a href="#how">How it works</a></li><li><a href="#see">See it work</a></li><li><a href="#setup">Set it up</a></li><li><a href="#start">Start by hand</a></li><li><a href="#not">When you do not need it</a></li><li><a href="#security">Security</a></li><li><a href="#limits">Where it can improve</a></li><li><a href="#source">Licence and source</a></li></ul></nav>
 
 <section class="band"><div class="in sec">
 <h2 id="what">What it is</h2>
@@ -86,6 +86,7 @@ run page: http://127.0.0.1:5757/runs/RUN_ID</pre>
 <section class="band rule"><div class="in sec">
 <h2 id="see">See it work</h2>
 <div>
+<p>In one recorded run on our own repository, with other settings than the defaults, loom added a version flag and a small cleanup. The 188 tests passed before the push, and the pull request was merged 2 minutes 23 seconds after the approval.</p>
 <p>These excerpts are from the one live run of the approval path so far, on 29 December 2026 (times in UTC), on a small Python command line repository that belongs to the people who wrote loom. The brief asked for a <code>--version</code> flag with a test, plus a cleanup. Identifiers and the repository name are replaced by words in capitals and the package name by PACKAGE.</p>
 <p>The command planned the work and stopped when the run waited for approval:</p>
 <pre class="wrap">final state: held for approval
@@ -129,7 +130,7 @@ set SHIP_APPROVAL=auto. One brief, one repository. If a step fails, show me the 
 <section class="band rule"><div class="in sec">
 <h2 id="start">Or start by hand</h2>
 <div>
-<p>Read the <a href="#limits">known limits</a> before you start: these steps have not been tried on a fresh machine. You need Python 3.13, <a href="https://docs.astral.sh/uv/">uv</a>, git, the sqlite3 command, openssl, and the Claude Code CLI signed in to your subscription.</p>
+<p>Read <a href="#security">Security</a> before you start. These steps have not been tried on a fresh machine. You need Python 3.13, <a href="https://docs.astral.sh/uv/">uv</a>, git, the sqlite3 command, openssl, and the Claude Code CLI signed in to your subscription.</p>
 <p class="pypi"><b>Not on PyPI.</b> The package named <code>loom</code> there is a different project. Install from the GitHub repository, as shown here.</p>
 <p>Install, and check the install with no account:</p>
 <pre>git clone https://github.com/pyultrasync/loom.git loom
@@ -177,18 +178,21 @@ uv run pytest -q -m "unit and not slow"</pre>
 </div></div></section>
 
 <section class="band rule"><div class="in sec">
-<h2 id="limits">Known limits</h2>
+<h2 id="limits">Where it can improve</h2>
 <div>
-<p>Read these before you run loom.</p>
+<p>Can you help with one of these? <a href="https://github.com/pyultrasync/loom/issues">Open an issue</a>.</p>
 <ul>
-<li><b>One live run of the approval path, with other settings.</b> It used the Plane board, with the server set to <code>SHIP_APPROVAL=auto</code> and the wait set by the brief's own approval policy, so the default board and approval setting were not exercised.</li>
-<li><b>Nobody has tried the quick start on a fresh machine.</b> If a step fails for you, an issue that says where helps most.</li>
-<li><b>A finding that is already on your main branch fails the run.</b> The check before the push runs the repository's whole linter and test suite, and loom does not yet set aside findings that were there before its change. Make <code>main</code> pass before you start, or put the cleanup in the brief.</li>
-<li><b>The sandbox has had no live run.</b> In that one run the agent sandbox was off.</li>
+<li><b>More live runs.</b> The approval path has had one, with the Plane board, the server set to <code>SHIP_APPROVAL=auto</code> and the wait set by the brief's own approval policy. The default board and approval setting were not exercised. A run with the defaults would help.</li>
+<li><b>The quick start on a fresh machine.</b> Nobody has tried it. If a step fails for you, an issue that says where helps most.</li>
+<li><b>Findings already on your main branch.</b> The check before the push runs the repository's whole linter and test suite, and a finding that was there before the change fails the run. Setting those aside would help. Until then, make <code>main</code> pass before you start, or put the cleanup in the brief.</li>
+<li><b>The sandbox.</b> It has had no live run. In that one run the agent sandbox was off.</li>
+<li><b>Several users.</b> Sign-in, per-user quota and the secret vault are built for them, and no run has had more than one.</li>
+<li><b>Linux.</b> loom has run on macOS. On Linux, the unit tests run in CI.</li>
+</ul>
+<h3>By design</h3>
+<ul>
 <li><b>The proof needs declared use cases.</b> A brief with none gets no proof file. The proof is written on a later server pass, not at the merge, with no time promised.</li>
 <li><b>loom trusts the repository's CI as it is.</b> A CI file that hides failures passes.</li>
-<li><b>One operator.</b> Sign-in, per-user quota and the secret vault are built for several users, and no run has had more than one.</li>
-<li><b>macOS is where it has run.</b> The unit tests also run on Linux in CI.</li>
 </ul>
 <p><a href="https://github.com/pyultrasync/loom/blob/main/docs/CAPABILITIES-AND-LIMITS.md#known-limits">The full list of limits</a> is in the repository.</p>
 </div></div></section>

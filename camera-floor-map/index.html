@@ -46,7 +46,7 @@
 <p class="ident"><img src="../assets/camera-floor-map.svg" width="44" height="44" alt="camera-floor-map logo">camera-floor-map <span>Local tool for camera pictures</span></p>
 <h1>Find where a pixel of your camera picture is on your floor map.</h1>
 <p class="lead">A fixed camera sees people and things at some pixel of its picture. Click the same floor spots on the map and on the camera picture, and the tool works out the rest.</p>
-<p class="warn"><b>Tried on one real photo and plan, on computer-made videos, and on short public videos from real cameras.</b> Not tried on a live camera. The approach comes from work whose results were used in more than 40 large retail stores, with about 150 cameras in each, most of them fisheye.</p>
+<p class="warn"><b>In a real room, a desk corner typically lands 0.4 of a foot from its place on the plan, at most 0.7.</b> That is <a href="#see">one photo and plan</a>, with each of 29 clicked corners left out in turn. People tracking is tried on computer-made videos and <a href="#real-cameras">short public videos from real cameras</a>, not on a live camera. The approach comes from work whose results were used in more than 40 large retail stores, with about 150 cameras in each, most of them fisheye.</p>
 <p><a class="jump" href="#six">Try it with six cameras</a><a class="jump" href="#videos">Track people on the floor plan</a><a class="jump" href="#setup">Set it up with your AI coding agent</a><a class="jump" href="https://github.com/pyultrasync/camera-floor-map">Read it on GitHub</a></p>
 <p class="facts">Version 0.1.0. Python 3.10 or newer. Apache-2.0 licence. Not on PyPI.</p>
 </div>
@@ -56,7 +56,7 @@
 <p class="foot">The coloured desk outlines come from the plan. The saved fit puts them on the real desks in the photo.</p>
 </figure>
 </div></section>
-<nav class="onpage" aria-label="On this page"><ul class="in"><li><a href="#six">Six cameras</a></li><li><a href="#videos">Track people</a></li><li><a href="#what">What it is</a></li><li><a href="#how">How it works</a></li><li><a href="#see">See it work</a></li><li><a href="#people">Boxes in your code</a></li><li><a href="#setup">Set it up</a></li><li><a href="#start">Start by hand</a></li><li><a href="#own">Your own pictures</a></li><li><a href="#code">Use it in your code</a></li><li><a href="#not">When you do not need it</a></li><li><a href="#limits">Known limits</a></li><li><a href="#source">Licence and source</a></li></ul></nav>
+<nav class="onpage" aria-label="On this page"><ul class="in"><li><a href="#six">Six cameras</a></li><li><a href="#videos">Track people</a></li><li><a href="#what">What it is</a></li><li><a href="#how">How it works</a></li><li><a href="#see">See it work</a></li><li><a href="#people">Boxes in your code</a></li><li><a href="#setup">Set it up</a></li><li><a href="#start">Start by hand</a></li><li><a href="#own">Your own pictures</a></li><li><a href="#code">Use it in your code</a></li><li><a href="#not">When you do not need it</a></li><li><a href="#limits">Where it can improve</a></li><li><a href="#source">Licence and source</a></li></ul></nav>
 
 <section class="band"><div class="in">
 <h2 id="six">One floor plan, six cameras</h2>
@@ -80,7 +80,7 @@ uv run --extra detector -p 3.12 floor people &lt;folder&gt; --scale 0.02</pre>
 <h3 id="real-cameras">On real cameras</h3>
 <figure class="shot"><video style="display:block;width:100%;height:auto" src="../assets/camera-floor-map-gym.mp4" poster="../assets/camera-floor-map-gym.jpg" width="1600" height="900" controls muted loop playsinline preload="none" aria-label="A 12-second clip. Dots with short tails move on the plan of a basketball court, and boxes follow the same people in two camera pictures. Heads are blurred."></video></figure>
 <p class="credit">Footage: <a href="https://mevadata.org">MEVA</a> by Kitware and IARPA, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Heads blurred, lens curve removed, points and lines added.</p>
-<p>Also tried on short public videos from real cameras. In an open gym, a person found in both cameras became one dot 83% of the time. In a crowded gym it was 79%. People with hidden legs are often missed or placed wrongly. The clip shows the open gym.</p>
+<p>On short public videos from real cameras, a person found in both cameras became one dot 83% of the time in an open gym, and 79% in a crowded one. The detector found 72 and 88 in 100 people in full view. People with hidden legs are often missed or placed wrongly. The clip shows the open gym.</p>
 <div class="scroll"><table class="plain">
 <thead><tr><th scope="col">Two cameras, one minute each time</th><th scope="col">Open gym</th><th scope="col">Crowded gym</th></tr></thead>
 <tbody>
@@ -102,8 +102,7 @@ uv run --extra detector -p 3.12 floor people &lt;folder&gt; --scale 0.02</pre>
 <tr><td>On the plan: dots where nobody is, in 100</td><td>5</td><td>29</td><td>5</td></tr>
 <tr><td>On the plan: changes of trail per person per minute</td><td>4.7</td><td>5.0</td><td>15.0</td></tr>
 </tbody></table></div>
-<p>The detector sets most of these limits. In a crowd the following itself also breaks often, even with perfect boxes. You can put in the boxes of your own detector. A detector trained for your cameras could give 87 to 98 in 100 people their dot, by a simulation in which half of the free one's mistakes were put right.</p>
-<p>It takes walking robots for people, can leave out people who sit or crouch and small children, and recognises nobody: somebody who leaves every camera's view and comes back has a new trail. <a href="https://github.com/pyultrasync/camera-floor-map/blob/main/docs/people.md">All results, files and limits</a>.</p>
+<p>You can put in the boxes of your own detector. A place without a dot can have somebody in it: the tool can leave out people who sit or crouch, and small children. <a href="https://github.com/pyultrasync/camera-floor-map/blob/main/docs/people.md">All results, files and limits</a>.</p>
 </div></section>
 
 <section class="band rule"><div class="in sec">
@@ -250,13 +249,21 @@ print(move([(1950, 1224)], fitted))  # camera pixels in, map pixels out</pre>
 </div></div></section>
 
 <section class="band rule"><div class="in sec">
-<h2 id="limits">Known limits</h2>
+<h2 id="limits">Where it can improve</h2>
 <div>
+<p>Can you help with one of these? <a href="https://github.com/pyultrasync/camera-floor-map/issues">Open an issue</a>.</p>
 <ul>
-<li><b>One height.</b> It works for points at the height you clicked, which is normally the floor. The example uses the desk tops.</li>
+<li><b>A better detector.</b> It sets most of the limits of the people tracking. The free one finds 40 in 100 people in full view in the computer-made crowd, and takes walking robots for people. One trained for your cameras could give 87 to 98 in 100 people their dot, by a simulation in which half of the free one's mistakes were put right.</li>
+<li><b>People with hidden legs.</b> In the gym, 30 and 35 in 100 partly hidden people got a box. A detector that guesses the whole body would help.</li>
+<li><b>Trails that last.</b> In the gym a trail changed 15.7 and 9.4 times per person per minute. In a crowd the following breaks often even with perfect boxes, so a better way to follow would help.</li>
+<li><b>Live cameras and longer videos.</b> They are untested. Results would help.</li>
 <li><b>Lens curve.</b> It works best on a picture whose lens curve is corrected beforehand.</li>
-<li><b>Spread the pairs.</b> Click spots all over the floor, not along one line.</li>
-<li><b>Stay inside the area you clicked.</b> Outside it, the error grows fast.</li>
+</ul>
+<h3>By design</h3>
+<ul>
+<li><b>Nobody is recognised.</b> Somebody who leaves every camera's view and comes back has a new trail.</li>
+<li><b>One height.</b> It works for points at the height you clicked, which is normally the floor. The example uses the desk tops.</li>
+<li><b>Stay inside the area you clicked.</b> Outside it, the error grows fast, so click spots all over the floor, not along one line.</li>
 <li><b>The pairs belong to one picture.</b> If you move the camera or correct its lens again, click the pairs again.</li>
 <li><b>One saved fit for each camera.</b> Fitting it to a second map, or to another camera, replaces the saved one.</li>
 </ul>

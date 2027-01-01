@@ -63,7 +63,7 @@ This is research output, not investment advice, and nothing is traded for you.</
 <p class="foot">The README's sample, built from a seeded random walk. Most lines are cut here; the longer cut is under See it work.</p>
 </figure>
 </div></section>
-<nav class="onpage" aria-label="On this page"><ul class="in"><li><a href="#what">What it is</a></li><li><a href="#how">How it works</a></li><li><a href="#see">See it work</a></li><li><a href="#start">Start</a></li><li><a href="#inside">What is in it</a></li><li><a href="#limits">Limits</a></li><li><a href="#advice">Not advice</a></li><li><a href="#source">Licence and source</a></li></ul></nav>
+<nav class="onpage" aria-label="On this page"><ul class="in"><li><a href="#what">What it is</a></li><li><a href="#how">How it works</a></li><li><a href="#see">See it work</a></li><li><a href="#start">Start</a></li><li><a href="#inside">What is in it</a></li><li><a href="#limits">Where it can improve</a></li><li><a href="#advice">Not advice</a></li><li><a href="#source">Licence and source</a></li></ul></nav>
 
 <section class="band"><div class="in sec">
 <h2 id="what">What it is</h2>
@@ -157,17 +157,22 @@ If a step fails, show the error and stop.</pre></div>
 </div></div></section>
 
 <section class="band rule"><div class="in sec">
-<h2 id="limits">Limits</h2>
+<h2 id="limits">Where it can improve</h2>
 <div>
-<ul class="cols">
+<p>Can you help with one of these? <a href="https://github.com/pyultrasync/sema/issues">Open an issue</a>.</p>
+<ul>
+<li><b>A free backtest.</b> The backtest command needs your own paid data key, so you cannot check the book's history without one. A free price source whose terms allow this use would help.</li>
+<li><b>Steadier free prices.</b> <code>yfinance</code> is an unofficial client. A fetch can fail, be slow or return gaps.</li>
+<li><b>Tests on real prices.</b> The tests check arithmetic, not outcomes. The backtest's test pins its calculation on seeded synthetic prices, not on real ones.</li>
+<li><b>Scheduling.</b> The bot's scheduling helper is for macOS. One for Linux would help.</li>
+</ul>
+<h3>By design</h3>
+<ul>
 <li><b>No result is published.</b> No backtest figure, no forward-record figure and no figure for any experiment.</li>
-<li><b>There is no free backtest yet.</b> The backtest command needs your own paid data key, so you cannot check the book's history without one.</li>
-<li><b>The forward record is young.</b> It starts on the day you run <code>trend-book</code> and counts closed months, so a new clone shows zero months priced.</li>
-<li><b>The free price source can fail.</b> <code>yfinance</code> is an unofficial client. A fetch can fail, be slow or return gaps.</li>
+<li><b>The forward record starts with you.</b> It starts on the day you run <code>trend-book</code> and counts closed months, so a new clone shows zero months priced.</li>
 <li><b>It does not follow moves within a month.</b> The book is rebuilt at most once a day and changes side at month ends.</li>
 <li><b>The universe is fixed:</b> 17 US-listed ETFs, named in <code>ai_sema/tsmom.py</code>.</li>
-<li><b>The tests check arithmetic, not outcomes.</b> The backtest's test pins its calculation on seeded synthetic prices, not on real ones.</li>
-<li><b>The bot answers a single chat.</b> It is a private tool, not a service for many users. Its scheduling helper is for macOS.</li>
+<li><b>The bot answers a single chat.</b> It is a private tool, not a service for many users.</li>
 </ul>
 </div></div></section>
 
