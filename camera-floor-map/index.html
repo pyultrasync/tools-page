@@ -80,15 +80,15 @@ uv run --extra detector -p 3.12 floor people &lt;folder&gt; --scale 0.02</pre>
 <h3 id="real-cameras">On real cameras</h3>
 <figure class="shot"><video style="display:block;width:100%;height:auto" src="../assets/camera-floor-map-gym.mp4" poster="../assets/camera-floor-map-gym.jpg" width="1600" height="900" controls muted loop playsinline preload="none" aria-label="A 12-second clip. Dots with short tails move on the plan of a basketball court, and boxes follow the same people in two camera pictures. Heads are blurred."></video></figure>
 <p class="credit">Footage: <a href="https://mevadata.org">MEVA</a> by Kitware and IARPA, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Heads blurred, lens curve removed, points and lines added.</p>
-<p>On short public videos from real cameras, a person found in both cameras became one dot 83% of the time in an open gym, and 79% in a crowded one. The detector found 72 and 88 in 100 people in full view. People with hidden legs are often missed or placed wrongly. The clip shows the open gym.</p>
+<p>On short public videos from real cameras, a person found in both cameras became one dot 84% of the time in an open gym, and 80% in a crowded one. The detector found 72 and 88 in 100 people in full view. People with hidden legs are often missed or placed wrongly. The clip shows the open gym.</p>
 <div class="scroll"><table class="plain">
 <thead><tr><th scope="col">Two cameras, one minute each time</th><th scope="col">Open gym</th><th scope="col">Crowded gym</th></tr></thead>
 <tbody>
 <tr><td>Finding: people in full view who get a box, in 100</td><td>72</td><td>88</td></tr>
 <tr><td>Finding: partly hidden people who get a box, in 100</td><td>30</td><td>35</td></tr>
 <tr><td>Placing: typical distance between the two cameras' places</td><td>0.25 m</td><td>0.20 m</td></tr>
-<tr><td>Placing: more than 1 m apart, in 100</td><td>5</td><td>17</td></tr>
-<tr><td>On the plan: changes of trail per person per minute</td><td>15.7</td><td>9.4</td></tr>
+<tr><td>Placing: more than 1 m apart, in 100</td><td>5</td><td>16</td></tr>
+<tr><td>On the plan: changes of trail per person per minute</td><td>10.4</td><td>8.0</td></tr>
 </tbody></table></div>
 <h3>In computer-made warehouses</h3>
 <p>Three rooms, one minute each, where the true place of everybody is known.</p>
@@ -96,13 +96,13 @@ uv run --extra detector -p 3.12 floor people &lt;folder&gt; --scale 0.02</pre>
 <thead><tr><th scope="col">With the free detector</th><th scope="col">Busy room</th><th scope="col">Quiet room</th><th scope="col">Crowd</th></tr></thead>
 <tbody>
 <tr><td>Finding: people in full view who get a box, in 100</td><td>90</td><td>78</td><td>40</td></tr>
-<tr><td>Following in one camera: breaks per person per minute</td><td>8.4</td><td>5.8</td><td>17.5</td></tr>
+<tr><td>Following in one camera: breaks per person per minute</td><td>6.4</td><td>2.2</td><td>9.9</td></tr>
 <tr><td>Placing: typical distance from the true place</td><td>0.14 m</td><td>0.14 m</td><td>0.16 m</td></tr>
-<tr><td>On the plan: people in full view with their own dot, in 100</td><td>91</td><td>94</td><td>61</td></tr>
-<tr><td>On the plan: dots where nobody is, in 100</td><td>5</td><td>29</td><td>5</td></tr>
-<tr><td>On the plan: changes of trail per person per minute</td><td>4.7</td><td>5.0</td><td>15.0</td></tr>
+<tr><td>On the plan: people in full view with their own dot, in 100</td><td>91</td><td>94</td><td>60</td></tr>
+<tr><td>On the plan: dots where nobody is, in 100</td><td>4</td><td>28</td><td>5</td></tr>
+<tr><td>On the plan: changes of trail per person per minute</td><td>3.7</td><td>3.0</td><td>10.9</td></tr>
 </tbody></table></div>
-<p>You can put in the boxes of your own detector. A place without a dot can have somebody in it: the tool can leave out people who sit or crouch, and small children. <a href="https://github.com/pyultrasync/camera-floor-map/blob/main/docs/people.md">All results, files and limits</a>.</p>
+<p>You can put in the boxes of your own detector. A place without a dot can have somebody in it: the tool can leave out people who sit or crouch, small children, and anybody it follows only for a moment. <a href="https://github.com/pyultrasync/camera-floor-map/blob/main/docs/people.md">All results, files and limits</a>.</p>
 </div></section>
 
 <section class="band rule"><div class="in sec">
@@ -255,7 +255,7 @@ print(move([(1950, 1224)], fitted))  # camera pixels in, map pixels out</pre>
 <ul>
 <li><b>A better detector.</b> It sets most of the limits of the people tracking. The free one finds 40 in 100 people in full view in the computer-made crowd, and takes walking robots for people. One trained for your cameras could give 87 to 98 in 100 people their dot, by a simulation in which half of the free one's mistakes were put right.</li>
 <li><b>People with hidden legs.</b> In the gym, 30 and 35 in 100 partly hidden people got a box. A detector that guesses the whole body would help.</li>
-<li><b>Trails that last.</b> In the gym a trail changed 15.7 and 9.4 times per person per minute. In a crowd the following breaks often even with perfect boxes, so a better way to follow would help.</li>
+<li><b>Trails that last.</b> In the gym a trail changed 10.4 and 8.0 times per person per minute. In a crowd the following breaks often even with perfect boxes, so a better way to follow would help.</li>
 <li><b>Live cameras and longer videos.</b> They are untested. Results would help.</li>
 <li><b>Lens curve.</b> It works best on a picture whose lens curve is corrected beforehand.</li>
 </ul>
